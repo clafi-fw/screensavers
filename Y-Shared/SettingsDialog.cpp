@@ -178,7 +178,7 @@ namespace ClaFiScreensavers
         : Panel{ params, UiElement::Dialog, PreferredSize{ 510, 496 }, MinSize{ 408, 275 } },
           m_settings{ settings }
     {
-        const Text title{ L"ClaFi ", settings.scene->name(), L" settings" };
+        const Text title{ settings.scene->name(), L" settings" };
         form().setWindowTitle(title.plainText());
         createTopBar<DialogTitle>(title, TitleButtons::Close);
         TabbedBox& tabs = createBody<TabbedBox>(TabsOrientation::HorizontalTop);
@@ -288,14 +288,12 @@ namespace ClaFiScreensavers
 
     int runSettings(HWND owner)
     {
-        wchar_t title[64]{};
-        LoadStringW(GetModuleHandleW(nullptr), 1, title, 64);
+        Settings settings;
         const ApplicationProperties properties{
-            .name = Text{ title, L" settings" }, .publisher = L"ClaFi",
+            .name = Text{ settings.scene->name(), L" settings" }, .publisher = L"ClaFi",
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }
         };
         WindowApplication<Win32Platform> app{ { GetModuleHandleW(nullptr) }, properties, {} };
-        Settings settings;
         auto form = app.createDialog<SettingsForm>(settings);
         const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(form->window()).handle();
         SetWindowLongPtrW(window, GWLP_HWNDPARENT, reinterpret_cast<LONG_PTR>(owner));

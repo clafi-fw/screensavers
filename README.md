@@ -1,6 +1,6 @@
 # ClaFi Screensavers
 
-Twelve standalone Windows screen savers drawn by the ClaFi PathArt renderer. Each scene has its own project, icon and `.scr` file.
+Twelve standalone Windows screen savers drawn by the ClaFi PathArt renderer. Each scene has its own project, icon and `.scr` file. Windows Screen Saver Settings lists `Mill.scr` as **ClaFi Mill** and uses the same naming pattern for all twelve scenes.
 
 The pack includes Bot Talent, Chase, Clockwork, Comet, Earth, Ghost, High Wire, Jellyfish, Lighthouse, Mill, Orrery and Soft Hours.
 
@@ -36,6 +36,6 @@ msbuild "ClaFi Screensavers.slnx" /p:Configuration=Release /p:Platform=x64
 
 To build a single scene, pass its project file in place of the solution, for example `"High Wire/High Wire.vcxproj"`.
 
-The solution compiles the pinned ClaFi source into a static library once. Each saver links its scene, the shared settings GUI and the renderer code it uses into its own executable. It uses the system graphics libraries for Direct2D and DirectComposition. Each project produces `dist/x64/Release/<scene>/ClaFi <scene>.scr`. Each file can be distributed on its own.
+The solution compiles the pinned ClaFi source into a static library once. Each saver links its scene, the shared settings GUI and the renderer code it uses into its own executable. It uses the system graphics libraries for Direct2D and DirectComposition. Each project produces `dist/x64/Release/<scene>/<scene>.scr`. Each file can be distributed on its own.
 
 The scenes and their icons come from ClaFi. The framework’s license is included in [ClaFi-LICENSE.txt](ClaFi-LICENSE.txt).

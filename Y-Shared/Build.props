@@ -29,7 +29,6 @@
     <IntDir>$(BuildRoot)\$(Platform)\$(Configuration)\$(MSBuildProjectName)\obj\</IntDir>
     <OutDir>$(BuildRoot)\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</OutDir>
     <OutDir Condition="'$(IsClaFiLibrary)' != 'true'">$(PackRoot)dist\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</OutDir>
-    <TargetName Condition="'$(IsClaFiLibrary)' != 'true'">ClaFi $(MSBuildProjectName)</TargetName>
     <TargetExt Condition="'$(IsClaFiLibrary)' != 'true'">.scr</TargetExt>
   </PropertyGroup>
   <ItemDefinitionGroup>
