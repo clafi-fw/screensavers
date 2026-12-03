@@ -13,6 +13,7 @@
   <PropertyGroup Label="Globals">
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <PackRoot>$(MSBuildThisFileDirectory)..\</PackRoot>
+    <PackSourceRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</PackSourceRoot>
     <BuildRoot Condition="'$(BuildRoot)' == ''">$(PackRoot)build</BuildRoot>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -39,6 +40,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
       <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions Condition="'$(Configuration)' == 'Release'">/experimental:deterministic /pathmap:"$(PackSourceRoot)=." %(AdditionalOptions)</AdditionalOptions>
       <PreprocessorDefinitions Condition="'$(Configuration)' == 'Release'">NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <Optimization Condition="'$(Configuration)' == 'Release'">MaxSpeed</Optimization>
       <DebugInformationFormat Condition="'$(Configuration)' == 'Release'">None</DebugInformationFormat>
