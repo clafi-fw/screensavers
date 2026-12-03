@@ -22,7 +22,7 @@ Full-screen playback defaults to CPU rendering at 50% scale and an unlimited fra
 
 Use Visual Studio 2026 with the **Desktop development with C++** workload, the v145 compiler, C++ standard library modules and a Windows SDK. The x64 build uses AVX2.
 
-The pack uses [ClaFi 0.1.2](https://github.com/clafi-fw/cpp/releases/tag/ClaFi-v0.1.2) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
+The pack uses [ClaFi 0.1.3](https://github.com/clafi-fw/cpp/releases/tag/ClaFi-v0.1.3) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
 
 ```powershell
 git submodule update --init
