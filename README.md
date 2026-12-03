@@ -12,7 +12,7 @@ Choose **Settings** to open the scene’s ClaFi dialog. **OK** saves the choices
 
 | Page | Controls |
 | --- | --- |
-| Scene | Watch the live preview and adjust the options offered by the scene. Mill and Chase have themes, particles and lightning. Earth has globe styles and orbit gestures. High Wire has city themes, individual or split camera views, camera sway, drag and zoom. Choose **Follow her** beneath the camera cards to track the tightrope walker with the rooftop camera. It leaves more room on the side she faces, including when she steps backward. After a drag, the camera keeps your chosen height while her whole figure fits and centers her vertically if she would be clipped. Comet can hide its foreground and Orrery can show orbital paths. |
+| Scene | Watch the live preview and adjust the options offered by the scene. Mill and Chase have themes, particles and lightning. Earth has globe styles and orbit gestures. High Wire has city themes, individual or split camera views, camera sway, drag and zoom. Choose **Follow her** beneath the camera cards to track the tightrope walker with the rooftop camera. It pans gradually and leaves more room on the side she faces, including when she steps backward. Releasing a drag eases the horizontal pan back over three seconds. After a drag, the camera keeps your chosen height while her whole figure fits and centers her vertically if she would be clipped. Comet can hide its foreground and Orrery can show orbital paths. |
 | Performance | Choose CPU or GPU (Direct2D) playback, select a full-screen CPU render scale from 25% to 100%, and choose Unlimited, 15, 30 or 60 fps. |
 | Information | Read the scene description, its cycle duration at normal speed, the ClaFi version and any scene credits. |
 
@@ -22,7 +22,7 @@ Full-screen playback defaults to CPU rendering at 50% scale and an unlimited fra
 
 Use Visual Studio 2026 with the **Desktop development with C++** workload, the v145 compiler, C++ standard library modules and a Windows SDK. The x64 build uses AVX2.
 
-The pack uses [ClaFi 0.1.6](https://github.com/clafi-fw/cpp/releases/tag/ClaFi-v0.1.6) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
+The pack uses [ClaFi 0.1.7](https://github.com/clafi-fw/cpp/releases/tag/ClaFi-v0.1.7) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
 
 ```powershell
 git submodule update --init
