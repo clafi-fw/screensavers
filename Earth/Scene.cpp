@@ -2,7 +2,7 @@
 
 import ClaFi.PathArt.EarthScene;
 
-namespace MillSceneScreensavers
+namespace ClaFiScreensavers
 {
     std::unique_ptr<ClaFi::PathArt::Scene> createScene(ClaFi::Dom::Section& views)
     {

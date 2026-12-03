@@ -6,6 +6,8 @@
 import ClaFi.Platform.Windows;
 import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.App.WindowApplication;
+import ClaFi.App.Information;
+import ClaFi.Controls.SceneOptions;
 import ClaFiApps.StarterTheme;
 import ClaFi.Controls.Panel;
 import ClaFi.Controls.ScrollBox;
@@ -15,12 +17,7 @@ import ClaFi.Controls.TabbedBox;
 import ClaFi.Controls.TabStrip;
 import ClaFi.Controls.PageControl;
 import ClaFi.Controls.DialogTitle;
-import ClaFi.Controls.ComboBox;
-import ClaFi.Controls.TextItems;
-import ClaFi.Controls.CheckBox;
 import ClaFi.Controls.Label;
-import ClaFi.Controls.Slider;
-import ClaFi.Controls.Base.SliderBase;
 import ClaFi.Controls.Button;
 import ClaFi.Core.Foundation;
 import ClaFi.Core.System.Props;
@@ -36,7 +33,7 @@ import ClaFi.Core.AppTheme_Metrics;
 import ClaFi.Core.System.Animation;
 import ClaFi.Core.System.Events;
 
-namespace MillSceneScreensavers
+namespace ClaFiScreensavers
 {
     using namespace ClaFi;
     using namespace ClaFi::Controls;
@@ -63,8 +60,10 @@ namespace MillSceneScreensavers
         FloatRect localBounds() const { return { 0, 0, m_area.width(), m_area.height() }; }
         FloatPoint m_velocity{};
         Clock::time_point m_lastMove{};
-        Clock::time_point m_lastFrame{ Clock::now() };
-        double m_sceneSeconds{};
+        Clock::time_point m_start{ Clock::now() };
+    public:
+        PathArt::SceneTime time() const { return m_settings.timeAt(std::chrono::duration<double>(Clock::now() - m_start).count()); }
+    private:
         EventRepeater m_tick;
     };
 
@@ -84,11 +83,8 @@ namespace MillSceneScreensavers
             return;
         if (size.x != m_canvas.width() || size.y != m_canvas.height())
             m_canvas.resize(size);
-        const auto now = Clock::now();
-        const std::chrono::duration<double> elapsed = now - m_lastFrame;
-        m_lastFrame = now;
-        m_sceneSeconds += elapsed.count() * m_settings.playbackRate;
-        if (const auto* bitmap = drawFrame(m_settings, m_canvas, nullptr, size, m_sceneSeconds))
+        const std::chrono::duration<double> elapsed = Clock::now() - m_start;
+        if (const auto* bitmap = drawFrame(m_settings, m_canvas, nullptr, size, elapsed.count()))
             event.canvas().drawBitmap(*bitmap, m_area.topLeft());
     }
 
@@ -165,29 +161,6 @@ namespace MillSceneScreensavers
             Panel::nestedDoubleClick(event);
     }
 
-    void addOption(StackPanel& page, Option& option)
-    {
-        if (option.checkbox)
-        {
-            CheckBox& box = page.add<CheckBox>(Text{ option.label }, TooltipText{ option.tooltip });
-            box.onGetState([&option](GetStateEvent& e) { e.state.selected = option.selected != 0; });
-            box.onClick([&option, &box](ClickEvent&) {
-                option.choose(!option.selected);
-                box.invalidateState();
-            });
-            return;
-        }
-        StackPanel& row = page.add<StackPanel>(Orientation::Horizontal, Spacing{ 12 });
-        row.add<Label>(Text{ option.label }, VerticalAlign::Center).setFixedWidth(124);
-        TextItems items;
-        for (const auto text : option.items)
-            items.emplace_back(Text{ text });
-        ComboBox& picker = row.add<ComboBox>(std::move(items), ItemIndex{ option.selected },
-            TooltipText{ option.tooltip });
-        picker.setFixedWidth(220);
-        picker.onPick([&option](ComboBoxPickEvent& e) { option.choose(e.itemIndex()); });
-    }
-
     class SettingsForm : public Panel
     {
     public:
@@ -198,13 +171,14 @@ namespace MillSceneScreensavers
     private:
         void accept();
         Settings& m_settings;
+        SceneOptions* m_options{};
     };
 
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
         : Panel{ params, UiElement::Dialog, PreferredSize{ 510, 496 }, MinSize{ 408, 275 } },
           m_settings{ settings }
     {
-        const Text title{ settings.scene->name(), L" settings" };
+        const Text title{ L"ClaFi ", settings.scene->name(), L" settings" };
         form().setWindowTitle(title.plainText());
         createTopBar<DialogTitle>(title, TitleButtons::Close);
         TabbedBox& tabs = createBody<TabbedBox>(TabsOrientation::HorizontalTop);
@@ -219,7 +193,7 @@ namespace MillSceneScreensavers
             return scroll.body();
         };
         StackPanel& scenePage = addPage(L"Scene");
-        scenePage.add<ScenePreview>(settings);
+        ScenePreview& preview = scenePage.add<ScenePreview>(settings);
         if (!settings.scene->gestures().empty())
         {
             Text hint;
@@ -227,43 +201,41 @@ namespace MillSceneScreensavers
                 hint << gesture.name << L" " << gesture.effect << L". ";
             scenePage.add<Label>(hint, WordWrap::Yes);
         }
-        for (Option& option : settings.appearance)
-            addOption(scenePage, option);
-        StackPanel& speedRow = scenePage.add<StackPanel>(Orientation::Horizontal, Spacing{ 12 });
-        speedRow.add<Label>(L"Playback speed", VerticalAlign::Center).setFixedWidth(124);
-        Slider& speed = speedRow.add<Slider>(ScrollAxis::Horizontal, SliderButtonMark::PlusMinus,
-            TooltipText{ L"Drag left to reverse, center to pause, or right to play forward." });
-        speed.setFixedWidth(160);
-        speed.setMaxPosition(128);
-        speed.setRelativePosition(0.5f + std::copysign(std::sqrt(std::abs(settings.playbackRate)),
-            settings.playbackRate) / 8.0f, false);
-        const auto speedText = [&settings] {
-            return settings.playbackRate == 0 ? Text{ L"Paused" } :
-                Text{ std::format(L"{:.3g}x", settings.playbackRate) };
-        };
-        Label& rate = speedRow.add<Label>(speedText(), VerticalAlign::Center);
-        speed.onChange([&settings, &speed, &rate, speedText](SliderChangeEvent&) {
-            const float distance = (speed.relativePosition() - 0.5f) * 8.0f;
-            settings.playbackRate = std::copysign(distance * distance, distance);
-            rate.text() = speedText();
-            rate.invalidateFormAlign();
-            rate.invalidate();
+        m_options = &scenePage.add<SceneOptions>(*settings.scene, SceneOptionBindings{
+            .theme = settings.theme, .weather = settings.weather,
+            .setTheme = [&settings](std::size_t index, SceneOptionEdit edit) {
+                if (edit == SceneOptionEdit::Pick)
+                    settings.theme = index;
+                settings.scene->setTheme(index);
+            },
+            .setWeather = [&settings](const PathArt::SceneWeather& weather, SceneOptionEdit edit) {
+                if (edit == SceneOptionEdit::Pick)
+                    settings.weather = weather;
+                settings.scene->setWeather(weather);
+            },
+            .setLook = [&settings](std::size_t index, SceneOptionEdit) {
+                settings.scene->setLook(static_cast<PathArt::SceneLook>(index));
+            },
+            .choose = [&settings](std::size_t choice, std::size_t option) { settings.scene->chooseOption(choice, option); },
+            .toggle = [&settings](std::size_t index) { settings.scene->setSwitch(index, !settings.scene->isSwitchOn(index)); },
+            .viewChanged = [&preview] { preview.invalidate(); },
+            .time = [&preview] { return preview.time(); }
         });
-
         StackPanel& performance = addPage(L"Performance");
-        addOption(performance, settings.renderer);
-        addOption(performance, settings.resolution);
-        addOption(performance, settings.frameRate);
-        performance.add<Label>(Text{ L"GPU playback and the Windows preview use native resolution." });
+        performance.add<GraphicsSettings>(settings.graphics);
+        tabs.strip().onCurrentItemChange([this, firstTab](CurrentItemChangeEvent& event) {
+            if (event.previousItem == firstTab)
+                m_options->restorePreview();
+        });
 
         StackPanel& info = addPage(L"Information");
         info.add<Label>(Text{ BoldText{ settings.scene->name() } });
         wchar_t description[192]{};
         if (LoadStringW(GetModuleHandleW(nullptr), 2, description, 192))
             info.add<Label>(Text{ description }, WordWrap::Yes);
-        info.add<Label>(Text{ L"MillScene Screensavers" });
-        info.add<Label>(Text{ L"ClaFi framework ", CLAFI_FRAMEWORK_VERSION });
-        info.add<Label>(Text{ L"One animation cycle at 1x takes ",
+        info.add<Label>(Text{ L"ClaFi Screensavers" });
+        info.add<LabelWithTextLayout>(builtWithClaFi());
+        info.add<Label>(Text{ L"One animation cycle takes ",
             std::to_wstring(settings.scene->cycleDuration().count()), L" seconds." });
         if (settings.scene->name() == L"Earth")
             info.add<Label>(Text{ L"Map data from Natural Earth." });
@@ -284,6 +256,7 @@ namespace MillSceneScreensavers
 
     void SettingsForm::accept()
     {
+        m_options->restorePreview();
         const LSTATUS status = m_settings.save();
         if (status != ERROR_SUCCESS)
         {
@@ -318,7 +291,7 @@ namespace MillSceneScreensavers
         wchar_t title[64]{};
         LoadStringW(GetModuleHandleW(nullptr), 1, title, 64);
         const ApplicationProperties properties{
-            .name = Text{ title, L" settings" }, .publisher = L"MillScene Screensavers",
+            .name = Text{ title, L" settings" }, .publisher = L"ClaFi",
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }
         };
         WindowApplication<Win32Platform> app{ { GetModuleHandleW(nullptr) }, properties, {} };

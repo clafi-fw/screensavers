@@ -1,4 +1,4 @@
-# MillScene Screensavers
+# ClaFi Screensavers
 
 Twelve standalone Windows screen savers drawn by the ClaFi PathArt renderer. Each scene has its own project, icon and `.scr` file.
 
@@ -12,30 +12,30 @@ Choose **Settings** to open the scene’s ClaFi dialog. **OK** saves the choices
 
 | Page | Controls |
 | --- | --- |
-| Scene | Watch the live preview and adjust playback from 16× reverse through pause to 16× forward. Mill and Chase have themes, particles and lightning. Earth has globe styles and orbit gestures. High Wire has city themes, individual or split camera views, camera sway, drag and zoom. Comet can hide its foreground and Orrery can show orbital paths. |
-| Performance | Choose CPU or GPU (Direct2D) playback, select a full-screen CPU render scale from 25% to 100%, and set a 15, 30 or 60 fps limit. |
+| Scene | Watch the live preview and adjust the options offered by the scene. Mill and Chase have themes, particles and lightning. Earth has globe styles and orbit gestures. High Wire has city themes, individual or split camera views, camera sway, drag and zoom. Comet can hide its foreground and Orrery can show orbital paths. |
+| Performance | Choose CPU or GPU (Direct2D) playback, select a full-screen CPU render scale from 25% to 100%, and choose Unlimited, 15, 30 or 60 fps. |
 | Information | Read the scene description, its cycle duration at normal speed, the ClaFi version and any scene credits. |
 
-Full-screen playback defaults to CPU rendering at 50% scale and 30 fps. A previously saved full-resolution preference carries forward. GPU playback and the Windows preview render at their window size. If Direct2D presentation fails, playback continues using the CPU renderer.
+Full-screen playback defaults to CPU rendering at 50% scale and an unlimited frame rate. A previously saved full-resolution preference carries forward. GPU playback and the Windows preview render at their window size. If Direct2D presentation fails, playback continues using the CPU renderer.
 
 ## Build
 
 Use Visual Studio 2026 with the **Desktop development with C++** workload, the v145 compiler, C++ standard library modules and a Windows SDK. The x64 build uses AVX2.
 
-The pack uses [ClaFi 0.1.0](https://github.com/clafi-fw/cpp/releases/tag/ClaFi-v0.1.0) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
+The pack uses [ClaFi 0.1.1](https://github.com/clafi-fw/cpp/releases/tag/ClaFi-v0.1.1) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
 
 ```powershell
 git submodule update --init
 ```
 
-Open **MillScene Screensavers.slnx**, select **Release | x64**, and build the solution. From a Visual Studio Developer PowerShell, the equivalent command is
+Open **ClaFi Screensavers.slnx**, select **Release | x64**, and build the solution. From a Visual Studio Developer PowerShell, the equivalent command is
 
 ```powershell
-msbuild "MillScene Screensavers.slnx" /p:Configuration=Release /p:Platform=x64
+msbuild "ClaFi Screensavers.slnx" /p:Configuration=Release /p:Platform=x64
 ```
 
 To build a single scene, pass its project file in place of the solution, for example `"High Wire/High Wire.vcxproj"`.
 
-The solution compiles the pinned ClaFi source into a static library once. Each saver links its scene, the shared settings GUI and the renderer code it uses into its own executable. It uses the system graphics libraries for Direct2D and DirectComposition. Each project produces `dist/x64/Release/<scene>/<scene>.scr`. Each file can be distributed on its own.
+The solution compiles the pinned ClaFi source into a static library once. Each saver links its scene, the shared settings GUI and the renderer code it uses into its own executable. It uses the system graphics libraries for Direct2D and DirectComposition. Each project produces `dist/x64/Release/<scene>/ClaFi <scene>.scr`. Each file can be distributed on its own.
 
 The scenes and their icons come from ClaFi. The framework’s license is included in [ClaFi-LICENSE.txt](ClaFi-LICENSE.txt).

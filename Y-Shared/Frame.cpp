@@ -1,6 +1,6 @@
 #include "Frame.h"
 
-namespace MillSceneScreensavers
+namespace ClaFiScreensavers
 {
     using namespace ClaFi;
 

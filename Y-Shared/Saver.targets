@@ -14,9 +14,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemDefinitionGroup>
-    <ClCompile>
-      <PreprocessorDefinitions>CLAFI_FRAMEWORK_VERSION=L"$([System.IO.File]::ReadAllText('$(PackRoot)Dependencies\ClaFi\version.txt').Trim())";%(PreprocessorDefinitions)</PreprocessorDefinitions>
-    </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <AdditionalDependencies>ScrnSavw.lib;Comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>

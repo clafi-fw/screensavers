@@ -1,3 +1,3 @@
-#define SCENE_TITLE "Bot Talent"
+#define SCENE_TITLE "ClaFi Bot Talent"
 #define SCENE_DESCRIPTION "An android performs a series of acts on a curtained stage."
 #include "../Y-Shared/Saver.rc2"

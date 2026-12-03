@@ -10,7 +10,7 @@ import ClaFi.Platform.Windows.Composition;
 import ClaFi.Platform.Windows.D2D;
 import ClaFi.Core.System.Animation;
 
-namespace MillSceneScreensavers
+namespace ClaFiScreensavers
 {
     int runSettings(HWND owner);
 }
@@ -20,7 +20,7 @@ namespace
     using namespace ClaFi;
     using Clock = std::chrono::steady_clock;
     constexpr UINT_PTR k_frameTimer = 1;
-    using namespace MillSceneScreensavers;
+    using namespace ClaFiScreensavers;
     namespace Windows = ClaFi::PlatformImplementation::Windows;
 
     class GpuSurface
@@ -82,7 +82,7 @@ namespace
             if (width <= 0 || height <= 0)
                 return;
             const std::chrono::duration<double> elapsed = Clock::now() - m_start;
-            const double sceneSeconds = elapsed.count() * m_settings.playbackRate;
+            const double sceneSeconds = elapsed.count();
             if (m_settings.useGpu() && !m_gpuFailed)
             {
                 try
@@ -141,7 +141,7 @@ LRESULT WINAPI ScreenSaverProc(HWND window, UINT message, WPARAM wParam, LPARAM 
             // ScreenSaverProc supplies the frame clock for every scene in this process.
             ClaFi::AnimationController::usePlatformTimer(false);
             auto state = std::make_unique<Animation>(window);
-            if (!SetTimer(window, k_frameTimer, state->interval(), nullptr))
+            if (state->interval() && !SetTimer(window, k_frameTimer, state->interval(), nullptr))
                 return -1;
             SetWindowLongPtrW(window, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(state.release()));
         }
@@ -175,6 +175,8 @@ LRESULT WINAPI ScreenSaverProc(HWND window, UINT message, WPARAM wParam, LPARAM 
             PostMessageW(window, WM_CLOSE, 0, 0);
         }
         EndPaint(window, &paint);
+        if (animation && !animation->interval())
+            InvalidateRect(window, nullptr, FALSE);
         return 0;
     }
     case WM_DESTROY:
@@ -193,7 +195,7 @@ BOOL WINAPI ScreenSaverConfigureDialog(HWND dialog, UINT message, WPARAM, LPARAM
     int result = IDCANCEL;
     try
     {
-        result = MillSceneScreensavers::runSettings(dialog);
+        result = ClaFiScreensavers::runSettings(dialog);
     }
     catch (const std::exception& error)
     {
