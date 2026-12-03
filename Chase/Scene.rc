@@ -1,0 +1,2 @@
+#define SCENE_TITLE "Chase"
+#include "../Shared/Saver.rc2"

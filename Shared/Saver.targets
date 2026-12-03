@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="Build.props" />
+  <ItemGroup>
+    <ClCompile Include="Scene.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)ScreenSaver.cpp" />
+    <ResourceCompile Include="Scene.rc" />
+    <Image Include="Scene.ico" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)ClaFi.vcxproj">
+      <Project>{34C30172-C7C1-47C4-B337-B0954A91E3CE}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>ScrnSavw.lib;Comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>$(MSBuildThisFileDirectory)ScreenSaver.def</ModuleDefinitionFile>
+      <ImportLibrary>$(IntDir)$(TargetName).lib</ImportLibrary>
+      <GenerateDebugInformation Condition="'$(Configuration)' == 'Release'">false</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableDpiAwareness>PerMonitorHighDPIAware</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

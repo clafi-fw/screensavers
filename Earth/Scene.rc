@@ -1,0 +1,2 @@
+#define SCENE_TITLE "Earth"
+#include "../Shared/Saver.rc2"

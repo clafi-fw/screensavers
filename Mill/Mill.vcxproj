@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C1377753-4AE0-400D-A4CA-5A272D775026}</ProjectGuid>
+  </PropertyGroup>
+  <Import Project="..\Shared\Saver.targets" />
+</Project>

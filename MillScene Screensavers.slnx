@@ -1,0 +1,20 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/ClaFi.vcxproj" />
+  </Folder>
+  <Project Path="Bot Talent/Bot Talent.vcxproj" />
+  <Project Path="Chase/Chase.vcxproj" />
+  <Project Path="Clockwork/Clockwork.vcxproj" />
+  <Project Path="Comet/Comet.vcxproj" />
+  <Project Path="Earth/Earth.vcxproj" />
+  <Project Path="Ghost/Ghost.vcxproj" />
+  <Project Path="High Wire/High Wire.vcxproj" />
+  <Project Path="Jellyfish/Jellyfish.vcxproj" />
+  <Project Path="Lighthouse/Lighthouse.vcxproj" />
+  <Project Path="Mill/Mill.vcxproj" />
+  <Project Path="Orrery/Orrery.vcxproj" />
+  <Project Path="Soft Hours/Soft Hours.vcxproj" />
+</Solution>
