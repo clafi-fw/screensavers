@@ -1,0 +1,3 @@
+[submodule "Dependencies/ClaFi"]
+	path = Dependencies/ClaFi
+	url = https://github.com/clafi-fw/cpp.git

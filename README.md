@@ -14,13 +14,19 @@ Right-click a scene’s `.scr` file and choose **Test** to play it, or **Install
 
 Use Visual Studio 2026 with the **Desktop development with C++** workload, the v145 compiler, C++ standard library modules and a Windows SDK. The x64 build uses AVX2.
 
-Clone [ClaFi](https://github.com/clafi-fw/cpp) into a folder named `ClaFi` beside this repository. Open **MillScene Screensavers.slnx**, select **Release | x64**, and build the solution. From a Visual Studio Developer PowerShell, the equivalent command is
+The pack uses [ClaFi 0.1.0](https://github.com/clafi-fw/cpp/releases/tag/ClaFi-v0.1.0) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
+
+```powershell
+git submodule update --init
+```
+
+Open **MillScene Screensavers.slnx**, select **Release | x64**, and build the solution. From a Visual Studio Developer PowerShell, the equivalent command is
 
 ```powershell
 msbuild "MillScene Screensavers.slnx" /p:Configuration=Release /p:Platform=x64
 ```
 
-For a checkout elsewhere, set the `ClaFiRoot` environment variable to its full path before opening Visual Studio, or pass `/p:ClaFiRoot=...` to MSBuild. To build a single scene, pass its project file in place of the solution, for example `"High Wire/High Wire.vcxproj"`.
+To build a single scene, pass its project file in place of the solution, for example `"High Wire/High Wire.vcxproj"`.
 
 The solution compiles ClaFi into a static library once. Each project links its own scene and produces `dist/x64/Release/<scene>/<scene>.scr`. Each file can be distributed on its own.
 

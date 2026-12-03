@@ -6,10 +6,12 @@
   </PropertyGroup>
   <Import Project="Build.props" />
   <PropertyGroup>
-    <ClaFiRoot Condition="'$(ClaFiRoot)' == '' and Exists('$(PackRoot)..\ClaFi\Source')">$(PackRoot)..\ClaFi</ClaFiRoot>
-    <ClaFiRoot Condition="'$(ClaFiRoot)' == ''">$(PackRoot)..\..\Lib\ClaFi</ClaFiRoot>
+    <ClaFiItems>$(PackRoot)Dependencies\ClaFi\Visual Studio Shared Items\ClaFi.vcxitems</ClaFiItems>
     <ClaFiNoDiagnostic>true</ClaFiNoDiagnostic>
   </PropertyGroup>
-  <Import Project="$(ClaFiRoot)\Visual Studio Shared Items\ClaFi.vcxitems" Label="Shared" />
+  <Import Project="$(ClaFiItems)" Condition="Exists('$(ClaFiItems)')" Label="Shared" />
+  <Target Name="CheckClaFiSubmodule" BeforeTargets="PrepareForBuild" Condition="!Exists('$(ClaFiItems)')">
+    <Error Text="Run git submodule update --init from the screensaver repository to fetch the pinned ClaFi release." />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
