@@ -1,3 +1,3 @@
-#define SCENE_TITLE "ClaFi High Wire"
+#define SCENE_NAME "High Wire"
 #define SCENE_DESCRIPTION "A performer walks a wire high above a city avenue."
 #include "../Y-Shared/Saver.rc2"

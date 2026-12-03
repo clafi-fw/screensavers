@@ -288,12 +288,14 @@ namespace ClaFiScreensavers
 
     int runSettings(HWND owner)
     {
-        Settings settings;
+        wchar_t sceneName[64]{};
+        LoadStringW(GetModuleHandleW(nullptr), 3, sceneName, 64);
         const ApplicationProperties properties{
-            .name = Text{ settings.scene->name(), L" settings" }, .publisher = L"ClaFi",
+            .name = Text{ sceneName, L" settings" }, .publisher = L"ClaFi",
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }
         };
         WindowApplication<Win32Platform> app{ { GetModuleHandleW(nullptr) }, properties, {} };
+        Settings settings;
         auto form = app.createDialog<SettingsForm>(settings);
         const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(form->window()).handle();
         SetWindowLongPtrW(window, GWLP_HWNDPARENT, reinterpret_cast<LONG_PTR>(owner));

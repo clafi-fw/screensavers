@@ -3,13 +3,15 @@
 // The Windows screen saver library reserves string 1, icon 100 and dialog 2003.
 STRINGTABLE
 BEGIN
-    1 SCENE_TITLE
+    1 "ClaFi " SCENE_NAME
     2 SCENE_DESCRIPTION
+    3 SCENE_NAME
 END
 
 100 ICON "Scene.ico"
 
 2003 DIALOGEX 0, 0, 0, 0
 STYLE WS_POPUP
+CAPTION SCENE_NAME
 BEGIN
 END

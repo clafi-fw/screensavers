@@ -1,3 +1,3 @@
-#define SCENE_TITLE "ClaFi Jellyfish"
+#define SCENE_NAME "Jellyfish"
 #define SCENE_DESCRIPTION "Jellyfish pulse through the water."
 #include "../Y-Shared/Saver.rc2"
