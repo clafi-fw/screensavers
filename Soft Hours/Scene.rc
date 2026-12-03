@@ -1,2 +1,3 @@
 #define SCENE_TITLE "Soft Hours"
+#define SCENE_DESCRIPTION "Soft clocks hang over a surreal landscape."
 #include "../Y-Shared/Saver.rc2"

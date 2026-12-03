@@ -8,7 +8,15 @@ The pack includes Bot Talent, Chase, Clockwork, Comet, Earth, Ghost, High Wire, 
 
 Right-click a scene’s `.scr` file and choose **Test** to play it, or **Install** to select it in Windows Screen Saver Settings. On Windows 11 these commands may appear under **Show more options**. Leave an installed file in its chosen location. Moving the mouse or pressing a key ends full-screen playback.
 
-**Settings** saves the render resolution separately for each scene. Full-screen playback defaults to half the display width and height. Select **Render at full resolution** for finer detail. The small preview always renders at its own size.
+Choose **Settings** to open the scene’s ClaFi dialog. **OK** saves the choices for that screen saver. **Cancel** or **Esc** discards the edits.
+
+| Page | Controls |
+| --- | --- |
+| Scene | Watch the live preview and adjust playback from 16× reverse through pause to 16× forward. Mill and Chase have themes, particles and lightning. Earth has globe styles and orbit gestures. High Wire has city themes, individual or split camera views, camera sway, drag and zoom. Comet can hide its foreground and Orrery can show orbital paths. |
+| Performance | Choose CPU or GPU (Direct2D) playback, select a full-screen CPU render scale from 25% to 100%, and set a 15, 30 or 60 fps limit. |
+| Information | Read the scene description, its cycle duration at normal speed, the ClaFi version and any scene credits. |
+
+Full-screen playback defaults to CPU rendering at 50% scale and 30 fps. A previously saved full-resolution preference carries forward. GPU playback and the Windows preview render at their window size. If Direct2D presentation fails, playback continues using the CPU renderer.
 
 ## Build
 
@@ -28,6 +36,6 @@ msbuild "MillScene Screensavers.slnx" /p:Configuration=Release /p:Platform=x64
 
 To build a single scene, pass its project file in place of the solution, for example `"High Wire/High Wire.vcxproj"`.
 
-The solution compiles ClaFi into a static library once. Each project links its own scene and produces `dist/x64/Release/<scene>/<scene>.scr`. Each file can be distributed on its own.
+The solution compiles the pinned ClaFi source into a static library once. Each saver links its scene, the shared settings GUI and the renderer code it uses into its own executable. It uses the system graphics libraries for Direct2D and DirectComposition. Each project produces `dist/x64/Release/<scene>/<scene>.scr`. Each file can be distributed on its own.
 
 The scenes and their icons come from ClaFi. The framework’s license is included in [ClaFi-LICENSE.txt](ClaFi-LICENSE.txt).

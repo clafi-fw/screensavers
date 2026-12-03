@@ -1,2 +1,3 @@
 #define SCENE_TITLE "Earth"
+#define SCENE_DESCRIPTION "Watch day turn to night from a satellite orbiting Earth."
 #include "../Y-Shared/Saver.rc2"

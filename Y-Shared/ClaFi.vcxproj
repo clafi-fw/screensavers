@@ -9,6 +9,12 @@
     <ClaFiItems>$(PackRoot)Dependencies\ClaFi\Visual Studio Shared Items\ClaFi.vcxitems</ClaFiItems>
     <ClaFiNoDiagnostic>true</ClaFiNoDiagnostic>
   </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cppm" />
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cpp">
+      <ObjectFileName>$(IntDir)StarterTheme.implementation.obj</ObjectFileName>
+    </ClCompile>
+  </ItemGroup>
   <Import Project="$(ClaFiItems)" Condition="Exists('$(ClaFiItems)')" Label="Shared" />
   <Target Name="CheckClaFiSubmodule" BeforeTargets="PrepareForBuild" Condition="!Exists('$(ClaFiItems)')">
     <Error Text="Run git submodule update --init from the screensaver repository to fetch the pinned ClaFi release." />

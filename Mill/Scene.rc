@@ -1,2 +1,3 @@
 #define SCENE_TITLE "Mill"
+#define SCENE_DESCRIPTION "A waterwheel turns beside a valley pond."
 #include "../Y-Shared/Saver.rc2"

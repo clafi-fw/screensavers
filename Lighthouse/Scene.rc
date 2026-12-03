@@ -1,2 +1,3 @@
 #define SCENE_TITLE "Lighthouse"
+#define SCENE_DESCRIPTION "A lighthouse sweeps its beam over the water."
 #include "../Y-Shared/Saver.rc2"

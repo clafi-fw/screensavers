@@ -4,8 +4,8 @@ import ClaFi.PathArt.ClockworkScene;
 
 namespace MillSceneScreensavers
 {
-    std::unique_ptr<ClaFi::PathArt::Scene> createScene()
+    std::unique_ptr<ClaFi::PathArt::Scene> createScene(ClaFi::Dom::Section& views)
     {
-        return std::make_unique<ClaFi::PathArt::ClockworkScene>();
+        return makeScene<ClaFi::PathArt::ClockworkScene>(views);
     }
 }

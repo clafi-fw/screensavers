@@ -1,2 +1,3 @@
 #define SCENE_TITLE "Comet"
+#define SCENE_DESCRIPTION "A comet crosses the night sky and falls behind the mountains."
 #include "../Y-Shared/Saver.rc2"

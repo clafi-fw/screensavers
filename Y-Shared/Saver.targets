@@ -4,6 +4,9 @@
   <ItemGroup>
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)ScreenSaver.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Settings.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)SettingsDialog.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Frame.cpp" />
     <ResourceCompile Include="Scene.rc" />
     <Image Include="Scene.ico" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)ClaFi.vcxproj">
@@ -11,6 +14,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>CLAFI_FRAMEWORK_VERSION=L"$([System.IO.File]::ReadAllText('$(PackRoot)Dependencies\ClaFi\version.txt').Trim())";%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <AdditionalDependencies>ScrnSavw.lib;Comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>

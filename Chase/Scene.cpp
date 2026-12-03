@@ -4,8 +4,8 @@ import ClaFi.PathArt.ChaseScene;
 
 namespace MillSceneScreensavers
 {
-    std::unique_ptr<ClaFi::PathArt::Scene> createScene()
+    std::unique_ptr<ClaFi::PathArt::Scene> createScene(ClaFi::Dom::Section& views)
     {
-        return std::make_unique<ClaFi::PathArt::ChaseScene>();
+        return makeScene<ClaFi::PathArt::ChaseScene>(views);
     }
 }

@@ -1,2 +1,3 @@
 #define SCENE_TITLE "Ghost"
+#define SCENE_DESCRIPTION "A ghost traces a figure eight over a moonlit graveyard."
 #include "../Y-Shared/Saver.rc2"

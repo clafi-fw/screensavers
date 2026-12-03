@@ -1,2 +1,3 @@
 #define SCENE_TITLE "Clockwork"
+#define SCENE_DESCRIPTION "A pendulum drives a train of brass and copper gears."
 #include "../Y-Shared/Saver.rc2"
