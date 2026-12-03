@@ -2,8 +2,8 @@
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
-  <Folder Name="/Shared/">
-    <Project Path="Shared/ClaFi.vcxproj" />
+  <Folder Name="/Y-Shared/">
+    <Project Path="Y-Shared/ClaFi.vcxproj" />
   </Folder>
   <Project Path="Bot Talent/Bot Talent.vcxproj" />
   <Project Path="Chase/Chase.vcxproj" />
