@@ -34,6 +34,26 @@ namespace
     using namespace ClaFiScreensavers;
     using Clock = std::chrono::steady_clock;
 
+    void migrateSettingsFolder(const ApplicationProperties& properties)
+    {
+        const std::filesystem::path root{ Platform::appDataPath() };
+        if (root.empty())
+            return;
+
+        const auto& scene = properties.name.plainText();
+        const auto folder = root / properties.publisher / scene;
+        const auto previous = root / L"ClaFi" / (scene + L" screen saver");
+        if (std::filesystem::exists(folder) || !std::filesystem::is_directory(previous))
+            return;
+
+        std::filesystem::create_directory(folder.parent_path());
+        std::error_code error;
+        std::filesystem::rename(previous, folder, error);
+        // The picker can start a preview while the settings dialog is moving the same folder.
+        if (error && !std::filesystem::is_directory(folder))
+            throw std::filesystem::filesystem_error("Could not move the screen saver settings folder", previous, folder, error);
+    }
+
     enum class Mode { Settings, Playback, Preview };
 
     struct Launch
@@ -530,13 +550,14 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
             return 1;
         const UpdateSource source{ L"clafi-fw/screensavers", tagPrefix, L"PlaybackUpdate.cfg" };
         const ApplicationProperties properties{
-            .name = Text{ name, L" screen saver" }, .publisher = L"ClaFi",
+            .name = Text{ name }, .publisher = L"ClaFi Screensavers",
             .version = version,
             .updates = source,
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }, .offersRenderScale = true,
             .defaults = { .backend = BackendChoice::Cpu, .renderScalePercent = 50, .frameLimit = 0 },
             .checkForUpdatesAtStartup = false
         };
+        migrateSettingsFolder(properties);
         Win32Application app{ { instance }, properties, Settings::schema(saver) };
         // Suppress the framework's exit save. A preview can outlive a settings dialog,
         // and only the dialog's OK button commits changes.

@@ -548,7 +548,7 @@ namespace ClaFiScreensavers
             if (LoadStringW(GetModuleHandleW(nullptr), id, line, 192))
                 about << line << L"\n\n";
         }
-        about << ColoredText{ InkGrade::Muted, L"ClaFi Screensavers" } << L"\n\n" << builtWithClaFi();
+        about << ColoredText{ InkGrade::Muted, appContext().publisher() } << L"\n\n" << builtWithClaFi();
         if (settings.scene->name() == L"Earth")
             about << L"\n\nMap data from " << LinkText{ L"https://naturalearthdata.com", L"Natural Earth" } << L".";
         if (settings.scene->name() == L"Soft Hours")

@@ -2,6 +2,8 @@
 
 Twelve standalone Windows screen savers drawn by the ClaFi PathArt renderer. Each scene has its own project, icon and `.scr` file. Windows Screen Saver Settings lists `Mill.scr` as **ClaFi Mill** and uses the same naming pattern for all twelve scenes.
 
+Each scene stores its settings under the publisher name in roaming app data, for example `ClaFi Screensavers/Mill` or `ClaFi Screensavers/High Wire`.
+
 [Browse the screenshot gallery and download a scene](https://clafi-fw.github.io/screensavers/). Each screensaver has its own version, release notes and Windows x64 download.
 
 [Download the complete Windows x64 pack](https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip) to get all twelve `.scr` files in one **ClaFi Screensavers** folder. The [pack release notes](https://github.com/clafi-fw/screensavers/releases/latest) list each included version.
