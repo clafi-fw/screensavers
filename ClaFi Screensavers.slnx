@@ -3,18 +3,18 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/Y-Shared/">
-    <Project Path="Y-Shared/ClaFi.vcxproj" />
+    <Project Path="Y-Shared/ClaFi.vcxproj" Id="34c30172-c7c1-47c4-b337-b0954a91e3ce" />
   </Folder>
-  <Project Path="Bot Talent/Bot Talent.vcxproj" />
-  <Project Path="Chase/Chase.vcxproj" />
-  <Project Path="Clockwork/Clockwork.vcxproj" />
-  <Project Path="Comet/Comet.vcxproj" />
-  <Project Path="Earth/Earth.vcxproj" />
-  <Project Path="Ghost/Ghost.vcxproj" />
-  <Project Path="High Wire/High Wire.vcxproj" />
-  <Project Path="Jellyfish/Jellyfish.vcxproj" />
-  <Project Path="Lighthouse/Lighthouse.vcxproj" />
-  <Project Path="Mill/Mill.vcxproj" />
-  <Project Path="Orrery/Orrery.vcxproj" />
-  <Project Path="Soft Hours/Soft Hours.vcxproj" />
+  <Project Path="Bot Talent/Bot Talent.vcxproj" Id="15ed139e-3999-4268-916b-3219c02a7b46" />
+  <Project Path="Chase/Chase.vcxproj" Id="8d5ddeaa-f66d-438a-b19f-0334520f88e9" />
+  <Project Path="Clockwork/Clockwork.vcxproj" Id="4e650c40-c7a5-497e-8f44-475b165032ac" />
+  <Project Path="Comet/Comet.vcxproj" Id="148fba99-748b-488a-9876-900352fd4da4" />
+  <Project Path="Earth/Earth.vcxproj" Id="4da28a46-fb6d-47f6-99a4-8f2ebfb9b124" />
+  <Project Path="Ghost/Ghost.vcxproj" Id="c2893022-52c6-40c3-b49d-c886de1544ad" />
+  <Project Path="High Wire/High Wire.vcxproj" Id="08e2701e-7603-4548-80b5-bdc1dbe8d03a" />
+  <Project Path="Jellyfish/Jellyfish.vcxproj" Id="34c0b3d1-7b46-4847-8fc0-69e0c5106ab4" />
+  <Project Path="Lighthouse/Lighthouse.vcxproj" Id="5122d5db-f88c-4977-acba-04520a1b90fa" />
+  <Project Path="Mill/Mill.vcxproj" Id="c1377753-4ae0-400d-a4ca-5a272d775026" />
+  <Project Path="Orrery/Orrery.vcxproj" Id="4738d3cf-ed6d-4dd7-9685-6fee7880ed9e" />
+  <Project Path="Soft Hours/Soft Hours.vcxproj" Id="97af8405-3abb-42db-82c7-1404219e5c9d" />
 </Solution>
