@@ -450,14 +450,17 @@ namespace
         const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(form.window()).handle();
         input.sceneWindow = window;
         GetCursorPos(&input.origin);
+        if (parent)
+        {
+            SetWindowLongPtrW(window, GWL_STYLE, WS_CHILD | WS_DISABLED | WS_CLIPSIBLINGS);
+            SetLastError(ERROR_SUCCESS);
+            if (!SetParent(window, parent) && GetLastError() != ERROR_SUCCESS)
+                throw std::system_error(GetLastError(), std::system_category(), "Could not attach the screen saver preview");
+        }
         Screens screens;
         std::vector<std::unique_ptr<OutputWindow>> outputs;
-        const auto refresh = [&] {
-            auto connected = connectedScreens();
-            if (screens == connected)
-                return;
-            const auto* sceneScreen = playbackScreen(connected, settings.selectedScreen);
-            if (!parent && !connected.empty())
+        const auto placeOutputs = [&](const Screens& connected, const Screen* sceneScreen) {
+            if (!connected.empty())
             {
                 const auto& host = sceneScreen ? *sceneScreen : connected.front();
                 const auto& r = host.bounds;
@@ -472,33 +475,46 @@ namespace
             }
             else
                 outputs.clear();
-            form.setScreen(sceneScreen);
-            screens = std::move(connected);
         };
+        const auto refresh = [&] {
+            Screens connected = connectedScreens();
+            if (screens != connected)
+            {
+                const Screen* sceneScreen = playbackScreen(connected, settings.selectedScreen);
+                form.setScreen(sceneScreen);
+                if (form.isFullscreen())
+                    placeOutputs(connected, sceneScreen);
+                screens = std::move(connected);
+            }
+        };
+        ScreenWatcher watch{window, refresh};
+        // Showing and entering fullscreen can both paint synchronously.
+        refresh();
+        form.show();
         if (parent)
         {
-            SetWindowLongPtrW(window, GWL_STYLE, WS_CHILD | WS_DISABLED | WS_CLIPSIBLINGS);
-            SetLastError(ERROR_SUCCESS);
-            if (!SetParent(window, parent) && GetLastError() != ERROR_SUCCESS)
-                throw std::system_error(GetLastError(), std::system_category(), "Could not attach the screen saver preview");
-            form.show();
             form.window().setFrame({});
         }
         else
         {
-            form.show();
+            const Screen* sceneScreen = playbackScreen(screens, settings.selectedScreen);
+            if (!screens.empty())
+            {
+                const IntRect& bounds = sceneScreen ? sceneScreen->bounds : screens.front().bounds;
+                const POINT center{ std::midpoint(bounds.left, bounds.right), std::midpoint(bounds.top, bounds.bottom) };
+                if (MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) != MonitorFromPoint(center, MONITOR_DEFAULTTONEAREST)
+                    && !SetWindowPos(window, nullptr, center.x, center.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE))
+                    throw std::system_error(GetLastError(), std::system_category(), "Could not move the screen saver to its display");
+            }
             form.setFullscreen(true);
             if (!form.isFullscreen())
                 throw std::runtime_error("Could not switch the screen saver to full screen.");
             if (!SetWindowSubclass(window, saverInput, 1, reinterpret_cast<DWORD_PTR>(&input)))
                 throw std::runtime_error("Could not enable full-screen input.");
-            refresh();
+            placeOutputs(screens, sceneScreen);
             SetForegroundWindow(window);
             SetCursor(nullptr);
         }
-        ScreenWatcher watch{window, refresh};
-        if (parent)
-            refresh();
         form.start();
         if (updates && !parent && !owner)
             updates->startIfDue();

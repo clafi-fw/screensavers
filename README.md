@@ -20,7 +20,7 @@ To follow one scene through the code, start with [Mill/Scene.cpp](Mill/Scene.cpp
 
 Use Visual Studio 2026 with the **Desktop development with C++** workload, the v145 compiler, C++ standard library modules and a Windows SDK. The x64 build uses AVX2.
 
-The pack pins [ClaFi 0.1.7 with the automatic update fix](https://github.com/clafi-fw/cpp/commit/78eef5581871949f2d0b92b2c97afa1d1be0b409) through the `Dependencies/ClaFi` submodule. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
+The [ClaFi submodule](Dependencies/ClaFi) pins the framework version used by the pack. Clone the pack with `--recurse-submodules`. From an existing checkout, fetch the pinned source with the following command.
 
 ```powershell
 git submodule update --init

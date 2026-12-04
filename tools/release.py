@@ -1,4 +1,4 @@
-"""Refresh the static gallery or package a built Windows screensaver."""
+"""Refresh the gallery, package a screensaver or print its release notes."""
 
 import argparse
 import ctypes
@@ -33,6 +33,11 @@ class Scene:
     @property
     def archive(self):
         return f"{self.tag}-windows-x64.zip"
+
+    @property
+    def release_notes(self):
+        return (f"{self.description}\n\n"
+                f"[View the screenshot and collection](https://clafi-fw.github.io/screensavers/#{self.slug})")
 
 
 def scenes():
@@ -110,6 +115,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("gallery")
+    notes = commands.add_parser("notes")
+    notes.add_argument("scene", help="Scene name")
     pack = commands.add_parser("package")
     pack.add_argument("scene", nargs="?", help="Scene name (default: all)")
     args = parser.parse_args()
@@ -123,7 +130,10 @@ def main():
         selected = next((scene for scene in catalog if scene.name == args.scene), None)
         if selected is None:
             parser.error(f"Unknown scene: {args.scene}")
-        package(selected)
+        if args.command == "notes":
+            print(selected.release_notes)
+        else:
+            package(selected)
 
 
 if __name__ == "__main__":
