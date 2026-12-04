@@ -1,5 +1,5 @@
 #define SCENE_NAME "Comet"
-#define SCENE_VERSION "0.1.0"
+#define SCENE_VERSION "0.1.1"
 #define SCENE_TAG_PREFIX "comet-v"
 #define SCENE_DESCRIPTION "A comet crosses the night sky and falls behind the mountains."
 // The two fog banks take 26 and 72 forty-second cycles to turn.

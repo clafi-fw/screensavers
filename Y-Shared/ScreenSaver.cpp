@@ -14,14 +14,18 @@ import ClaFi.Controls.Panel;
 import ClaFi.Core.Foundation;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.UpdateCheck;
+import ClaFi.Core.DomEngine_Document;
+import ClaFi.Dom.Formats.ClaFi;
 import ClaFi.Core.System.Animation;
+import ClaFi.Core.System.Events;
 import ClaFi.Core.System.Utils;
+import ClaFi.Core.TextEngine;
 import ClaFi.Core.TextEngine.Text;
 import ClaFiApps.StarterTheme;
 
 namespace ClaFiScreensavers
 {
-    int runSettings(ClaFi::WindowApplicationBase&, Settings&, HWND owner);
+    int runSettings(ClaFi::WindowApplicationBase&, Settings&, HWND owner, const ClaFi::UpdateCheck* playbackAnswer = nullptr);
 }
 
 namespace
@@ -80,8 +84,8 @@ namespace
     class Playback : public Controls::Panel
     {
     public:
-        Playback(const CreateParams& params, Settings& settings, HWND previewParent)
-            : Panel{ params }, m_settings{ settings }, m_parent{ previewParent }
+        Playback(const CreateParams& params, Settings& settings, HWND previewParent, UpdateCheck* updates = nullptr)
+            : Panel{ params }, m_settings{ settings }, m_parent{ previewParent }, m_updates{ updates }
         {
         }
 
@@ -125,6 +129,14 @@ namespace
             }
             m_unlimited = !fps;
             nextFrame();
+            if (m_updates)
+            {
+                refreshUpdateNotice();
+                m_updateConnection = ScopedEventConnection{ m_updates->onChange([this](UpdateCheckEvent&) {
+                    refreshUpdateNotice();
+                }) };
+                m_updates->start();
+            }
         }
 
     private:
@@ -262,8 +274,41 @@ namespace
             }
         }
 
+        void refreshUpdateNotice()
+        {
+            if (m_updates->state() == UpdateState::Newer)
+                m_notice = Text{ ColoredText{ Color{255, 255, 255}, m_settings.scene->name(), L" ",
+                    m_updates->newerVersion(), L" is available.\nDownload link in Settings \u2192 Information." } };
+            else if (m_updates->state() == UpdateState::Latest)
+                m_notice = {};
+            invalidate();
+        }
+
+        void paintOverlay(PaintEvent& event) override
+        {
+            if (!m_screenSize.x || m_notice.empty())
+                return;
+            auto area = event.controlBounds();
+            const float margin = event.scale(12);
+            const float padding = event.scale(6);
+            area.inflate(-margin);
+            if (area.width() <= 2 * padding || area.height() <= 2 * padding)
+                return;
+            const auto size = textEngine().measureText(event.formContext(), m_notice,
+                MaxSize{area.width() - 2 * padding, area.height() - 2 * padding});
+            area.right = area.left + size.x + 2 * padding;
+            area.top = area.bottom - size.y - 2 * padding;
+            event.canvas().fillRectangle(area, Color{0, 0, 0, 210});
+            area.inflate(-padding);
+            textEngine().drawText(event.controlContext(), area, m_notice,
+                {VerticalTextAnchor::Top, HorizontalTextAnchor::Left});
+        }
+
         Settings& m_settings;
         HWND m_parent;
+        UpdateCheck* m_updates;
+        Text m_notice;
+        ScopedEventConnection m_updateConnection;
         IntSize m_previewSize{};
         IntSize m_screenSize{};
         std::unique_ptr<Graphics::Canvas> m_scaled;
@@ -396,11 +441,12 @@ namespace
         outputs.push_back(std::move(output));
     }
 
-    int runPlayback(AppContext& context, Settings& settings, HWND parent, Control* owner = nullptr)
+    int runPlayback(AppContext& context, Settings& settings, HWND parent, Control* owner = nullptr,
+        UpdateCheck* updates = nullptr)
     {
         PlaybackInput input{};
         Form<Playback> form{ context, parent ? WindowRole::Menu : WindowRole::Dialog,
-            owner, settings, parent };
+            owner, settings, parent, updates };
         const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(form.window()).handle();
         input.sceneWindow = window;
         GetCursorPos(&input.origin);
@@ -462,7 +508,7 @@ namespace ClaFiScreensavers
 {
     void previewPlayback(ClaFi::Control& owner, Settings& settings)
     {
-        runPlayback(owner.appContext(), settings, nullptr, &owner);
+        runPlayback(owner.appContext(), settings, nullptr, &owner, &owner.appContext().updateCheck());
     }
 }
 
@@ -480,10 +526,11 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
         if (!LoadStringW(instance, 3, name, 64) || !LoadStringW(instance, 6, version, 32)
             || !LoadStringW(instance, 7, tagPrefix, 64))
             return 1;
+        const UpdateSource source{ L"clafi-fw/screensavers", tagPrefix };
         const ApplicationProperties properties{
             .name = Text{ name, L" screen saver" }, .publisher = L"ClaFi",
             .version = version,
-            .updates = launch->mode == Mode::Settings ? UpdateSource{ L"clafi-fw/screensavers", tagPrefix } : UpdateSource{},
+            .updates = launch->mode == Mode::Settings ? source : UpdateSource{},
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }, .offersRenderScale = true,
             .defaults = { .backend = BackendChoice::Cpu, .renderScalePercent = 50, .frameLimit = 0 }
         };
@@ -492,9 +539,35 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
         // and only the dialog's OK button commits changes.
         app.context().setConfigFolderExists(false);
         Settings settings{ app, saver.create() };
+        if (launch->mode == Mode::Preview)
+            return runPlayback(app.context(), settings, launch->parent);
+
+        // The last playback answer is shared with Settings. A running saver never writes
+        // the scene preferences or the user's automatic-check choice.
+        const auto cachePath = app.config().path().parent_path() / L"PlaybackUpdate.cfg";
+        Dom::Document<Dom::FileFormat::ClaFi> record{cachePath, Dom::AutoSave::No, UpdateCheck::createConfigSchema()};
+        record.load();
+        UpdateCheck playbackUpdates{ source, version };
+        playbackUpdates.keepIn(record);
         if (launch->mode == Mode::Settings)
-            return runSettings(app, settings, launch->parent);
-        return runPlayback(app.context(), settings, launch->parent);
+            return runSettings(app, settings, launch->parent, &playbackUpdates);
+
+        const ScopedEventConnection keepAnswer{ playbackUpdates.onChange([&](UpdateCheckEvent&) {
+            if (playbackUpdates.state() != UpdateState::Newer && playbackUpdates.state() != UpdateState::Latest)
+                return;
+            const auto temp = cachePath.wstring() + L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
+            try
+            {
+                if (record.format().saveSectionToFile(record, temp))
+                    MoveFileExW(temp.c_str(), cachePath.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
+            }
+            catch (const std::system_error&)
+            {
+                // A read-only settings folder still permits the on-screen notice.
+            }
+            DeleteFileW(temp.c_str());
+        }) };
+        return runPlayback(app.context(), settings, nullptr, nullptr, &playbackUpdates);
     }
     catch (const std::exception& error)
     {

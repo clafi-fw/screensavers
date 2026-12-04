@@ -29,6 +29,8 @@ Each scene keeps its preferences in `%APPDATA%\ClaFi\<scene> screen saver\Settin
 
 Full-screen playback defaults to CPU rendering at 50% scale and an unlimited frame rate. GPU playback and the Windows preview render at their window size. If Direct2D cannot create a render target, playback switches to the CPU renderer for that run.
 
+Full-screen playback checks for a newer release of the active screensaver at launch. When one is available, a message appears in the lower-left corner of the scene. Open **Settings → Information** for the download link. The Windows preview skips the check. Playback keeps its last successful result in `PlaybackUpdate.cfg` beside the scene’s settings.
+
 Each display has its own full-screen window. Mirror uses the primary display’s aspect ratio and adds black bars where needed. The settings preview and the Windows preview use the aspect ratio of the selected display, or the primary display in Mirror mode. If the selected display disconnects, playback stays black until it returns or you select another display. The screen map and playback update when Windows reports a display change. A debugger can observe the `WM_DEVICECHANGE` and `WM_DISPLAYCHANGE` messages in the debug output.
 
 ## Build

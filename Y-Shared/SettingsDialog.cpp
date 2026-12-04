@@ -416,7 +416,7 @@ namespace ClaFiScreensavers
     class SettingsForm : public Panel
     {
     public:
-        SettingsForm(const CreateParams&, Settings&);
+        SettingsForm(const CreateParams&, Settings&, const UpdateCheck* playbackAnswer = nullptr);
     protected:
         void nestedKeyDown(KeyDownEvent&) override;
     private:
@@ -427,7 +427,7 @@ namespace ClaFiScreensavers
         ScopedEventConnection m_updateConnection;
     };
 
-    SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
+    SettingsForm::SettingsForm(const CreateParams& params, Settings& settings, const UpdateCheck* playbackAnswer)
         : Panel{ params, UiElement::Dialog, PreferredSize{ 510, settings.scene->offersThemes() ? 620.0f : 496.0f },
               MinSize{ 408, 275 } },
           m_settings{ settings }
@@ -511,20 +511,27 @@ namespace ClaFiScreensavers
             updates.setAutomatic(!updates.automatic());
             automatic.invalidateState();
         });
-        const auto refresh = [&updates, &status, &lastCheck, &check] {
+        const auto refresh = [&updates, playbackAnswer, &status, &lastCheck, &check] {
+            const auto state = updates.state();
+            const bool busyOrFailed = state == UpdateState::Checking || state == UpdateState::Failed;
+            const auto& last = playbackAnswer && playbackAnswer->answeredAt() &&
+                (playbackAnswer->answeredAt() > updates.answeredAt() ||
+                    (busyOrFailed && playbackAnswer->answeredAt() == updates.answeredAt()))
+                ? *playbackAnswer : updates;
+            const auto shown = busyOrFailed && last.state() != UpdateState::Newer ? state : last.state();
             Text answer;
-            switch (updates.state())
+            switch (shown)
             {
                 case UpdateState::Unchecked: answer << L"No update check yet"; break;
                 case UpdateState::Checking: answer << L"Checking for updates\u2026"; break;
                 case UpdateState::Latest: answer << L"You're up to date"; break;
                 case UpdateState::Newer:
-                    answer << LinkText{ updates.releaseAddress(), L"Version ", updates.newerVersion(), L" is available" };
+                    answer << LinkText{ last.releaseAddress(), L"Version ", last.newerVersion(), L" is available" };
                     break;
                 case UpdateState::Failed: answer << L"Could not check for updates"; break;
             }
             status.text() = Text{ StyledText{ TextStyles::SubHeading, answer } };
-            const auto time = updates.answeredAt();
+            const auto time = last.answeredAt();
             const auto now = std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
             lastCheck.text() = Text{ StyledText{ TextStyles::SubBody, L"Last checked: ",
                 time ? ageSpelling(*time, now) : L"Never" } };
@@ -607,9 +614,9 @@ namespace ClaFiScreensavers
         Panel::nestedKeyDown(event);
     }
 
-    int runSettings(WindowApplicationBase& app, Settings& settings, HWND owner)
+    int runSettings(WindowApplicationBase& app, Settings& settings, HWND owner, const UpdateCheck* playbackAnswer)
     {
-        auto form = app.createDialog<SettingsForm>(settings);
+        auto form = app.createDialog<SettingsForm>(settings, playbackAnswer);
         if (!owner || owner == GetDesktopWindow())
             return form->execute();
 

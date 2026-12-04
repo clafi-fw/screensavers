@@ -1,5 +1,5 @@
 #define SCENE_NAME "High Wire"
-#define SCENE_VERSION "0.1.0"
+#define SCENE_VERSION "0.1.1"
 #define SCENE_TAG_PREFIX "high-wire-v"
 #define SCENE_DESCRIPTION "A performer walks a wire high above a city avenue."
 #define SCENE_REPEAT "This scene has no fixed loop."
