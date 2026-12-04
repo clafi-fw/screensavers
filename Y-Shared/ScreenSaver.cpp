@@ -15,7 +15,6 @@ import ClaFi.Core.Foundation;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.UpdateCheck;
 import ClaFi.Core.DomEngine_Document;
-import ClaFi.Dom.Formats.ClaFi;
 import ClaFi.Core.System.Animation;
 import ClaFi.Core.System.Events;
 import ClaFi.Core.System.Utils;
@@ -26,7 +25,7 @@ import ClaFiApps.StarterTheme;
 
 namespace ClaFiScreensavers
 {
-    int runSettings(ClaFi::WindowApplicationBase&, Settings&, HWND owner, const ClaFi::UpdateCheck* playbackAnswer = nullptr);
+    int runSettings(ClaFi::WindowApplicationBase&, Settings&, HWND owner);
 }
 
 namespace
@@ -136,7 +135,6 @@ namespace
                 m_updateConnection = ScopedEventConnection{ m_updates->onChange([this](UpdateCheckEvent&) {
                     refreshUpdateNotice();
                 }) };
-                m_updates->start();
             }
         }
 
@@ -277,7 +275,7 @@ namespace
 
         void refreshUpdateNotice()
         {
-            if (m_updates->state() == UpdateState::Newer)
+            if (!m_updates->newerVersion().empty())
                 m_notice = Text{ StyledText{ TextStyles::Body, ColoredText{ Color{255, 255, 255},
                     m_settings.scene->name(), L" ", m_updates->newerVersion(),
                     L" is available.\nLink in Settings \u2192 Information." } } };
@@ -502,6 +500,8 @@ namespace
         if (parent)
             refresh();
         form.start();
+        if (updates && !parent && !owner)
+            updates->startIfDue();
         return form.execute();
     }
 }
@@ -528,13 +528,14 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
         if (!LoadStringW(instance, 3, name, 64) || !LoadStringW(instance, 6, version, 32)
             || !LoadStringW(instance, 7, tagPrefix, 64))
             return 1;
-        const UpdateSource source{ L"clafi-fw/screensavers", tagPrefix };
+        const UpdateSource source{ L"clafi-fw/screensavers", tagPrefix, L"PlaybackUpdate.cfg" };
         const ApplicationProperties properties{
             .name = Text{ name, L" screen saver" }, .publisher = L"ClaFi",
             .version = version,
-            .updates = launch->mode == Mode::Settings ? source : UpdateSource{},
+            .updates = source,
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }, .offersRenderScale = true,
-            .defaults = { .backend = BackendChoice::Cpu, .renderScalePercent = 50, .frameLimit = 0 }
+            .defaults = { .backend = BackendChoice::Cpu, .renderScalePercent = 50, .frameLimit = 0 },
+            .checkForUpdatesAtStartup = false
         };
         Win32Application app{ { instance }, properties, Settings::schema(saver) };
         // Suppress the framework's exit save. A preview can outlive a settings dialog,
@@ -544,32 +545,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
         if (launch->mode == Mode::Preview)
             return runPlayback(app.context(), settings, launch->parent);
 
-        // The last playback answer is shared with Settings. A running saver never writes
-        // the scene preferences or the user's automatic-check choice.
-        const auto cachePath = app.config().path().parent_path() / L"PlaybackUpdate.cfg";
-        Dom::Document<Dom::FileFormat::ClaFi> record{cachePath, Dom::AutoSave::No, UpdateCheck::createConfigSchema()};
-        record.load();
-        UpdateCheck playbackUpdates{ source, version };
-        playbackUpdates.keepIn(record);
         if (launch->mode == Mode::Settings)
-            return runSettings(app, settings, launch->parent, &playbackUpdates);
-
-        const ScopedEventConnection keepAnswer{ playbackUpdates.onChange([&](UpdateCheckEvent&) {
-            if (playbackUpdates.state() != UpdateState::Newer && playbackUpdates.state() != UpdateState::Latest)
-                return;
-            const auto temp = cachePath.wstring() + L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
-            try
-            {
-                if (record.format().saveSectionToFile(record, temp))
-                    MoveFileExW(temp.c_str(), cachePath.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
-            }
-            catch (const std::system_error&)
-            {
-                // A read-only settings folder still permits the on-screen notice.
-            }
-            DeleteFileW(temp.c_str());
-        }) };
-        return runPlayback(app.context(), settings, nullptr, nullptr, &playbackUpdates);
+            return runSettings(app, settings, launch->parent);
+        return runPlayback(app.context(), settings, nullptr, nullptr, &app.context().updateCheck());
     }
     catch (const std::exception& error)
     {

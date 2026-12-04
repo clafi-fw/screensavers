@@ -416,7 +416,7 @@ namespace ClaFiScreensavers
     class SettingsForm : public Panel
     {
     public:
-        SettingsForm(const CreateParams&, Settings&, const UpdateCheck* playbackAnswer = nullptr);
+        SettingsForm(const CreateParams&, Settings&);
     protected:
         void nestedKeyDown(KeyDownEvent&) override;
     private:
@@ -427,7 +427,7 @@ namespace ClaFiScreensavers
         ScopedEventConnection m_updateConnection;
     };
 
-    SettingsForm::SettingsForm(const CreateParams& params, Settings& settings, const UpdateCheck* playbackAnswer)
+    SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
         : Panel{ params, UiElement::Dialog, PreferredSize{ 510, settings.scene->offersThemes() ? 620.0f : 496.0f },
               MinSize{ 408, 275 } },
           m_settings{ settings }
@@ -506,22 +506,15 @@ namespace ClaFiScreensavers
         auto& lastCheck = optionsRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
         optionsRow.add<FlexSpacer>();
         auto& automatic = optionsRow.add<CheckBox>(L"Check automatically",
-            TooltipText{ L"Check for updates when you open settings unless a check here succeeded in the past 24 hours.\n"
-                L"Full-screen playback checks every time it starts, even with this option off." },
+            TooltipText{ L"Check for updates when full-screen playback starts, at most once every 24 hours." },
             updateControlMinSize, VerticalAlign::Center);
         automatic.onGetState([&updates](GetStateEvent& e) { e.state.selected = updates.automatic(); });
         automatic.onClick([&updates, &automatic](ClickEvent&) {
             updates.setAutomatic(!updates.automatic());
             automatic.invalidateState();
         });
-        const auto refresh = [&updates, playbackAnswer, &status, &lastCheck, &check] {
-            const auto state = updates.state();
-            const bool busyOrFailed = state == UpdateState::Checking || state == UpdateState::Failed;
-            const auto& last = playbackAnswer && playbackAnswer->answeredAt() &&
-                (playbackAnswer->answeredAt() > updates.answeredAt() ||
-                    (busyOrFailed && playbackAnswer->answeredAt() == updates.answeredAt()))
-                ? *playbackAnswer : updates;
-            const auto shown = busyOrFailed && last.state() != UpdateState::Newer ? state : last.state();
+        const auto refresh = [&updates, &status, &lastCheck, &check] {
+            const auto shown = updates.newerVersion().empty() ? updates.state() : UpdateState::Newer;
             Text answer;
             switch (shown)
             {
@@ -529,12 +522,12 @@ namespace ClaFiScreensavers
                 case UpdateState::Checking: answer << L"Checking for updates\u2026"; break;
                 case UpdateState::Latest: answer << L"You're up to date"; break;
                 case UpdateState::Newer:
-                    answer << LinkText{ last.releaseAddress(), L"Version ", last.newerVersion(), L" is available" };
+                    answer << LinkText{ updates.releaseAddress(), L"Version ", updates.newerVersion(), L" is available" };
                     break;
                 case UpdateState::Failed: answer << L"Could not check for updates"; break;
             }
             status.text() = Text{ StyledText{ TextStyles::SubHeading, answer } };
-            const auto time = last.answeredAt();
+            const auto time = updates.answeredAt();
             const auto now = std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
             lastCheck.text() = Text{ StyledText{ TextStyles::SubBody, L"Last checked: ",
                 time ? ageSpelling(*time, now) : L"Never" } };
@@ -617,9 +610,9 @@ namespace ClaFiScreensavers
         Panel::nestedKeyDown(event);
     }
 
-    int runSettings(WindowApplicationBase& app, Settings& settings, HWND owner, const UpdateCheck* playbackAnswer)
+    int runSettings(WindowApplicationBase& app, Settings& settings, HWND owner)
     {
-        auto form = app.createDialog<SettingsForm>(settings, playbackAnswer);
+        auto form = app.createDialog<SettingsForm>(settings);
         if (!owner || owner == GetDesktopWindow())
             return form->execute();
 
