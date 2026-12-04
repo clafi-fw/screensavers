@@ -1,0 +1,30 @@
+name: Release screensaver pack
+
+on:
+  release:
+    types: [published, released, edited, unpublished, deleted]
+  workflow_dispatch:
+  # GitHub suppresses release events created by another workflow's GITHUB_TOKEN.
+  schedule:
+    - cron: '37 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screensaver-pack-release
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    if: github.event_name != 'release' || !startsWith(github.event.release.tag_name, 'pack-v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Assemble and publish the pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/pack.py

@@ -28,7 +28,17 @@ h1 { margin: 0; font-size: clamp(3.55rem, 5.85vw, 6.1rem); line-height: .96; let
 .lead { max-width: 35ch; margin: 24px 0; font-size: clamp(1.05rem, 1.36vw, 1.3rem); color: #414e5c; }
 .browse { display: inline-flex; gap: 20px; align-items: center; background: var(--ink); padding: 11px 18px; border-radius: 3px; color: white; font-weight: 550; text-decoration: none; }
 .browse:hover { background: #29405d; color: white; }
+.pack-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .featured-scene { margin: 0; }
+.sunset-view, .theme-picker { display: none; }
+@supports selector(:has(input:checked)) {
+  .theme-picker { display: flex; gap: 4px; padding: 0; margin: 0; border: 0; }
+  .theme-picker label { display: inline-flex; gap: 4px; align-items: center; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+  .theme-picker label:has(:checked) { background: #e2e4df; color: var(--ink); }
+  .theme-picker input { margin: 0; accent-color: var(--ink); }
+  .featured-scene:has([value="sunset"]:checked) .night-view { display: none; }
+  .featured-scene:has([value="sunset"]:checked) .sunset-view { display: block; }
+}
 img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
 figcaption { margin-top: 9px; font-size: .88rem; color: var(--muted); }
 figcaption a { font-weight: 650; color: var(--ink); }
@@ -38,6 +48,7 @@ h2 { font-size: clamp(2.2rem, 4vw, 3.65rem); line-height: 1.07; letter-spacing: 
 .scene { display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); padding-bottom: 16px; scroll-margin-top: 16px; }
 .scene h3 { margin: 14px 0 5px; font-size: 2rem; line-height: 1.08; letter-spacing: -.045em; }
 .scene p { color: var(--muted); margin: 0 0 20px; }
+.scene .scene-note { margin-top: -12px; font-style: italic; }
 .actions { margin-top: auto; gap: 12px; font-size: .91rem; }
 .download { font-weight: 650; color: var(--link); }
 .release { color: var(--muted); font-variant-numeric: tabular-nums; }

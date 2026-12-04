@@ -20,6 +20,7 @@ class Scene:
     description: str
     version: str
     prefix: str
+    note: str = ""
 
     @property
     def slug(self):
@@ -41,7 +42,8 @@ def scenes():
         folder = (ROOT / project.attrib["Path"]).parent
         resource = (folder / "Scene.rc").read_text(encoding="utf-8-sig")
         values = dict(re.findall(r'^#define SCENE_(\w+) "([^"]+)"', resource, re.MULTILINE))
-        scene = Scene(*(values[key] for key in ("NAME", "DESCRIPTION", "VERSION", "TAG_PREFIX")))
+        scene = Scene(*(values[key] for key in ("NAME", "DESCRIPTION", "VERSION", "TAG_PREFIX")),
+                      note=values.get("NOTE", ""))
         if (scene.name != folder.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-v", scene.prefix)
                 or not re.fullmatch(r"\d+\.\d+\.\d+", scene.version)):
             raise ValueError(f"Invalid release metadata in {folder.name}/Scene.rc")
@@ -58,12 +60,13 @@ def gallery(catalog):
         if not (ROOT / "docs" / image).is_file():
             raise FileNotFoundError(image)
         name = escape(scene.name)
+        note = f'\n          <p class="scene-note">{escape(scene.note)}</p>' if scene.note else ""
         alt = {"earth": "City lights trace the night side of Earth below a satellite.",
                "high-wire": "The wire walker crosses a moonlit city avenue."}.get(scene.slug, "")
         cards.append(f'''        <article class="scene" id="{scene.slug}">
           <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
           <h3>{name}</h3>
-          <p>{escape(scene.description)}</p>
+          <p>{escape(scene.description)}</p>{note}
           <div class="actions">
             <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>
             <a class="release" href="{RELEASES}/tag/{scene.tag}" aria-label="{name} release {scene.version}">v{scene.version}</a>

@@ -23,11 +23,23 @@
         <p class="platform">For Windows x64</p>
         <h1 id="title">ClaFi<br>Screensavers</h1>
         <p class="lead">Twelve animated scenes for your idle screen. Walk a wire above the city, drift through a jellyfish garden, or watch night fall from orbit.</p>
-        <a class="browse" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+        <div class="pack-links">
+          <a class="browse" href="https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip">Download all 12 <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/clafi-fw/cpp/releases/tag/MillScene-v0.1.3">Try the MillScene demo <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <figure class="featured-scene">
-        <a href="#high-wire"><img src="images/high-wire.jpg" alt="A tightrope walker crosses a moonlit avenue lined with illuminated windows." width="1280" height="720" fetchpriority="high"></a>
-        <figcaption><a href="#high-wire">High Wire <span aria-hidden="true">↘</span></a><span>Night theme</span></figcaption>
+        <a href="#high-wire">
+          <img class="night-view" src="images/high-wire.jpg" alt="A tightrope walker crosses a moonlit avenue lined with illuminated windows." width="1280" height="720" fetchpriority="high">
+          <img class="sunset-view" src="images/high-wire-sunset.jpg" alt="The same walker balances on the wire above the avenue as the sun sets." width="1280" height="720">
+        </a>
+        <figcaption>
+          <a href="#high-wire">High Wire <span aria-hidden="true">↘</span></a>
+          <fieldset class="theme-picker" aria-label="High Wire screenshot theme">
+            <label><input type="radio" name="high-wire-theme" value="night" checked> Night</label>
+            <label><input type="radio" name="high-wire-theme" value="sunset"> Sunset</label>
+          </fieldset>
+        </figcaption>
       </figure>
     </section>
     <section class="collection" id="collection" aria-labelledby="collection-title">
@@ -47,6 +59,7 @@
           <img src="images/chase.jpg" alt="" width="1280" height="720" loading="lazy">
           <h3>Chase</h3>
           <p>A wolf pursues a hare across the countryside.</p>
+          <p class="scene-note">Recommended for keeping your kid busy all day.</p>
           <div class="actions">
             <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/chase-v0.1.0/chase-v0.1.0-windows-x64.zip" aria-label="Download Chase for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/chase-v0.1.0" aria-label="Chase release 0.1.0">v0.1.0</a>
@@ -148,7 +161,8 @@
     <section class="install" id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install a screensaver</h2>
       <div>
-        <p>Download a scene and extract its ZIP to a folder where you want to keep it. Right-click the <code>.scr</code> file and choose <strong>Test</strong> to watch it or <strong>Install</strong> to select it in Windows Screen Saver Settings. On Windows 11, these commands may appear under <strong>Show more options</strong>.</p>
+        <p>Download an individual scene or the <a href="https://github.com/clafi-fw/screensavers/releases/latest">complete pack</a>. Extract the ZIP where you want to keep the files. The pack puts all twelve <code>.scr</code> files side by side in one <strong>ClaFi Screensavers</strong> folder.</p>
+        <p>Right-click a <code>.scr</code> file and choose <strong>Test</strong> to watch it or <strong>Install</strong> to select it in Windows Screen Saver Settings. On Windows 11, these commands may appear under <strong>Show more options</strong>.</p>
         <p>Open <strong>Settings → Information</strong> to check for updates to that scene. Downloads are built for 64-bit Windows on an AVX2-capable processor.</p>
       </div>
     </section>

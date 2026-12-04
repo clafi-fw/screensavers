@@ -4,6 +4,10 @@ Twelve standalone Windows screen savers drawn by the ClaFi PathArt renderer. Eac
 
 [Browse the screenshot gallery and download a scene](https://clafi-fw.github.io/screensavers/). Each screensaver has its own version, release notes and Windows x64 download.
 
+[Download the complete Windows x64 pack](https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip) to get all twelve `.scr` files in one **ClaFi Screensavers** folder. The [pack release notes](https://github.com/clafi-fw/screensavers/releases/latest) list each included version.
+
+[Try the MillScene demo](https://github.com/clafi-fw/cpp/releases/tag/MillScene-v0.1.3) to explore all twelve scenes in one application. Windows and Linux downloads are available.
+
 [![High Wire above a moonlit city avenue](docs/images/high-wire.jpg)](https://clafi-fw.github.io/screensavers/#high-wire)
 
 The pack includes Bot Talent, Chase, Clockwork, Comet, Earth, Ghost, High Wire, Jellyfish, Lighthouse, Mill, Orrery and Soft Hours.
@@ -54,3 +58,5 @@ The scenes and their icons come from ClaFi. The framework’s license is include
 Set the scene’s `SCENE_VERSION` in its `Scene.rc` and keep its existing `SCENE_TAG_PREFIX`. Rebuild the scene in Release x64. With Python 3.9 or later, run `python tools/release.py package "High Wire"` (substitute the scene name) and `python tools/release.py gallery`. The packaging command checks the name, version and update prefix embedded in the binary before creating the ZIP in `dist/releases/`.
 
 Commit the source and gallery. Create a GitHub release at that commit using the scene’s prefix followed by its version, for example `high-wire-v0.1.0`, and attach the generated ZIP with its original filename. GitHub Pages serves the gallery from `main/docs`.
+
+The **Release screensaver pack** workflow assembles the latest stable release of each scene from its published ZIP. Whenever that set changes, it publishes the next `pack-v` patch release and marks it as the repository’s latest release. Upload component assets while the release is a draft, then publish it. A daily check picks up changes for which GitHub suppresses release events, including releases published with another workflow’s `GITHUB_TOKEN`. You can also run the workflow from the Actions tab. Re-running it with the same components keeps the current pack version.
