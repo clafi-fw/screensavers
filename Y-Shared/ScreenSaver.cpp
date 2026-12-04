@@ -21,6 +21,7 @@ import ClaFi.Core.System.Events;
 import ClaFi.Core.System.Utils;
 import ClaFi.Core.TextEngine;
 import ClaFi.Core.TextEngine.Text;
+import ClaFi.Core.TextEngine.Types;
 import ClaFiApps.StarterTheme;
 
 namespace ClaFiScreensavers
@@ -277,8 +278,9 @@ namespace
         void refreshUpdateNotice()
         {
             if (m_updates->state() == UpdateState::Newer)
-                m_notice = Text{ ColoredText{ Color{255, 255, 255}, m_settings.scene->name(), L" ",
-                    m_updates->newerVersion(), L" is available.\nDownload link in Settings \u2192 Information." } };
+                m_notice = Text{ StyledText{ TextStyles::Body, ColoredText{ Color{255, 255, 255},
+                    m_settings.scene->name(), L" ", m_updates->newerVersion(),
+                    L" is available.\nLink in Settings \u2192 Information." } } };
             else if (m_updates->state() == UpdateState::Latest)
                 m_notice = {};
             invalidate();
@@ -290,15 +292,15 @@ namespace
                 return;
             auto area = event.controlBounds();
             const float margin = event.scale(12);
-            const float padding = event.scale(6);
+            const float padding = event.scale(4);
             area.inflate(-margin);
             if (area.width() <= 2 * padding || area.height() <= 2 * padding)
                 return;
             const auto size = textEngine().measureText(event.formContext(), m_notice,
                 MaxSize{area.width() - 2 * padding, area.height() - 2 * padding});
-            area.right = area.left + size.x + 2 * padding;
+            area.left = area.right - size.x - 2 * padding;
             area.top = area.bottom - size.y - 2 * padding;
-            event.canvas().fillRectangle(area, Color{0, 0, 0, 210});
+            event.canvas().fillRectangle(area, Color{0, 0, 0, 140});
             area.inflate(-padding);
             textEngine().drawText(event.controlContext(), area, m_notice,
                 {VerticalTextAnchor::Top, HorizontalTextAnchor::Left});
