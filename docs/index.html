@@ -15,6 +15,7 @@
     <nav aria-label="Main navigation">
       <a href="#collection">Collection</a>
       <a href="#install">Install</a>
+      <a href="#sources">Sources</a>
       <a href="https://github.com/clafi-fw/screensavers">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -160,13 +161,17 @@
       </div>
       <a class="browse" href="https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip">Download all 12 <span aria-hidden="true">↓</span></a>
     </section>
-    <section class="install" id="install" aria-labelledby="install-title">
+    <section class="guide" id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install a screensaver</h2>
       <div>
         <p>Download an individual scene or the <a href="https://github.com/clafi-fw/screensavers/releases/latest">complete pack</a>. Extract the ZIP where you want to keep the files. The pack puts all twelve <code>.scr</code> files side by side in one <strong>ClaFi Screensavers</strong> folder.</p>
         <p>Right-click a <code>.scr</code> file and choose <strong>Test</strong> to watch it or <strong>Install</strong> to select it in Windows Screen Saver Settings. On Windows 11, these commands may appear under <strong>Show more options</strong>.</p>
         <p>Open <strong>Settings → Information</strong> to check for updates to that scene. Downloads are built for 64-bit Windows on an AVX2-capable processor.</p>
       </div>
+    </section>
+    <section class="guide" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <p>The twelve screensavers use the ClaFi framework, which is open source under the <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">zlib licence</a>. The Windows projects are in the <a href="https://github.com/clafi-fw/screensavers">screensavers repository</a>. The code that draws each scene lives in the framework’s <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> directory. GitHub assembles the complete pack using <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">the pack workflow</a>.</p>
     </section>
   </main>
   <footer><span>ClaFi Screensavers</span><a href="https://github.com/clafi-fw/screensavers/releases">All releases <span aria-hidden="true">↗</span></a></footer>

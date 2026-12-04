@@ -43,7 +43,7 @@ img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
 figcaption { margin-top: 9px; font-size: .88rem; color: var(--muted); }
 figcaption a { font-weight: 650; color: var(--ink); }
 h2 { font-size: clamp(2.2rem, 4vw, 3.65rem); line-height: 1.07; letter-spacing: -.05em; margin: 0; }
-.collection, .install { border-top: 1px solid var(--ink); padding-top: clamp(24px, 3vw, 42px); scroll-margin-top: 1rem; }
+.collection, .guide { border-top: 1px solid var(--ink); padding-top: clamp(24px, 3vw, 42px); scroll-margin-top: 1rem; }
 .collection { padding-bottom: 52px; }
 .grid { margin: 30px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(18px, 2vw, 34px); }
 .scene { display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); padding-bottom: 16px; scroll-margin-top: 16px; }
@@ -53,12 +53,12 @@ h2 { font-size: clamp(2.2rem, 4vw, 3.65rem); line-height: 1.07; letter-spacing: 
 .actions { margin-top: auto; gap: 12px; font-size: .91rem; }
 .download { font-weight: 650; color: var(--link); }
 .release { color: var(--muted); font-variant-numeric: tabular-nums; }
-.install { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; padding-bottom: 36px; }
-.install p { max-width: 64ch; margin: 0 0 12px; }
+.guide { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; padding-bottom: 36px; }
+.guide p { max-width: 64ch; margin: 0 0 12px; }
 footer { border-top: 1px solid var(--rule); padding: 18px 0 24px; font-size: .9rem; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
-  .feature, .install { grid-template-columns: 1fr; }
+  .feature, .guide { grid-template-columns: 1fr; }
   .lead { max-width: 45ch; }
   .feature { margin: 32px 0; }
 }
