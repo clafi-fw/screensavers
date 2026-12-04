@@ -1,11 +1,14 @@
-"""Refresh the gallery, package a screensaver or print its release notes."""
+"""Plan, package and publish screensaver releases, or refresh the gallery."""
 
 import argparse
 import ctypes
 from dataclasses import dataclass
 from html import escape
+import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -47,10 +50,12 @@ def scenes():
         folder = (ROOT / project.attrib["Path"]).parent
         resource = (folder / "Scene.rc").read_text(encoding="utf-8-sig")
         values = dict(re.findall(r'^#define SCENE_(\w+) "([^"]+)"', resource, re.MULTILINE))
-        scene = Scene(*(values[key] for key in ("NAME", "DESCRIPTION", "VERSION", "TAG_PREFIX")),
-                      note=values.get("NOTE", ""))
-        if (scene.name != folder.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-v", scene.prefix)
-                or not re.fullmatch(r"\d+\.\d+\.\d+", scene.version)):
+        lines = (folder / "version.txt").read_text(encoding="utf-8-sig").splitlines()
+        if len(lines) != 1 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", lines[0]):
+            raise ValueError(f"{folder.name}/version.txt must contain one line with major.minor.patch")
+        scene = Scene(values["NAME"], values["DESCRIPTION"], lines[0],
+                      values["TAG_PREFIX"], values.get("NOTE", ""))
+        if scene.name != folder.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-v", scene.prefix):
             raise ValueError(f"Invalid release metadata in {folder.name}/Scene.rc")
         result.append(scene)
     if len({s.prefix for s in result}) != len(result):
@@ -115,13 +120,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("gallery")
+    plan = commands.add_parser("plan", help="List scenes whose version has no tag in this checkout")
+    plan.add_argument("--all", action="store_true", help="Include tagged versions for a dry run")
+    publish = commands.add_parser("publish")
+    publish.add_argument("scenes", nargs="+", help="Scene names from the release plan")
     notes = commands.add_parser("notes")
     notes.add_argument("scene", help="Scene name")
     pack = commands.add_parser("package")
     pack.add_argument("scene", nargs="?", help="Scene name (default: all)")
     args = parser.parse_args()
     catalog = scenes()
-    if args.command == "gallery":
+    if args.command == "plan":
+        tags = set(subprocess.check_output(["git", "tag", "--list"], cwd=ROOT, text=True).splitlines())
+        print(json.dumps([scene.name for scene in catalog if args.all or scene.tag not in tags]))
+    elif args.command == "publish":
+        from github_release import list_releases, publish_archive
+
+        by_name = {s.name: s for s in catalog}
+        selected = [by_name[name] for name in args.scenes]
+        repo = os.environ["GITHUB_REPOSITORY"]
+        releases = list_releases(repo)
+        for scene in selected:
+            path = ROOT / "dist/releases" / scene.archive
+            publish_archive(repo, releases, scene.tag, f"{scene.name} {scene.version}",
+                            scene.release_notes, path, make_latest=False)
+    elif args.command == "gallery":
         gallery(catalog)
     elif args.scene is None:
         for scene in catalog:

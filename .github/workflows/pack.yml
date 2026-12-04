@@ -4,6 +4,7 @@ on:
   release:
     types: [published, released, edited, unpublished, deleted]
   workflow_dispatch:
+  workflow_call:
   # GitHub suppresses release events created by another workflow's GITHUB_TOKEN.
   schedule:
     - cron: '37 3 * * *'

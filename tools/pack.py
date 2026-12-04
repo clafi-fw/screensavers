@@ -6,11 +6,11 @@ import json
 import os
 from pathlib import Path
 import re
-import subprocess
 import tempfile
 from urllib.request import urlopen
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from github_release import api, list_releases, publish_archive
 from release import scenes
 
 
@@ -80,20 +80,10 @@ def build_pack(path, selected):
         add_file(pack, "ClaFi-LICENSE.txt", b"\n\n".join(licenses))
 
 
-def api(route, method="GET", payload=None):
-    args = ["gh", "api", route, "--method", method]
-    if payload is not None:
-        args += ["--input", "-"]
-    result = subprocess.run(args, input=json.dumps(payload) if payload is not None else None,
-                            stdout=subprocess.PIPE, text=True, check=True)
-    return json.loads(result.stdout)
-
-
 def publish():
     repo = os.environ["GITHUB_REPOSITORY"]
     endpoint = f"repos/{repo}/releases"
-    pages = subprocess.check_output(["gh", "api", "--paginate", "--slurp", endpoint + "?per_page=100"])
-    releases = [r for page in json.loads(pages) for r in page]
+    releases = list_releases(repo)
     selected = components(scenes(), releases)
     previous = latest(releases, PACK_PREFIX)
     marker = input_marker(selected)
@@ -119,18 +109,7 @@ def publish():
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / PACK_FILE
         build_pack(path, selected)
-        draft = next((r for r in releases if r["draft"] and r["tag_name"] == tag), None)
-        if draft is None:
-            commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-            draft = api(endpoint, "POST", {"tag_name": tag, "name": title, "body": body,
-                        "draft": True, "target_commitish": commit})
-        subprocess.run(["gh", "release", "upload", tag, str(path), "--repo", repo, "--clobber"], check=True)
-        route = f"{endpoint}/{draft['id']}"
-        uploaded = next(a for a in api(route + "/assets") if a["name"] == PACK_FILE)
-        if uploaded["digest"] != "sha256:" + sha256(path.read_bytes()):
-            raise ValueError(f"Upload digest mismatch for {tag}")
-        result = api(route, "PATCH", {"name": title, "body": body, "draft": False, "make_latest": "true"})
-        print(result["html_url"])
+        publish_archive(repo, releases, tag, title, body, path, make_latest=True)
 
 
 if __name__ == "__main__":

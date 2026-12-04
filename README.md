@@ -37,3 +37,9 @@ To build a single scene, pass its project file in place of the solution, for exa
 The solution compiles the pinned ClaFi source into a static library once. Each saver links its scene, the shared settings GUI and the renderer code it uses into its own executable. It uses the system graphics libraries for Direct2D and DirectComposition. The Release build places all twelve `.scr` files together in `dist/x64/Release/`. Each file can be distributed on its own.
 
 The scenes and their icons come from ClaFi. The framework’s license is included in [ClaFi-LICENSE.txt](ClaFi-LICENSE.txt).
+
+## Release a screensaver
+
+Edit the scene’s `version.txt` to contain one line with the new `major.minor.patch` version, then commit and push to `main`. For example, edit `High Wire/version.txt` to release High Wire. A single commit can bump several scenes.
+
+GitHub Actions builds each scene whose version has no tag, embeds that version in the Windows x64 screensaver, and publishes the ZIP under the scene’s existing tag prefix (for example, `high-wire-v0.1.6`). Once the scene releases are published, Actions assembles the complete pack and publishes it as the latest release. To test the builds, run **Release screensavers** from the Actions tab with **dry_run** selected.
