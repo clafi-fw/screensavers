@@ -38,6 +38,12 @@ The solution compiles the pinned ClaFi source into a static library once. Each s
 
 The scenes and their icons come from ClaFi. The framework’s license is included in [ClaFi-LICENSE.txt](ClaFi-LICENSE.txt).
 
+## Update the ClaFi dependency
+
+Enter a published framework version such as `0.1.8` on the single line in [ClaFi version.txt](ClaFi%20version.txt), then commit and push to `main`. GitHub Actions resolves the matching `ClaFi-v0.1.8` tag and commits its exact revision to `Dependencies/ClaFi`. Pull that commit with `git pull --recurse-submodules` to update your local checkout.
+
+To release a screensaver with the new framework in the same push, also bump that scene’s `version.txt`. Its build and release tag will use the commit containing the refreshed pin. A framework-only change updates the dependency for future builds.
+
 ## Release a screensaver
 
 Edit the scene’s `version.txt` to contain one line with the new `major.minor.patch` version, then commit and push to `main`. For example, edit `High Wire/version.txt` to release High Wire. A single commit can bump several scenes.

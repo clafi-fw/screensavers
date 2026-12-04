@@ -43,6 +43,13 @@ class Scene:
                 f"[View the screenshot and collection](https://clafi-fw.github.io/screensavers/#{self.slug})")
 
 
+def read_version(path):
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    if len(lines) != 1 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", lines[0]):
+        raise ValueError(f"{path} must contain one line with major.minor.patch")
+    return lines[0]
+
+
 def scenes():
     solution = ET.parse(ROOT / "ClaFi Screensavers.slnx")
     result = []
@@ -50,10 +57,7 @@ def scenes():
         folder = (ROOT / project.attrib["Path"]).parent
         resource = (folder / "Scene.rc").read_text(encoding="utf-8-sig")
         values = dict(re.findall(r'^#define SCENE_(\w+) "([^"]+)"', resource, re.MULTILINE))
-        lines = (folder / "version.txt").read_text(encoding="utf-8-sig").splitlines()
-        if len(lines) != 1 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", lines[0]):
-            raise ValueError(f"{folder.name}/version.txt must contain one line with major.minor.patch")
-        scene = Scene(values["NAME"], values["DESCRIPTION"], lines[0],
+        scene = Scene(values["NAME"], values["DESCRIPTION"], read_version(folder / "version.txt"),
                       values["TAG_PREFIX"], values.get("NOTE", ""))
         if scene.name != folder.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-v", scene.prefix):
             raise ValueError(f"Invalid release metadata in {folder.name}/Scene.rc")

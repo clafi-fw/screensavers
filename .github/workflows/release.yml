@@ -19,13 +19,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  framework:
+    uses: ./.github/workflows/framework.yml
+    with:
+      preview: ${{ github.ref != 'refs/heads/main' || inputs.dry_run == true }}
+    permissions:
+      contents: write
+
   plan:
+    needs: framework
     runs-on: ubuntu-latest
     outputs:
       scenes: ${{ steps.plan.outputs.scenes }}
+      revision: ${{ needs.framework.outputs.revision }}
+      pin: ${{ needs.framework.outputs.pin }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: ${{ needs.framework.outputs.revision }}
           fetch-depth: 0
           persist-credentials: false
       - id: plan
@@ -44,8 +55,19 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           submodules: recursive
           persist-credentials: false
+      - name: Check out the selected release for the dry run
+        if: inputs.dry_run || github.ref != 'refs/heads/main'
+        shell: bash
+        env:
+          PIN: ${{ needs.plan.outputs.pin }}
+        run: |
+          if [[ $(git -C Dependencies/ClaFi rev-parse HEAD) != "$PIN" ]]; then
+            git -C Dependencies/ClaFi fetch --depth=1 --no-tags origin "$PIN"
+            git -C Dependencies/ClaFi switch --detach "$PIN"
+          fi
       - name: Build and package the selected scenes
         shell: pwsh
         env:
@@ -74,6 +96,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:

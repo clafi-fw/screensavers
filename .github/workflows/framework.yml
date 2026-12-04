@@ -1,0 +1,37 @@
+name: Refresh ClaFi dependency
+
+on:
+  push:
+    branches: [main]
+    paths: ['ClaFi version.txt']
+  workflow_call:
+    inputs:
+      preview:
+        type: boolean
+        required: true
+    outputs:
+      revision:
+        value: ${{ jobs.framework.outputs.revision }}
+      pin:
+        value: ${{ jobs.framework.outputs.pin }}
+
+permissions:
+  contents: write
+
+jobs:
+  framework:
+    runs-on: ubuntu-latest
+    outputs:
+      revision: ${{ steps.sync.outputs.revision }}
+      pin: ${{ steps.sync.outputs.pin }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: ${{ github.ref == 'refs/heads/main' && !inputs.preview }}
+      - id: sync
+        name: Resolve the selected framework release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_PIN: ${{ github.ref == 'refs/heads/main' && !inputs.preview }}
+        run: python3 tools/sync_framework.py
