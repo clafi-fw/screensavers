@@ -4,8 +4,8 @@ import ClaFi.PathArt.JellyfishScene;
 
 namespace ClaFiScreensavers
 {
-    std::unique_ptr<ClaFi::PathArt::Scene> createScene(ClaFi::Dom::Section& views)
+    SaverScene sceneDefinition()
     {
-        return makeScene<ClaFi::PathArt::JellyfishScene>(views);
+        return makeScene<ClaFi::PathArt::JellyfishScene>();
     }
 }

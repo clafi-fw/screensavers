@@ -2,13 +2,13 @@
 #define NOMINMAX
 #include <windows.h>
 #include "Frame.h"
+#include "Screens.h"
 
-import ClaFi.Platform.Windows;
+import ClaFi.Core.System.Utils;
 import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.App.WindowApplication;
 import ClaFi.App.Information;
 import ClaFi.Controls.SceneOptions;
-import ClaFiApps.StarterTheme;
 import ClaFi.Controls.Panel;
 import ClaFi.Controls.ScrollBox;
 import ClaFi.Controls.Stack;
@@ -18,15 +18,23 @@ import ClaFi.Controls.TabStrip;
 import ClaFi.Controls.PageControl;
 import ClaFi.Controls.DialogTitle;
 import ClaFi.Controls.Label;
+import ClaFi.Controls.TextBox;
 import ClaFi.Controls.Button;
+import ClaFi.Controls.CheckBox;
+import ClaFi.Controls.Divider;
+import ClaFi.Controls.RadioButton;
+import ClaFi.Core.Context.ControlContext;
+import ClaFi.Core.TextEngine;
 import ClaFi.Core.Foundation;
 import ClaFi.Core.System.Props;
+import ClaFi.Core.System.InkWell;
 import ClaFi.App.ApplicationProperties;
 import ClaFi.Controls.Base.StackBase;
 import ClaFi.Core.AppTheme_Colors;
 import ClaFi.Core.AppTheme_Theme;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.AppContext;
+import ClaFi.Core.Context.UpdateCheck;
 import ClaFi.Core.TextEngine.Text;
 import ClaFi.Core.TextEngine.Types;
 import ClaFi.Core.AppTheme_Metrics;
@@ -39,10 +47,14 @@ namespace ClaFiScreensavers
     using namespace ClaFi::Controls;
     using Clock = std::chrono::steady_clock;
 
+    void previewPlayback(Control& owner, Settings&);
+
     class ScenePreview : public Panel
     {
     public:
         ScenePreview(const CreateParams&, Settings&);
+        void showFullscreen(Control& owner);
+        void setScreen(const Screen*);
     protected:
         void paintSurface(PaintEvent&) override;
         void nestedPressDown(PressDownEvent&) override;
@@ -57,6 +69,7 @@ namespace ClaFiScreensavers
         std::optional<PointInForm> m_drag;
         std::size_t m_view{};
         bool m_moved{};
+        bool m_connected{};
         FloatRect localBounds() const { return { 0, 0, m_area.width(), m_area.height() }; }
         FloatPoint m_velocity{};
         Clock::time_point m_lastMove{};
@@ -71,21 +84,55 @@ namespace ClaFiScreensavers
         : Panel{ params, ClickTarget::Self }, m_settings{ settings },
           m_tick{ [this](RepeatEvent&) { if (visible()) invalidate(); }, MilliSeconds{ 80 } }
     {
-        setFixedHeight(144);
+        setFixedSize(FixedSize{256, 144});
         m_tick.start();
+    }
+
+    void ScenePreview::setScreen(const Screen* screen)
+    {
+        m_connected = screen != nullptr;
+        if (screen)
+        {
+            const auto size = FloatRect{0, 0, 360, 144}.fitRect(
+                static_cast<float>(screen->bounds.width()), static_cast<float>(screen->bounds.height())).dimensions();
+            setFixedSize(FixedSize{size.x, size.y});
+        }
+        invalidate();
     }
 
     void ScenePreview::paintSurface(PaintEvent& event)
     {
+        if (!m_tick.active())
+            return;
         m_area = event.controlBounds();
+        if (!m_connected)
+        {
+            event.canvas().fillRectangle(m_area, Color{0, 0, 0});
+            return;
+        }
         const IntSize size{ static_cast<int>(m_area.width()), static_cast<int>(m_area.height()) };
         if (size.x <= 0 || size.y <= 0)
             return;
         if (size.x != m_canvas.width() || size.y != m_canvas.height())
             m_canvas.resize(size);
         const std::chrono::duration<double> elapsed = Clock::now() - m_start;
-        if (const auto* bitmap = drawFrame(m_settings, m_canvas, nullptr, size, elapsed.count()))
+        if (const auto* bitmap = drawFrame(m_settings, m_canvas, size, elapsed.count()))
             event.canvas().drawBitmap(*bitmap, m_area.topLeft());
+    }
+
+    void ScenePreview::showFullscreen(Control& owner)
+    {
+        m_tick.stop();
+        try
+        {
+            previewPlayback(owner, m_settings);
+        }
+        catch (const std::exception& error)
+        {
+            MessageBoxA(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
+                error.what(), "Screen Saver Preview", MB_OK | MB_ICONERROR);
+        }
+        m_tick.start();
     }
 
     void ScenePreview::nestedPressDown(PressDownEvent& event)
@@ -94,7 +141,7 @@ namespace ClaFiScreensavers
         const auto point = event.clickPos();
         const FloatPoint local{ point.x - m_area.left, point.y - m_area.top };
         const FloatRect bounds = localBounds();
-        if (event.control == this && m_settings.scene->dragMovesViewFrom(local, bounds))
+        if (m_connected && event.control == this && m_settings.scene->dragMovesViewFrom(local, bounds))
         {
             m_view = m_settings.scene->viewIndexAt(local, bounds);
             m_drag = point;
@@ -144,7 +191,7 @@ namespace ClaFiScreensavers
 
     void ScenePreview::nestedMouseWheel(MouseWheelEvent& event)
     {
-        if (!m_settings.scene->offersView())
+        if (!m_connected || !m_settings.scene->offersView())
             return Panel::nestedMouseWheel(event);
         const FloatPoint local{ event.posOnForm.x - m_area.left, event.posOnForm.y - m_area.top };
         const auto index = m_settings.scene->viewIndexAt(local, localBounds());
@@ -155,27 +202,234 @@ namespace ClaFiScreensavers
 
     void ScenePreview::nestedDoubleClick(NestedDoubleClickEvent& event)
     {
-        if (&event.clickedControl == this && m_settings.scene->doubleClickView(localBounds()))
+        if (m_connected && &event.clickedControl == this && m_settings.scene->doubleClickView(localBounds()))
             event.stopPropagation();
         else
             Panel::nestedDoubleClick(event);
+    }
+
+    class ScreenMap : public Panel
+    {
+    public:
+        ScreenMap(const CreateParams& params, const Screens& screens, Settings& settings,
+            std::function<void(const std::wstring&)> select)
+            : Panel{params, ClickTarget::Self}, m_screens{screens}, m_settings{settings}
+        {
+            setFixedHeight(144);
+            onClick([this, select = std::move(select)](ClickEvent& event) {
+                const auto point = event.clickPos();
+                for (std::size_t i = 0; i < m_tiles.size() && i < m_screens.size(); ++i)
+                    if (m_tiles[i].contains(point.x, point.y))
+                    {
+                        select(m_screens[i].id);
+                        return;
+                    }
+            });
+        }
+
+        void topologyChanged()
+        {
+            m_tiles.clear();
+            invalidate();
+        }
+
+    protected:
+        void paintSurface(PaintEvent& event) override
+        {
+            m_tiles.clear();
+            if (m_screens.empty())
+                return;
+            auto desktop = m_screens.front().bounds;
+            for (const auto& screen : m_screens)
+            {
+                desktop.left = std::min(desktop.left, screen.bounds.left);
+                desktop.top = std::min(desktop.top, screen.bounds.top);
+                desktop.right = std::max(desktop.right, screen.bounds.right);
+                desktop.bottom = std::max(desktop.bottom, screen.bounds.bottom);
+            }
+            auto area = event.controlBounds();
+            area.inflate(-event.scale(4));
+            if (area.empty())
+                return;
+            const auto layout = area.fitRect(static_cast<float>(desktop.width()), static_cast<float>(desktop.height()));
+            const float scale = layout.width() / desktop.width();
+            auto& colors = event.controlContext();
+            for (const auto& screen : m_screens)
+            {
+                const auto& r = screen.bounds;
+                FloatRect tile{layout.left + (r.left - desktop.left) * scale, layout.top + (r.top - desktop.top) * scale,
+                    layout.left + (r.right - desktop.left) * scale, layout.top + (r.bottom - desktop.top) * scale};
+                m_tiles.push_back(tile);
+                tile.inflate(-std::min(event.scale(2), std::min(tile.width(), tile.height()) * 0.1f));
+                const bool lit = m_settings.selectedScreen.empty() || screen.id == m_settings.selectedScreen;
+                event.canvas().fillRectangle(tile, lit ? colors.selectionRgb() : colors.surfaceRgb());
+                event.canvas().drawRectangle(tile, lit ? colors.indicatorRgb() : colors.textRgb(InkGrade::Strong),
+                    event.scale(lit ? 2 : 1));
+                textEngine().drawText(colors, tile, Text{screen.name},
+                    {VerticalTextAnchor::Center, HorizontalTextAnchor::Center});
+            }
+        }
+    private:
+        const Screens& m_screens;
+        Settings& m_settings;
+        std::vector<FloatRect> m_tiles;
+    };
+
+    class ScreenSettings : public StackPanel
+    {
+    public:
+        ScreenSettings(const CreateParams& params, Settings& settings, ScenePreview& preview)
+            : StackPanel{params, Orientation::Vertical, Spacing{8}}, m_settings{settings}, m_preview{preview},
+              m_map{add<ScreenMap>(m_screens, settings, [this](const std::wstring& id) { select(id); })},
+              m_choices{add<StackPanel>(Orientation::Vertical, Spacing{4})}
+        {
+            refresh();
+        }
+        void refresh()
+        {
+            auto screens = connectedScreens();
+            if (screens == m_screens && !m_choices.controls().empty())
+                return;
+            m_screens = std::move(screens);
+            m_map.topologyChanged();
+            m_choices.clearControls();
+            addChoice(L"Mirror", {});
+            for (const auto& screen : m_screens)
+                addChoice(std::format(L"Show on display {}{}  ({} \u00d7 {})", screen.name,
+                    screen.primary ? L" \u2014 primary" : L"", screen.bounds.width(), screen.bounds.height()), screen.id);
+            if (!m_settings.selectedScreen.empty() && !playbackScreen(m_screens, m_settings.selectedScreen))
+                addChoice(L"Show on disconnected display", m_settings.selectedScreen);
+            updateSelection();
+        }
+    private:
+        void addChoice(std::wstring text, std::wstring id)
+        {
+            auto& button = m_choices.add<RadioButton>(Text{std::move(text)});
+            button.onGetState([this, id](GetStateEvent& e) { e.state.selected = m_settings.selectedScreen == id; });
+            button.onClick([this, id](ClickEvent&) { select(id); });
+        }
+        void select(const std::wstring& id)
+        {
+            m_settings.selectedScreen = id;
+            updateSelection();
+        }
+        void updateSelection()
+        {
+            m_preview.setScreen(playbackScreen(m_screens, m_settings.selectedScreen));
+            m_choices.invalidateChildrenStates();
+            m_map.invalidate();
+        }
+        Settings& m_settings;
+        ScenePreview& m_preview;
+        Screens m_screens;
+        ScreenMap& m_map;
+        StackPanel& m_choices;
+    };
+
+    class PlaybackGraphicsSettings : public GraphicsSettings
+    {
+    public:
+        PlaybackGraphicsSettings(const CreateParams& params, Settings& settings)
+            : GraphicsSettings{ params, GraphicsPreferences{ params.form.appContext().backendChoice(),
+                  params.form.appContext().renderScale() } },
+              m_limits{ add<SingleSelectionStackView>(Orientation::Horizontal, Spacing{ 3 }) }
+        {
+            m_limits.add<Label>(L"Frame limit:", TextFormat{ InkGrade::Strong }, MinSize{ 88, 0 },
+                MaxSize{ 88, k_maxFloat }, VerticalTextAnchor::Center);
+            for (const int fps : k_frameLimits)
+            {
+                const auto caption = fps ? std::to_wstring(fps) : L"Unlimited";
+                auto& button = m_limits.add<ToolButton>(Text{ caption }, MouseFocus::Self, ButtonViewMode::TextLabel,
+                    ShowSelectionOnSurface::Yes, HorizontalTextAnchor::Center, VerticalAlign::Center,
+                    TooltipText{ fps ? std::format(L"Limit playback to {} frames per second.", fps)
+                        : L"Draw the next frame as soon as the renderer is ready." });
+                button.setFixedWidth(fps ? 54 : 76);
+                button.onGetState([&settings, fps](GetStateEvent& event) { event.state.selected = settings.frameLimit() == fps; });
+                const auto pick = [this, fps, &button](ClickEventBase& event) {
+                    event.stopPropagation();
+                    button.makeCurrentItem();
+                    appContext().frameLimit()->set(fps);
+                    m_limits.invalidateChildrenStates();
+                };
+                button.onClick([pick](ClickEvent& event) { pick(event); });
+                button.onContextPopup([pick](ContextPopupEvent& event) {
+                    if (event.mousePos)
+                        pick(event);
+                });
+                if (fps == settings.frameLimit())
+                    m_limits.setCurrentItem(button);
+            }
+        }
+
+    protected:
+        void nestedKeyDown(KeyDownEvent& event) override
+        {
+            GraphicsSettings::nestedKeyDown(event);
+            if (event.handled || !event.modifiers.empty())
+                return;
+            Control* target{};
+            if (event.key == Keys::Down && !m_limits.isFocused())
+                target = m_limits.currentItem();
+            if (event.key == Keys::Up && m_limits.isFocused())
+            {
+                for (const auto& control : controls())
+                {
+                    if (auto* row = dynamic_cast<StackViewBase*>(control.get()); row && row != &m_limits && row->visible())
+                        target = row->currentItem();
+                }
+            }
+            if (target && target->trySetFocus())
+            {
+                target->scrollIntoView();
+                event.handled = true;
+            }
+        }
+
+    private:
+        SingleSelectionStackView& m_limits;
+    };
+
+    static Text settingsFolderText(AppContext& context)
+    {
+        const auto directory = std::filesystem::absolute(context.config().path()).parent_path();
+        const auto folderLink = [&context](const std::filesystem::path& target, Ink ink) {
+            auto pieces = context.fileLink(target).pieces();
+            for (auto& piece : pieces)
+                piece.style.ink = ink;
+            return Text{ std::move(pieces) };
+        };
+        const Text folder = folderLink(directory, InkWell::spotInk());
+        const std::wstring root = Platform::appDataPath();
+        const auto& path = folder.plainText();
+        const std::size_t prefix = path.starts_with(root) ? root.size() : 0;
+
+        Text text{ L"Settings folder:\n", VSpace{ 8.0f }, L"\n", TextIndent{ 12.0f } };
+        text << folder.selectedText({ prefix, path.size() - prefix });
+        if (prefix)
+        {
+            text << ColoredText{ InkGrade::Muted, L"\nin " };
+            text << folderLink(root, InkWell::textInk(InkGrade::Muted));
+        }
+        return text;
     }
 
     class SettingsForm : public Panel
     {
     public:
         SettingsForm(const CreateParams&, Settings&);
-        bool accepted{};
     protected:
         void nestedKeyDown(KeyDownEvent&) override;
     private:
         void accept();
         Settings& m_settings;
         SceneOptions* m_options{};
+        std::optional<ScreenWatcher> m_screenWatcher;
+        ScopedEventConnection m_updateConnection;
     };
 
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
-        : Panel{ params, UiElement::Dialog, PreferredSize{ 510, 496 }, MinSize{ 408, 275 } },
+        : Panel{ params, UiElement::Dialog, PreferredSize{ 510, settings.scene->offersThemes() ? 620.0f : 496.0f },
+              MinSize{ 408, 275 } },
           m_settings{ settings }
     {
         const Text title{ settings.scene->name(), L" settings" };
@@ -193,7 +447,8 @@ namespace ClaFiScreensavers
             return scroll.body();
         };
         StackPanel& scenePage = addPage(L"Scene");
-        ScenePreview& preview = scenePage.add<ScenePreview>(settings);
+        auto& previewRow = scenePage.add<StackPanel>(Orientation::Horizontal, HorizontalAlign::Center);
+        ScenePreview& preview = previewRow.add<ScenePreview>(settings);
         if (!settings.scene->gestures().empty())
         {
             Text hint;
@@ -221,29 +476,96 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
-        StackPanel& performance = addPage(L"Performance");
-        performance.add<GraphicsSettings>(settings.graphics);
+        addPage(L"Graphics").add<PlaybackGraphicsSettings>(settings);
+        auto& screens = addPage(L"Screens").add<ScreenSettings>(settings, preview);
+        m_screenWatcher.emplace(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
+            [&screens] { screens.refresh(); });
         tabs.strip().onCurrentItemChange([this, firstTab](CurrentItemChangeEvent& event) {
             if (event.previousItem == firstTab)
                 m_options->restorePreview();
         });
 
         StackPanel& info = addPage(L"Information");
-        info.add<Label>(Text{ BoldText{ settings.scene->name() } });
-        wchar_t description[192]{};
-        if (LoadStringW(GetModuleHandleW(nullptr), 2, description, 192))
-            info.add<Label>(Text{ description }, WordWrap::Yes);
-        info.add<Label>(Text{ L"ClaFi Screensavers" });
-        info.add<LabelWithTextLayout>(builtWithClaFi());
-        info.add<Label>(Text{ L"One animation cycle takes ",
-            std::to_wstring(settings.scene->cycleDuration().count()), L" seconds." });
+        info.setVerticalAlign(VerticalAlign::Fill);
+        info.setPadding(12.0f);
+        info.setSpacing(Spacing{ 10.0f });
+        info.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f },
+            Text{ StyledText{ TextStyles::Title, settings.scene->name() }, Space{ 8.0f },
+                ColoredText{ InkGrade::Muted, L"Version ", appContext().version() } });
+
+        auto& updates = appContext().updateCheck();
+        auto& statusRow = info.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
+        auto& status = statusRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
+        statusRow.add<FlexSpacer>();
+        auto& check = statusRow.add<Button>(L"Check for updates", HorizontalTextAnchor::Center);
+        check.onGetState([&updates](GetStateEvent& e) { e.state.enabled = updates.state() != UpdateState::Checking; });
+        check.onClick([&updates](ClickEvent&) { updates.start(); });
+
+        auto& optionsRow = info.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
+        auto& lastCheck = optionsRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
+        optionsRow.add<FlexSpacer>();
+        auto& automatic = optionsRow.add<CheckBox>(L"Check automatically",
+            TooltipText{ L"Check when opening settings, at most once every 24 hours." });
+        automatic.onGetState([&updates](GetStateEvent& e) { e.state.selected = updates.automatic(); });
+        automatic.onClick([&updates, &automatic](ClickEvent&) {
+            updates.setAutomatic(!updates.automatic());
+            automatic.invalidateState();
+        });
+        const auto refresh = [&updates, &status, &lastCheck, &check] {
+            Text answer;
+            switch (updates.state())
+            {
+                case UpdateState::Unchecked: answer << L"No update check yet"; break;
+                case UpdateState::Checking: answer << L"Checking for updates\u2026"; break;
+                case UpdateState::Latest: answer << L"You're up to date"; break;
+                case UpdateState::Newer:
+                    answer << LinkText{ updates.releaseAddress(), L"Version ", updates.newerVersion(), L" is available" };
+                    break;
+                case UpdateState::Failed: answer << L"Could not check for updates"; break;
+            }
+            status.text() = Text{ StyledText{ TextStyles::SubHeading, answer } };
+            const auto time = updates.answeredAt();
+            const auto now = std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
+            lastCheck.text() = Text{ StyledText{ TextStyles::SubBody, L"Last checked: ",
+                time ? ageSpelling(*time, now) : L"Never" } };
+            check.text() = Text{ TextAlign::Center, updates.state() == UpdateState::Failed ? L"Try again" : L"Check for updates" };
+            check.invalidateState();
+        };
+        m_updateConnection = ScopedEventConnection{ updates.onChange([this, refresh](UpdateCheckEvent&) {
+            refresh();
+            invalidateFormAlign();
+        }) };
+        refresh();
+        info.add<Divider>();
+
+        Text about;
+        for (const UINT id : { 2u, 4u, 5u }) // Description, repeat information and optional scene note.
+        {
+            wchar_t line[192]{};
+            if (LoadStringW(GetModuleHandleW(nullptr), id, line, 192))
+                about << line << L"\n\n";
+        }
+        about << ColoredText{ InkGrade::Muted, L"ClaFi Screensavers" } << L"\n\n" << builtWithClaFi();
         if (settings.scene->name() == L"Earth")
-            info.add<Label>(Text{ L"Map data from Natural Earth." });
+            about << L"\n\nMap data from " << LinkText{ L"https://naturalearthdata.com", L"Natural Earth" } << L".";
         if (settings.scene->name() == L"Soft Hours")
-            info.add<Label>(Text{ L"Inspired by Salvador Dal\u00ed's The Persistence of Memory (1931)." });
+            about << L"\n\nInspired by Salvador Dal\u00ed's "
+                  << LinkText{ L"https://www.moma.org/collection/works/79018", L"The Persistence of Memory" }
+                  << L" (1931).";
+        info.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, HorizontalAlign::Left,
+            MaxSize{ 400.0f, k_maxFloat }, std::move(about));
+
+        info.add<FlexSpacer>();
+        info.add<LabelWithTextLayout>(settingsFolderText(appContext()), WordWrap::Yes);
 
         StackPanel& footer = createBottomBar<StackPanel>(Orientation::Horizontal,
             Padding{ 12, 8 }, Spacing{ 8 });
+        auto& play = footer.add<Button>(L"Preview", HorizontalTextAnchor::Center);
+        play.setFixedWidth(76);
+        play.onClick([this, &play, &preview](ClickEvent&) {
+            m_options->restorePreview();
+            preview.showFullscreen(play);
+        });
         footer.add<FlexSpacer>();
         auto& ok = footer.add<Button>(L"OK", HorizontalTextAnchor::Center);
         ok.setFixedWidth(76);
@@ -257,24 +579,23 @@ namespace ClaFiScreensavers
     void SettingsForm::accept()
     {
         m_options->restorePreview();
-        const LSTATUS status = m_settings.save();
-        if (status != ERROR_SUCCESS)
+        try
         {
-            wchar_t detail[512]{};
-            FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, nullptr,
-                status, 0, detail, 512, nullptr);
-            const std::wstring error = std::format(L"Could not save the screen saver settings.\n{} ({})", detail, status);
+            m_settings.save();
+        }
+        catch (const std::system_error& error)
+        {
+            const std::wstring message = L"Could not save the screen saver settings.\n" + errorDescription(error.code());
             MessageBoxW(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
-                error.c_str(), L"Screen Saver Settings", MB_OK | MB_ICONERROR);
+                message.c_str(), L"Screen Saver Settings", MB_OK | MB_ICONERROR);
             return;
         }
-        accepted = true;
         form().close();
     }
 
     void SettingsForm::nestedKeyDown(KeyDownEvent& event)
     {
-        if (!event.handled && (event.key == Keys::Escape || event.key == Keys::Return))
+        if (!event.handled && (event.key == Keys::Escape || (event.key == Keys::Return && !bottomBar()->isFocused())))
         {
             event.handled = true;
             if (event.key == Keys::Escape)
@@ -286,20 +607,46 @@ namespace ClaFiScreensavers
         Panel::nestedKeyDown(event);
     }
 
-    int runSettings(HWND owner)
+    int runSettings(WindowApplicationBase& app, Settings& settings, HWND owner)
     {
-        wchar_t sceneName[64]{};
-        LoadStringW(GetModuleHandleW(nullptr), 3, sceneName, 64);
-        const ApplicationProperties properties{
-            .name = Text{ sceneName, L" settings" }, .publisher = L"ClaFi",
-            .defaultTheme = { L"Default", ClaFiApps::starterTheme() }
-        };
-        WindowApplication<Win32Platform> app{ { GetModuleHandleW(nullptr) }, properties, {} };
-        Settings settings;
         auto form = app.createDialog<SettingsForm>(settings);
+        if (!owner || owner == GetDesktopWindow())
+            return form->execute();
+
+        // Screen Saver Settings passes its property page. The enclosing window owns
+        // the title bar and the OK and Cancel buttons.
+        owner = GetAncestor(owner, GA_ROOT);
+        if (!owner || owner == GetDesktopWindow())
+            return 1;
         const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(form->window()).handle();
         SetWindowLongPtrW(window, GWLP_HWNDPARENT, reinterpret_cast<LONG_PTR>(owner));
-        form->execute();
-        return form->accepted ? IDOK : IDCANCEL;
+        if (GetWindow(window, GW_OWNER) != owner)
+            return 1;
+        struct RestoreOwner
+        {
+            HWND window;
+            ~RestoreOwner()
+            {
+                if (window && IsWindow(window))
+                {
+                    EnableWindow(window, TRUE);
+                    SetForegroundWindow(window);
+                }
+            }
+        } restore{ IsWindowEnabled(owner) ? owner : nullptr };
+        if (restore.window)
+            EnableWindow(owner, FALSE);
+
+        // Windows clears GW_OWNER when the window in the other process goes away.
+        EventRepeater watchOwner{ [window, owner, &restore](RepeatEvent& tick) {
+            if (GetWindow(window, GW_OWNER) != owner)
+            {
+                restore.window = nullptr;
+                tick.stop = true;
+                PostMessageW(window, WM_CLOSE, 0, 0);
+            }
+        }, MilliSeconds{ 200 } };
+        watchOwner.start();
+        return form->execute();
     }
 }

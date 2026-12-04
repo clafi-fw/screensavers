@@ -1,0 +1,127 @@
+"""Refresh the static gallery or package a built Windows screensaver."""
+
+import argparse
+import ctypes
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+from zipfile import ZIP_DEFLATED, ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RELEASES = "https://github.com/clafi-fw/screensavers/releases"
+
+
+@dataclass(frozen=True)
+class Scene:
+    name: str
+    description: str
+    version: str
+    prefix: str
+
+    @property
+    def slug(self):
+        return self.prefix.removesuffix("-v")
+
+    @property
+    def tag(self):
+        return self.prefix + self.version
+
+    @property
+    def archive(self):
+        return f"{self.tag}-windows-x64.zip"
+
+
+def scenes():
+    solution = ET.parse(ROOT / "ClaFi Screensavers.slnx")
+    result = []
+    for project in solution.getroot().findall("Project"):
+        folder = (ROOT / project.attrib["Path"]).parent
+        resource = (folder / "Scene.rc").read_text(encoding="utf-8-sig")
+        values = dict(re.findall(r'^#define SCENE_(\w+) "([^"]+)"', resource, re.MULTILINE))
+        scene = Scene(*(values[key] for key in ("NAME", "DESCRIPTION", "VERSION", "TAG_PREFIX")))
+        if (scene.name != folder.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-v", scene.prefix)
+                or not re.fullmatch(r"\d+\.\d+\.\d+", scene.version)):
+            raise ValueError(f"Invalid release metadata in {folder.name}/Scene.rc")
+        result.append(scene)
+    if len({s.prefix for s in result}) != len(result):
+        raise ValueError("Each screensaver needs its own tag prefix")
+    return result
+
+
+def gallery(catalog):
+    cards = []
+    for scene in catalog:
+        image = f"images/{scene.slug}.jpg"
+        if not (ROOT / "docs" / image).is_file():
+            raise FileNotFoundError(image)
+        name = escape(scene.name)
+        alt = {"earth": "City lights trace the night side of Earth below a satellite.",
+               "high-wire": "The wire walker crosses a moonlit city avenue."}.get(scene.slug, "")
+        cards.append(f'''        <article class="scene" id="{scene.slug}">
+          <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
+          <h3>{name}</h3>
+          <p>{escape(scene.description)}</p>
+          <div class="actions">
+            <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="release" href="{RELEASES}/tag/{scene.tag}" aria-label="{name} release {scene.version}">v{scene.version}</a>
+          </div>
+        </article>''')
+    index = ROOT / "docs/index.html"
+    before, middle = index.read_text(encoding="utf-8").split("<!-- scenes -->")
+    _, after = middle.split("<!-- /scenes -->")
+    index.write_text(before + "<!-- scenes -->\n" + "\n".join(cards) + "\n<!-- /scenes -->" + after,
+                     encoding="utf-8")
+
+
+def package(scene):
+    binary = ROOT / "dist/x64/Release" / (scene.name + ".scr")
+    # Read the linked resources as data so a stale binary cannot get a new release tag.
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.LoadLibraryExW.argtypes = [ctypes.c_wchar_p, ctypes.c_void_p, ctypes.c_uint]
+    kernel.LoadLibraryExW.restype = ctypes.c_void_p
+    kernel.FreeLibrary.argtypes = [ctypes.c_void_p]
+    load_string = ctypes.windll.user32.LoadStringW
+    load_string.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_wchar_p, ctypes.c_int]
+    module = kernel.LoadLibraryExW(str(binary), None, 2)
+    if not module:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        for key, expected in ((3, scene.name), (6, scene.version), (7, scene.prefix)):
+            text = ctypes.create_unicode_buffer(256)
+            if not load_string(module, key, text, len(text)) or text.value != expected:
+                raise ValueError(f"Rebuild {binary.name} before packaging {scene.tag}")
+    finally:
+        kernel.FreeLibrary(module)
+    output = ROOT / "dist/releases" / scene.archive
+    output.parent.mkdir(exist_ok=True)
+    with ZipFile(output, "w", ZIP_DEFLATED, compresslevel=9) as archive:
+        archive.write(binary, binary.name)
+        archive.write(ROOT / "ClaFi-LICENSE.txt", "ClaFi-LICENSE.txt")
+    print(output.name)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("gallery")
+    pack = commands.add_parser("package")
+    pack.add_argument("scene", nargs="?", help="Scene name (default: all)")
+    args = parser.parse_args()
+    catalog = scenes()
+    if args.command == "gallery":
+        gallery(catalog)
+    elif args.scene is None:
+        for scene in catalog:
+            package(scene)
+    else:
+        selected = next((scene for scene in catalog if scene.name == args.scene), None)
+        if selected is None:
+            parser.error(f"Unknown scene: {args.scene}")
+        package(selected)
+
+
+if __name__ == "__main__":
+    main()

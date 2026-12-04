@@ -4,17 +4,21 @@ namespace ClaFiScreensavers
 {
     using namespace ClaFi;
 
-    Graphics::Bitmap* drawFrame(Settings& settings, Graphics::Canvas& canvas,
-        void* presenter, const IntSize size, const double seconds)
+    void drawScene(Settings& settings, Graphics::Canvas& canvas, const FloatRect& bounds, double seconds)
     {
-        const IntRect frame{ 0, 0, size.x, size.y };
-        const FloatRect bounds = frame.toFloat();
         settings.scene->prepare({ bounds, canvas.transform(), canvas.backend()->type() });
         settings.scene->animationTick();
-        canvas.beginPaint(presenter, frame);
         settings.scene->draw(canvas, bounds, settings.timeAt(seconds));
+    }
+
+    Graphics::Bitmap* drawFrame(Settings& settings, Graphics::Canvas& canvas,
+        const IntSize size, const double seconds)
+    {
+        const IntRect frame{ 0, 0, size.x, size.y };
+        canvas.beginPaint(nullptr, frame);
+        drawScene(settings, canvas, frame.toFloat(), seconds);
         Graphics::Bitmap* bitmap{};
-        canvas.endPaint(presenter, frame, bitmap);
+        canvas.endPaint(nullptr, frame, bitmap);
         return bitmap;
     }
 }

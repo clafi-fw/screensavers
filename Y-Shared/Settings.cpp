@@ -13,6 +13,11 @@ namespace ClaFiScreensavers
 
     namespace
     {
+        int supportedFrameLimit(int limit)
+        {
+            return std::ranges::find(k_frameLimits, limit) != k_frameLimits.end() ? limit : 0;
+        }
+
         std::wstring registryKey(std::wstring_view scene, bool legacy)
         {
             return std::wstring{ legacy ? L"Software\\MillScene Screensavers\\" : L"Software\\ClaFi Screensavers\\" }
@@ -36,61 +41,79 @@ namespace ClaFiScreensavers
         }
     }
 
-    Settings::Settings()
-        : m_views{ m_document.addSection(L"View") }, scene{ createScene(m_views) }
+    Dom::Dt::Section Settings::schema(SaverScene& saver)
     {
-        const std::wstring legacy = registryKey(scene->name(), true);
-        std::optional<std::wstring> data = readSettings(registryKey(scene->name(), false));
+        return {
+            Dom::Dt::Section{ L"Scene",
+                Dom::Dt::Value{ L"Theme", std::wstring{ PathArt::Themes::allThemes.front().name } },
+                Dom::Dt::Value{ L"Particles", std::wstring{ Controls::k_weatherEffectNames.front() } },
+                Dom::Dt::Value{ L"Lightning", std::wstring{ L"Theme default" } }
+            },
+            Dom::Dt::Section{ L"View", std::move(saver.viewSchema) },
+            Dom::Dt::Section{ L"Screens", Dom::Dt::Value{ L"ShowOn", std::wstring{} } }
+        };
+    }
+
+    static void importRegistrySettings(WindowApplicationBase& app, std::wstring_view scene)
+    {
+        const std::wstring legacy = registryKey(scene, true);
+        auto data = readSettings(registryKey(scene, false));
         if (!data)
             data = readSettings(legacy);
 
-        Dom::Section previous;
-        Dom::Section& old = previous.addSection(L"Performance");
-        old.addValue(L"Renderer", std::wstring{});
-        old.addValue(L"CPU render scale", std::wstring{});
-        old.addValue(L"Frame rate limit", std::wstring{});
         DWORD full{}, bytes = sizeof(full);
-        int scale = RegGetValueW(HKEY_CURRENT_USER, legacy.c_str(), L"FullResolution", RRF_RT_REG_DWORD,
-            nullptr, &full, &bytes) == ERROR_SUCCESS && full == 1 ? 100 : 50;
-        int limit = 0;
-        if (data)
-        {
-            std::wistringstream stream{ *data };
-            Dom::FileFormat::ClaFi{}.loadSectionFromStream(previous, stream);
-            for (const int percent : AppContext::k_renderScalePercents)
-                if ((old / L"CPU render scale").get<std::wstring>() == std::format(L"{}%", percent))
-                    scale = percent;
+        const bool fullResolution = RegGetValueW(HKEY_CURRENT_USER, legacy.c_str(), L"FullResolution",
+            RRF_RT_REG_DWORD, nullptr, &full, &bytes) == ERROR_SUCCESS && full == 1;
+        if (fullResolution)
+            app.context().renderScale()->set(100);
+        if (!data)
+            return;
 
-            for (const int fps : { 15, 30, 60 })
-                if ((old / L"Frame rate limit").get<std::wstring>() == std::format(L"{} fps", fps))
-                    limit = fps;
-        }
-        Dom::Section& performance = m_document.addSection(L"Performance");
-        graphics.backend = &performance.addValue(L"Backend", (old / L"Renderer").get<std::wstring>() == L"GPU (Direct2D)"
-            ? BackendChoice::Gpu : BackendChoice::Cpu);
-        graphics.renderScale = &performance.addValue(L"ScalePercent", scale);
-        graphics.frameLimit = &performance.addValue(L"FrameLimit", limit);
+        Dom::Section previous;
+        auto& performance = previous.addSection(L"Performance");
+        auto& renderer = performance.addValue(L"Renderer", std::wstring{});
+        auto& scaleLabel = performance.addValue(L"CPU render scale", std::wstring{});
+        auto& limitLabel = performance.addValue(L"Frame rate limit", std::wstring{});
+        auto& backend = performance.addValue(L"Backend", std::wstring{});
+        auto& renderScale = performance.addValue(L"ScalePercent", -1);
+        auto& frameLimit = performance.addValue(L"FrameLimit", -1);
+        for (const auto key : { L"View", L"Scene" })
+            previous.addSection(key).merge(app.config().childSection(key));
+        std::wistringstream stream{ *data };
+        Dom::FileFormat::ClaFi{}.loadSectionFromStream(previous, stream);
 
-        Dom::Section& appearance = m_document.addSection(L"Scene");
-        if (scene->offersThemes())
-        {
-            appearance.addValue(L"Theme", std::wstring{ PathArt::Themes::allThemes.front().name });
-            appearance.addValue(L"Particles", std::wstring{ Controls::k_weatherEffectNames.front() });
-            appearance.addValue(L"Lightning", std::wstring{ L"Theme default" });
-        }
-        if (data)
-        {
-            std::wistringstream stream{ *data };
-            Dom::FileFormat::ClaFi{}.loadSectionFromStream(m_document, stream);
-            if (m_views.child(scene->name()))
-                scene->restoreView(m_views.childSection(scene->name()));
-        }
-        if (std::ranges::find(AppContext::k_renderScalePercents, scalePercent()) == AppContext::k_renderScalePercents.end())
-            graphics.renderScale->set(50);
+        int scale = fullResolution ? 100 : 50, limit = 0;
+        for (const int percent : AppContext::k_renderScalePercents)
+            if (scaleLabel.get() == std::format(L"{}%", percent))
+                scale = percent;
+        for (const int fps : k_frameLimits)
+            if (limitLabel.get() == std::format(L"{} fps", fps))
+                limit = fps;
 
-        if (!frameInterval())
-            graphics.frameLimit->set(0);
+        for (const auto key : { L"View", L"Scene" })
+            app.config().childSection(key).merge(previous.childSection(key));
+        const bool gpu = backend.get().empty() ? renderer.get() == L"GPU (Direct2D)" : backend.get() == L"GPU";
+        if (renderScale.get() >= 0)
+            scale = renderScale.get();
+        if (frameLimit.get() >= 0)
+            limit = frameLimit.get();
+        if (std::ranges::find(AppContext::k_renderScalePercents, scale) == AppContext::k_renderScalePercents.end())
+            scale = 50;
+        app.context().backendChoice()->set(gpu ? BackendChoice::Gpu : BackendChoice::Cpu);
+        app.context().renderScale()->set(scale);
+        app.context().frameLimit()->set(supportedFrameLimit(limit));
+    }
 
+    Settings::Settings(WindowApplicationBase& app, std::unique_ptr<PathArt::Scene> value)
+        : m_app{ app }, scene{ std::move(value) }
+    {
+        if (!std::filesystem::exists(app.config().path()))
+            importRegistrySettings(app, scene->name());
+        selectedScreen = (app.config().childSection(L"Screens") / L"ShowOn").get<std::wstring>();
+        auto& views = app.config().childSection(L"View");
+        if (views.child(scene->name()))
+            scene->restoreView(views.childSection(scene->name()));
+        auto& appearance = app.config().childSection(L"Scene");
         if (scene->offersThemes())
         {
             const auto& themes = PathArt::Themes::allThemes;
@@ -112,23 +135,21 @@ namespace ClaFiScreensavers
         }
     }
 
-    long Settings::save()
+    void Settings::save()
     {
-        if (m_views.child(scene->name()))
-            scene->storeView(m_views.childSection(scene->name()));
+        (m_app.config().childSection(L"Screens") / L"ShowOn").set(selectedScreen);
+        auto& views = m_app.config().childSection(L"View");
+        if (views.child(scene->name()))
+            scene->storeView(views.childSection(scene->name()));
 
         if (scene->offersThemes())
         {
-            Dom::Section& appearance = m_document.childSection(L"Scene");
+            Dom::Section& appearance = m_app.config().childSection(L"Scene");
             (appearance / L"Theme").set(std::wstring{ PathArt::Themes::allThemes[theme].name });
             (appearance / L"Particles").set(std::wstring{ Controls::k_weatherEffectNames[static_cast<std::size_t>(weather.effect)] });
             (appearance / L"Lightning").set(std::wstring{ !weather.lightning ? L"Theme default" : *weather.lightning ? L"On" : L"Off" });
         }
-        std::wostringstream stream;
-        Dom::FileFormat::ClaFi{}.saveSectionToStream(m_document, stream);
-        const std::wstring data = std::move(stream).str();
-        return RegSetKeyValueW(HKEY_CURRENT_USER, registryKey(scene->name(), false).c_str(), L"Settings", REG_SZ,
-            data.c_str(), static_cast<DWORD>((data.size() + 1) * sizeof(wchar_t)));
+        m_app.config().saveOrThrow();
     }
 
     PathArt::SceneTime Settings::timeAt(const double seconds) const
@@ -139,7 +160,8 @@ namespace ClaFiScreensavers
         return { fraction, static_cast<std::int64_t>(whole) };
     }
 
-    bool Settings::useGpu() const { return graphics.backend->get() == BackendChoice::Gpu; }
-    int Settings::scalePercent() const { return graphics.renderScale->get(); }
-    unsigned Settings::frameInterval() const { return frameIntervalMs(graphics.frameLimit->get()); }
+    int Settings::frameLimit() const
+    {
+        return supportedFrameLimit(m_app.context().frameLimit()->get());
+    }
 }

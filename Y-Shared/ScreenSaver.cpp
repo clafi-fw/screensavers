@@ -1,211 +1,505 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
-#include <scrnsave.h>
+#include <windowsx.h>
+#include <commctrl.h>
+#include <dwmapi.h>
 
 #include "Frame.h"
+#include "Screens.h"
 
-import ClaFi.Platform.Windows.Window;
-import ClaFi.Platform.Windows.Composition;
-import ClaFi.Platform.Windows.D2D;
+import ClaFi.Platform.Windows;
+import ClaFi.Platform.Windows.FormWindow;
+import ClaFi.Controls.Panel;
+import ClaFi.Core.Foundation;
+import ClaFi.Core.Context.FormContext;
+import ClaFi.Core.Context.UpdateCheck;
 import ClaFi.Core.System.Animation;
+import ClaFi.Core.System.Utils;
+import ClaFi.Core.TextEngine.Text;
+import ClaFiApps.StarterTheme;
 
 namespace ClaFiScreensavers
 {
-    int runSettings(HWND owner);
+    int runSettings(ClaFi::WindowApplicationBase&, Settings&, HWND owner);
 }
 
 namespace
 {
     using namespace ClaFi;
-    using Clock = std::chrono::steady_clock;
-    constexpr UINT_PTR k_frameTimer = 1;
     using namespace ClaFiScreensavers;
-    namespace Windows = ClaFi::PlatformImplementation::Windows;
+    using Clock = std::chrono::steady_clock;
 
-    class GpuSurface
+    enum class Mode { Settings, Playback, Preview };
+
+    struct Launch
+    {
+        Mode mode;
+        HWND parent{};
+    };
+
+    std::optional<Launch> parseLaunch(std::wstring_view command)
+    {
+        const auto first = command.find_first_not_of(L" \t");
+        if (first == command.npos)
+            return Launch{ Mode::Settings };
+        command = command.substr(first, command.find_last_not_of(L" \t") - first + 1);
+        if (command.size() < 2 || (command.front() != L'/' && command.front() != L'-'))
+            return {};
+        const auto option = std::towlower(command[1]);
+        if (option == L's' && command.size() == 2)
+            return Launch{ Mode::Playback };
+        if (option != L'p' && option != L'c')
+            return {};
+        command.remove_prefix(2);
+        if (command.empty())
+            return option == L'c' ? std::optional{ Launch{ Mode::Settings } } : std::nullopt;
+        if (command.front() == L':')
+            command.remove_prefix(1);
+        else if (command.front() != L' ' && command.front() != L'\t')
+            return {};
+        const auto digits = command.find_first_not_of(L" \t");
+        if (digits == command.npos)
+            return {};
+        UINT_PTR value{};
+        for (const wchar_t ch : command.substr(digits))
+        {
+            if (ch < L'0' || ch > L'9')
+                return {};
+            const unsigned digit = ch - L'0';
+            if (value > (std::numeric_limits<UINT_PTR>::max() - digit) / 10)
+                return {};
+            value = value * 10 + digit;
+        }
+        const HWND parent = reinterpret_cast<HWND>(value);
+        if (!IsWindow(parent) && (parent || option == L'p'))
+            return {};
+        return Launch{ option == L'p' ? Mode::Preview : Mode::Settings, parent };
+    }
+
+    class Playback : public Controls::Panel
     {
     public:
-        GpuSurface(HWND host, IntSize size)
-            : m_window{ manager(), WindowRole::Menu, host }, m_presenter{ m_window.handle() },
-              m_canvas{ std::make_unique<Windows::Direct2DBackend>(m_window, size) }
+        Playback(const CreateParams& params, Settings& settings, HWND previewParent)
+            : Panel{ params }, m_settings{ settings }, m_parent{ previewParent }
         {
-            // The disabled child leaves dismissal and focus with the Windows screen saver host.
-            SetWindowLongPtrW(m_window.handle(), GWL_STYLE, WS_CHILD | WS_DISABLED);
-            SetLastError(ERROR_SUCCESS);
-            if (!SetParent(m_window.handle(), host) && GetLastError() != ERROR_SUCCESS)
-                throw std::runtime_error("Could not attach the display surface.");
         }
 
-        bool paint(Settings& settings, IntSize size, double seconds)
+        ~Playback() override
         {
-            if (size != m_size)
+            if (m_frameWait)
             {
-                if (!SetWindowPos(m_window.handle(), HWND_TOP, 0, 0, size.x, size.y,
-                    SWP_NOACTIVATE | SWP_FRAMECHANGED))
-                    return false;
-                m_presenter.resize(size);
-                m_canvas.resize(size);
-                m_size = size;
+                SetThreadpoolWait(m_frameWait, nullptr, nullptr);
+                WaitForThreadpoolWaitCallbacks(m_frameWait, TRUE);
+                CloseThreadpoolWait(m_frameWait);
             }
-            if (!m_presenter.renderSurface(size))
+            if (m_timer)
+                CloseHandle(m_timer);
+        }
+
+        void setScreen(const Screen* screen)
+        {
+            m_screenSize = screen ? screen->bounds.dimensions() : IntSize{};
+            invalidate();
+        }
+
+        void start()
+        {
+            const int fps = m_settings.frameLimit();
+            if (!SetWindowSubclass(handle(), frameMessage, 1, reinterpret_cast<DWORD_PTR>(this)))
+                throw std::runtime_error("Could not start screen saver playback.");
+            if (fps || m_parent)
+            {
+                // A zero-size preview still needs to notice its host growing again.
+                m_interval = fps ? TimerTicks{ (10'000'000LL + fps - 1) / fps } : std::chrono::milliseconds{ 250 };
+                m_deadline = Clock::now();
+                m_timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
+                    TIMER_MODIFY_STATE | SYNCHRONIZE);
+                if (!m_timer && GetLastError() == ERROR_INVALID_PARAMETER)
+                    m_timer = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_MODIFY_STATE | SYNCHRONIZE);
+                if (!m_timer)
+                    throw std::system_error(GetLastError(), std::system_category(), "Could not create the frame timer");
+                m_frameWait = CreateThreadpoolWait(frameReady, handle(), nullptr);
+                if (!m_frameWait || !scheduleFrame())
+                    throw std::system_error(GetLastError(), std::system_category(), "Could not start the frame timer");
+            }
+            m_unlimited = !fps;
+            nextFrame();
+        }
+
+    private:
+        static constexpr UINT k_nextFrame = WM_APP + 0x120;
+        using TimerTicks = std::chrono::duration<LONGLONG, std::ratio<1, 10'000'000>>;
+
+        static void CALLBACK frameReady(PTP_CALLBACK_INSTANCE, void* window, PTP_WAIT, TP_WAIT_RESULT)
+        {
+            PostMessageW(static_cast<HWND>(window), k_nextFrame, 0, 0);
+        }
+
+        bool scheduleFrame()
+        {
+            const auto now = Clock::now();
+            m_deadline += m_interval;
+            if (m_deadline <= now)
+                m_deadline = now + m_interval;
+            LARGE_INTEGER due{};
+            due.QuadPart = -std::chrono::ceil<TimerTicks>(m_deadline - now).count();
+            if (!SetWaitableTimer(m_timer, &due, 0, nullptr, nullptr, FALSE))
                 return false;
-            drawFrame(settings, m_canvas, &m_presenter, size, seconds);
-            if (!m_canvas.backend()->getNativeRenderTarget() ||
-                !m_presenter.presentSurface({ 0, 0, size.x, size.y }, {}))
-                return false;
-            if (!IsWindowVisible(m_window.handle()))
-                ShowWindow(m_window.handle(), SW_SHOWNA);
+            SetThreadpoolWait(m_frameWait, m_timer, nullptr);
             return true;
         }
 
-    private:
-        static Windows::WindowsManager& manager()
+        static LRESULT CALLBACK frameMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
+            UINT_PTR, DWORD_PTR data)
         {
-            static Windows::WindowsManager instance{ GetModuleHandleW(nullptr) };
-            return instance;
-        }
-        Windows::Window m_window;
-        Windows::CompositionPresenter m_presenter;
-        Graphics::Canvas m_canvas;
-        IntSize m_size{};
-    };
-
-    class Animation
-    {
-    public:
-        explicit Animation(HWND window) : m_window{ window } {}
-        unsigned interval() const { return m_settings.frameInterval(); }
-
-        void paint(HDC dc, int width, int height)
-        {
-            if (width <= 0 || height <= 0)
-                return;
-            const std::chrono::duration<double> elapsed = Clock::now() - m_start;
-            const double sceneSeconds = elapsed.count();
-            if (m_settings.useGpu() && !m_gpuFailed)
+            auto& playback = *reinterpret_cast<Playback*>(data);
+            if (message == WM_DESTROY)
             {
-                try
-                {
-                    if (!m_gpu)
-                        m_gpu = std::make_unique<GpuSurface>(m_window, IntSize{ width, height });
-                    if (m_gpu->paint(m_settings, { width, height }, sceneSeconds))
-                        return;
-                }
-                catch (const std::exception&)
-                {
-                    // A device can disappear while a scene is being drawn.
-                }
-                m_gpu.reset();
-                m_gpuFailed = true;
+                // A preview host in another process can destroy this window while
+                // GetMessage is waiting. Wake the form loop so it sees the closed handle.
+                PostThreadMessageW(GetCurrentThreadId(), WM_NULL, 0, 0);
             }
-            const int scale = fChildPreview ? 100 : m_settings.scalePercent();
-            const IntSize size{ std::max(1, MulDiv(width, scale, 100)),
-                std::max(1, MulDiv(height, scale, 100)) };
-            if (!m_cpu)
-                m_cpu = std::make_unique<Graphics::Canvas>(std::make_unique<Graphics::Cpu::CpuBackend>(size));
-            else if (size.x != m_cpu->width() || size.y != m_cpu->height())
-                m_cpu->resize(size);
-            const auto* bitmap = drawFrame(m_settings, *m_cpu, nullptr, size, sceneSeconds);
-            if (!bitmap)
+            if (message == k_nextFrame)
+            {
+                if (playback.scheduleFrame())
+                    playback.nextFrame();
+                else
+                    PostMessageW(window, WM_CLOSE, 0, 0);
+                return 0;
+            }
+            if (message != WM_PAINT || !playback.m_unlimited || !playback.m_screenSize.x)
+                return DefSubclassProc(window, message, wParam, lParam);
+            const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
+            // Windows dispatches input ahead of WM_PAINT. Unlimited playback asks for the
+            // next frame here so both input and the compositor can set the pace.
+            playback.nextFrame();
+            InvalidateRect(window, nullptr, FALSE);
+            return result;
+        }
+
+        HWND handle() const
+        {
+            return static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle();
+        }
+
+        void nextFrame()
+        {
+            if (m_parent)
+            {
+                RECT bounds{};
+                if (GetParent(handle()) != m_parent || !GetClientRect(m_parent, &bounds))
+                {
+                    PostMessageW(handle(), WM_CLOSE, 0, 0);
+                    return;
+                }
+                const IntSize size{ bounds.right, bounds.bottom };
+                if (size != m_previewSize)
+                {
+                    if (SetWindowPos(handle(), nullptr, 0, 0, size.x, size.y, SWP_NOZORDER | SWP_NOACTIVATE))
+                        m_previewSize = size;
+                }
+            }
+            if (m_screenSize.x)
+                invalidate();
+        }
+
+        void paintSurface(PaintEvent& event) override
+        {
+            auto& canvas = event.canvas();
+            auto bounds = event.controlBounds();
+            if (bounds.empty())
                 return;
-            BITMAPINFO info{};
-            info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-            info.bmiHeader.biWidth = size.x;
-            info.bmiHeader.biHeight = -size.y;
-            info.bmiHeader.biPlanes = 1;
-            info.bmiHeader.biBitCount = 32;
-            info.bmiHeader.biCompression = BI_RGB;
-            StretchDIBits(dc, 0, 0, width, height, 0, 0, size.x, size.y,
-                bitmap->data(), &info, DIB_RGB_COLORS, SRCCOPY);
+            if (!m_screenSize.x || m_parent)
+            {
+                canvas.fillRectangle(bounds, Color{0, 0, 0});
+                if (!m_screenSize.x)
+                    return;
+                bounds = bounds.fitRect(static_cast<float>(m_screenSize.x), static_cast<float>(m_screenSize.y));
+            }
+            const double seconds = std::chrono::duration<double>(Clock::now() - m_start).count();
+            const bool gpu = canvas.backend()->type() != Graphics::BackendType::Cpu;
+            if (gpu && !canvas.backend()->getNativeRenderTarget())
+            {
+                appContext().backendChoice()->set(BackendChoice::Cpu);
+                return;
+            }
+            const int scale = gpu || m_parent ? 100 : appContext().renderScalePercent();
+            if (scale == 100)
+            {
+                if (m_parent)
+                    canvas.pushClip(bounds);
+                drawScene(m_settings, canvas, bounds, seconds);
+                if (m_parent)
+                    canvas.popClip();
+                return;
+            }
+
+            const IntRect area = bounds.roundedOut();
+            const IntSize size{ std::max(1, MulDiv(area.width(), scale, 100)),
+                std::max(1, MulDiv(area.height(), scale, 100)) };
+            if (!m_scaled)
+                m_scaled = std::make_unique<Graphics::Canvas>(std::make_unique<Graphics::Cpu::CpuBackend>(size));
+            else if (m_scaled->width() != size.x || m_scaled->height() != size.y)
+                m_scaled->resize(size);
+            if (const auto* bitmap = drawFrame(m_settings, *m_scaled, size, seconds))
+            {
+                canvas.stagingDraw(bounds, [&](const Graphics::PixelView view, const Graphics::Matrix3x2&) {
+                    const IntRect clip = IntRect::intersection(area, view.clippedBounds().roundedOut());
+                    if (clip.empty())
+                        return;
+                    std::vector<int> columns(clip.width());
+                    for (int x = 0; x < clip.width(); ++x)
+                        columns[x] = (clip.left + x - area.left) * size.x / area.width();
+                    for (int y = clip.top; y < clip.bottom; ++y)
+                    {
+                        const auto* source = bitmap->data() + bitmap->stride() * ((y - area.top) * size.y / area.height());
+                        auto* row = view.scanLineAbs(static_cast<float>(clip.left), static_cast<float>(y));
+                        for (const int column : columns)
+                            *row++ = source[column];
+                    }
+                });
+            }
         }
 
-    private:
-        HWND m_window;
-        Settings m_settings;
-        std::unique_ptr<GpuSurface> m_gpu;
-        std::unique_ptr<Graphics::Canvas> m_cpu;
-        bool m_gpuFailed{};
+        Settings& m_settings;
+        HWND m_parent;
+        IntSize m_previewSize{};
+        IntSize m_screenSize{};
+        std::unique_ptr<Graphics::Canvas> m_scaled;
         Clock::time_point m_start{ Clock::now() };
+        HANDLE m_timer{};
+        PTP_WAIT m_frameWait{};
+        TimerTicks m_interval{};
+        Clock::time_point m_deadline{};
+        bool m_unlimited{};
     };
-}
 
-LRESULT WINAPI ScreenSaverProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
-{
-    auto* animation = reinterpret_cast<Animation*>(GetWindowLongPtrW(window, GWLP_USERDATA));
-    switch (message)
+    struct PlaybackInput
     {
-    case WM_CREATE:
-        try
+        HWND sceneWindow;
+        POINT origin;
+        RECT screenBounds{};
+    };
+
+    LRESULT CALLBACK saverInput(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
+        UINT_PTR, DWORD_PTR data)
+    {
+        const auto& input = *reinterpret_cast<const PlaybackInput*>(data);
+        switch (message)
         {
-            // ScreenSaverProc supplies the frame clock for every scene in this process.
-            ClaFi::AnimationController::usePlatformTimer(false);
-            auto state = std::make_unique<Animation>(window);
-            if (state->interval() && !SetTimer(window, k_frameTimer, state->interval(), nullptr))
-                return -1;
-            SetWindowLongPtrW(window, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(state.release()));
+        case WM_DPICHANGED:
+            // Let the form update its DPI while keeping the assigned monitor's physical bounds.
+            if (window == input.sceneWindow && !IsRectEmpty(&input.screenBounds))
+            {
+                RECT bounds = input.screenBounds;
+                return DefSubclassProc(window, message, wParam, reinterpret_cast<LPARAM>(&bounds));
+            }
+            break;
+        case WM_MOUSEACTIVATE:
+            if (window != input.sceneWindow)
+                return MA_NOACTIVATE;
+            break;
+        case WM_CLOSE:
+            if (window != input.sceneWindow)
+            {
+                PostMessageW(input.sceneWindow, WM_CLOSE, 0, 0);
+                return 0;
+            }
+            break;
+        case WM_SETCURSOR:
+            SetCursor(nullptr);
+            return TRUE;
+        case WM_MOUSEMOVE:
+        {
+            POINT point{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
+            ClientToScreen(window, &point);
+            if (point.x == input.origin.x && point.y == input.origin.y)
+                break;
         }
-        catch (const std::exception&)
-        {
-            return -1;
-        }
-        return 0;
-    case WM_TIMER:
-        if (wParam == k_frameTimer)
-        {
-            InvalidateRect(window, nullptr, FALSE);
+            [[fallthrough]];
+        case WM_KEYDOWN:
+        case WM_SYSKEYDOWN:
+        case WM_LBUTTONDOWN:
+        case WM_MBUTTONDOWN:
+        case WM_RBUTTONDOWN:
+        case WM_XBUTTONDOWN:
+        case WM_MOUSEWHEEL:
+        case WM_MOUSEHWHEEL:
+            PostMessageW(input.sceneWindow, WM_CLOSE, 0, 0);
             return 0;
+        case WM_ACTIVATEAPP:
+            if (window == input.sceneWindow && !wParam)
+                PostMessageW(window, WM_CLOSE, 0, 0);
+            break;
+        case WM_ACTIVATE:
+            if (window == input.sceneWindow && LOWORD(wParam) == WA_INACTIVE)
+                PostMessageW(window, WM_CLOSE, 0, 0);
+            break;
         }
-        break;
-    case WM_ERASEBKGND:
-        return 1;
-    case WM_PAINT:
+        return DefSubclassProc(window, message, wParam, lParam);
+    }
+
+    struct OutputWindow
     {
-        PAINTSTRUCT paint{};
-        HDC dc = BeginPaint(window, &paint);
-        RECT area{};
-        GetClientRect(window, &area);
-        try
+        HWND window{};
+        HTHUMBNAIL mirror{};
+        ~OutputWindow()
         {
-            if (dc && animation)
-                animation->paint(dc, area.right, area.bottom);
+            if (mirror)
+                DwmUnregisterThumbnail(mirror);
+            if (window && IsWindow(window))
+                DestroyWindow(window);
         }
-        catch (const std::exception&)
+    };
+
+    void addOutput(std::vector<std::unique_ptr<OutputWindow>>& outputs, PlaybackInput& input,
+        const Screen& screen, const Screen* mirror)
+    {
+        static const ATOM windowClass = [] {
+            WNDCLASSW cls{};
+            cls.lpfnWndProc = DefWindowProcW;
+            cls.hInstance = GetModuleHandleW(nullptr);
+            cls.hbrBackground = static_cast<HBRUSH>(GetStockObject(BLACK_BRUSH));
+            cls.lpszClassName = L"ClaFiScreenSaverOutput";
+            return RegisterClassW(&cls);
+        }();
+        if (!windowClass)
+            throw std::runtime_error("Could not register the screen saver output window.");
+        auto output = std::make_unique<OutputWindow>();
+        const auto& r = screen.bounds;
+        output->window = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST,
+            MAKEINTATOM(windowClass), L"", WS_POPUP, r.left, r.top, r.width(), r.height(),
+            input.sceneWindow, nullptr, GetModuleHandleW(nullptr), nullptr);
+        if (!output->window)
+            throw std::system_error(GetLastError(), std::system_category(), "Could not create a screen saver window");
+        if (!SetWindowSubclass(output->window, saverInput, 1, reinterpret_cast<DWORD_PTR>(&input)))
+            throw std::runtime_error("Could not enable screen saver input.");
+        if (mirror)
         {
-            PostMessageW(window, WM_CLOSE, 0, 0);
+            HRESULT hr = DwmRegisterThumbnail(output->window, input.sceneWindow, &output->mirror);
+            if (SUCCEEDED(hr))
+            {
+                const auto fit = FloatRect{0, 0, static_cast<float>(r.width()), static_cast<float>(r.height())}
+                    .fitRect(static_cast<float>(mirror->bounds.width()), static_cast<float>(mirror->bounds.height())).roundedOut();
+                DWM_THUMBNAIL_PROPERTIES props{};
+                props.dwFlags = DWM_TNP_RECTDESTINATION | DWM_TNP_VISIBLE | DWM_TNP_SOURCECLIENTAREAONLY;
+                props.rcDestination = {fit.left, fit.top, fit.right, fit.bottom};
+                props.fVisible = TRUE;
+                props.fSourceClientAreaOnly = TRUE;
+                hr = DwmUpdateThumbnailProperties(output->mirror, &props);
+            }
+            if (FAILED(hr))
+                throw std::system_error(hr, std::system_category(), "Could not mirror the screen saver");
         }
-        EndPaint(window, &paint);
-        if (animation && !animation->interval())
-            InvalidateRect(window, nullptr, FALSE);
-        return 0;
+        ShowWindow(output->window, SW_SHOWNOACTIVATE);
+        outputs.push_back(std::move(output));
     }
-    case WM_DESTROY:
-        KillTimer(window, k_frameTimer);
-        SetWindowLongPtrW(window, GWLP_USERDATA, 0);
-        delete animation;
-        break;
+
+    int runPlayback(AppContext& context, Settings& settings, HWND parent, Control* owner = nullptr)
+    {
+        PlaybackInput input{};
+        Form<Playback> form{ context, parent ? WindowRole::Menu : WindowRole::Dialog,
+            owner, settings, parent };
+        const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(form.window()).handle();
+        input.sceneWindow = window;
+        GetCursorPos(&input.origin);
+        Screens screens;
+        std::vector<std::unique_ptr<OutputWindow>> outputs;
+        const auto refresh = [&] {
+            auto connected = connectedScreens();
+            if (screens == connected)
+                return;
+            const auto* sceneScreen = playbackScreen(connected, settings.selectedScreen);
+            if (!parent && !connected.empty())
+            {
+                const auto& host = sceneScreen ? *sceneScreen : connected.front();
+                const auto& r = host.bounds;
+                input.screenBounds = {r.left, r.top, r.right, r.bottom};
+                if (!SetWindowPos(window, HWND_TOPMOST, r.left, r.top, r.width(), r.height(), SWP_NOACTIVATE | SWP_NOOWNERZORDER))
+                    throw std::system_error(GetLastError(), std::system_category(), "Could not position the screen saver");
+                std::vector<std::unique_ptr<OutputWindow>> next;
+                for (const auto& screen : connected)
+                    if (&screen != &host)
+                        addOutput(next, input, screen, settings.selectedScreen.empty() ? sceneScreen : nullptr);
+                outputs.swap(next);
+            }
+            else
+                outputs.clear();
+            form.setScreen(sceneScreen);
+            screens = std::move(connected);
+        };
+        if (parent)
+        {
+            SetWindowLongPtrW(window, GWL_STYLE, WS_CHILD | WS_DISABLED | WS_CLIPSIBLINGS);
+            SetLastError(ERROR_SUCCESS);
+            if (!SetParent(window, parent) && GetLastError() != ERROR_SUCCESS)
+                throw std::system_error(GetLastError(), std::system_category(), "Could not attach the screen saver preview");
+            form.show();
+            form.window().setFrame({});
+        }
+        else
+        {
+            form.show();
+            form.setFullscreen(true);
+            if (!form.isFullscreen())
+                throw std::runtime_error("Could not switch the screen saver to full screen.");
+            if (!SetWindowSubclass(window, saverInput, 1, reinterpret_cast<DWORD_PTR>(&input)))
+                throw std::runtime_error("Could not enable full-screen input.");
+            refresh();
+            SetForegroundWindow(window);
+            SetCursor(nullptr);
+        }
+        ScreenWatcher watch{window, refresh};
+        if (parent)
+            refresh();
+        form.start();
+        return form.execute();
     }
-    return DefScreenSaverProc(window, message, wParam, lParam);
 }
 
-BOOL WINAPI ScreenSaverConfigureDialog(HWND dialog, UINT message, WPARAM, LPARAM)
+namespace ClaFiScreensavers
 {
-    if (message != WM_INITDIALOG)
-        return FALSE;
-    int result = IDCANCEL;
+    void previewPlayback(ClaFi::Control& owner, Settings& settings)
+    {
+        runPlayback(owner.appContext(), settings, nullptr, &owner);
+    }
+}
+
+int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
+{
+    const auto launch = parseLaunch(command);
+    if (!launch)
+        return 1;
     try
     {
-        result = ClaFiScreensavers::runSettings(dialog);
+        auto saver = sceneDefinition();
+        wchar_t name[64]{};
+        wchar_t version[32]{};
+        wchar_t tagPrefix[64]{};
+        if (!LoadStringW(instance, 3, name, 64) || !LoadStringW(instance, 6, version, 32)
+            || !LoadStringW(instance, 7, tagPrefix, 64))
+            return 1;
+        const ApplicationProperties properties{
+            .name = Text{ name, L" screen saver" }, .publisher = L"ClaFi",
+            .version = version,
+            .updates = launch->mode == Mode::Settings ? UpdateSource{ L"clafi-fw/screensavers", tagPrefix } : UpdateSource{},
+            .defaultTheme = { L"Default", ClaFiApps::starterTheme() }, .offersRenderScale = true,
+            .defaults = { .backend = BackendChoice::Cpu, .renderScalePercent = 50, .frameLimit = 0 }
+        };
+        Win32Application app{ { instance }, properties, Settings::schema(saver) };
+        // Suppress the framework's exit save. A preview can outlive a settings dialog,
+        // and only the dialog's OK button commits changes.
+        app.context().setConfigFolderExists(false);
+        Settings settings{ app, saver.create() };
+        if (launch->mode == Mode::Settings)
+            return runSettings(app, settings, launch->parent);
+        return runPlayback(app.context(), settings, launch->parent);
     }
     catch (const std::exception& error)
     {
-        MessageBoxA(dialog, error.what(), "Screen Saver Settings", MB_OK | MB_ICONERROR);
+        if (launch->mode == Mode::Settings)
+            MessageBoxA(launch->parent, error.what(), "Screen Saver Settings", MB_OK | MB_ICONERROR);
+        return 1;
     }
-    EndDialog(dialog, result);
-    return TRUE;
-}
-
-BOOL WINAPI RegisterDialogClasses(HANDLE)
-{
-    return TRUE;
 }

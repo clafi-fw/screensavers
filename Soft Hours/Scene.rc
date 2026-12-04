@@ -1,3 +1,6 @@
 #define SCENE_NAME "Soft Hours"
+#define SCENE_VERSION "0.1.0"
+#define SCENE_TAG_PREFIX "soft-hours-v"
 #define SCENE_DESCRIPTION "Soft clocks hang over a surreal landscape."
+#define SCENE_REPEAT "The scene repeats every 8 minutes."
 #include "../Y-Shared/Saver.rc2"

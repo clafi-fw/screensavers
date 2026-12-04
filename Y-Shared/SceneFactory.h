@@ -7,13 +7,20 @@ import ClaFi.StdLib;
 
 namespace ClaFiScreensavers
 {
-    template<typename Scene>
-    std::unique_ptr<ClaFi::PathArt::Scene> makeScene(ClaFi::Dom::Section& views)
+    struct SaverScene
     {
+        std::unique_ptr<ClaFi::PathArt::Scene> (*create)();
+        ClaFi::Dom::Dt::Section viewSchema;
+    };
+
+    template<typename Scene>
+    SaverScene makeScene()
+    {
+        SaverScene saver{ []() -> std::unique_ptr<ClaFi::PathArt::Scene> { return std::make_unique<Scene>(); }, {} };
         if constexpr (requires { Scene::viewSchema(); })
-            Scene::viewSchema().apply(views);
-        return std::make_unique<Scene>();
+            saver.viewSchema = Scene::viewSchema();
+        return saver;
     }
 
-    std::unique_ptr<ClaFi::PathArt::Scene> createScene(ClaFi::Dom::Section& views);
+    SaverScene sceneDefinition();
 }

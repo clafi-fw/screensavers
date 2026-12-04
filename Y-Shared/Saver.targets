@@ -4,6 +4,7 @@
   <ItemGroup>
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)ScreenSaver.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)Screens.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Settings.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)SettingsDialog.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)Frame.cpp" />
@@ -16,9 +17,7 @@
   <ItemDefinitionGroup>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <AdditionalDependencies>ScrnSavw.lib;Comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <ModuleDefinitionFile>$(MSBuildThisFileDirectory)ScreenSaver.def</ModuleDefinitionFile>
-      <ImportLibrary>$(IntDir)$(TargetName).lib</ImportLibrary>
+      <AdditionalDependencies>Comctl32.lib;Dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation Condition="'$(Configuration)' == 'Release'">false</GenerateDebugInformation>
     </Link>
     <Manifest>

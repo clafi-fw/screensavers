@@ -1,17 +1,17 @@
 #include <winres.h>
 
-// The Windows screen saver library reserves string 1, icon 100 and dialog 2003.
+// Windows uses string 1 and icon 100 for the screen saver picker.
 STRINGTABLE
 BEGIN
     1 "ClaFi " SCENE_NAME
     2 SCENE_DESCRIPTION
     3 SCENE_NAME
+    4 SCENE_REPEAT
+    6 SCENE_VERSION
+    7 SCENE_TAG_PREFIX
+#ifdef SCENE_NOTE
+    5 SCENE_NOTE
+#endif
 END
 
 100 ICON "Scene.ico"
-
-2003 DIALOGEX 0, 0, 0, 0
-STYLE WS_POPUP
-CAPTION SCENE_NAME
-BEGIN
-END

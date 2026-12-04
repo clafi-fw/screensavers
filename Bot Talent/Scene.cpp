@@ -4,8 +4,8 @@ import ClaFi.PathArt.BotTalentScene;
 
 namespace ClaFiScreensavers
 {
-    std::unique_ptr<ClaFi::PathArt::Scene> createScene(ClaFi::Dom::Section& views)
+    SaverScene sceneDefinition()
     {
-        return makeScene<ClaFi::PathArt::BotTalentScene>(views);
+        return makeScene<ClaFi::PathArt::BotTalentScene>();
     }
 }
