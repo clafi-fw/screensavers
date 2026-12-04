@@ -494,10 +494,11 @@ namespace ClaFiScreensavers
                 ColoredText{ InkGrade::Muted, L"Version ", appContext().version() } });
 
         auto& updates = appContext().updateCheck();
+        constexpr MinSize updateControlMinSize{ 136.0f, 0.0f };
         auto& statusRow = info.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
         auto& status = statusRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
         statusRow.add<FlexSpacer>();
-        auto& check = statusRow.add<Button>(L"Check for updates", HorizontalTextAnchor::Center);
+        auto& check = statusRow.add<Button>(updateControlMinSize, VerticalAlign::Center, HorizontalTextAnchor::Center);
         check.onGetState([&updates](GetStateEvent& e) { e.state.enabled = updates.state() != UpdateState::Checking; });
         check.onClick([&updates](ClickEvent&) { updates.start(); });
 
@@ -505,7 +506,9 @@ namespace ClaFiScreensavers
         auto& lastCheck = optionsRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
         optionsRow.add<FlexSpacer>();
         auto& automatic = optionsRow.add<CheckBox>(L"Check automatically",
-            TooltipText{ L"Check when opening settings, at most once every 24 hours." });
+            TooltipText{ L"Check for updates when you open settings unless a check here succeeded in the past 24 hours.\n"
+                L"Full-screen playback checks every time it starts, even with this option off." },
+            updateControlMinSize, VerticalAlign::Center);
         automatic.onGetState([&updates](GetStateEvent& e) { e.state.selected = updates.automatic(); });
         automatic.onClick([&updates, &automatic](ClickEvent&) {
             updates.setAutomatic(!updates.automatic());

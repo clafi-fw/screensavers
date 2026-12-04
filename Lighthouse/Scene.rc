@@ -1,5 +1,5 @@
 #define SCENE_NAME "Lighthouse"
-#define SCENE_VERSION "0.1.2"
+#define SCENE_VERSION "0.1.3"
 #define SCENE_TAG_PREFIX "lighthouse-v"
 #define SCENE_DESCRIPTION "A lighthouse sweeps its beam over the water."
 // The keeper returns every 3 beam cycles and the whale sequence every 384.

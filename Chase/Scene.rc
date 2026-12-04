@@ -1,5 +1,5 @@
 #define SCENE_NAME "Chase"
-#define SCENE_VERSION "0.1.2"
+#define SCENE_VERSION "0.1.3"
 #define SCENE_TAG_PREFIX "chase-v"
 #define SCENE_DESCRIPTION "A wolf pursues a hare across the countryside."
 #define SCENE_REPEAT "This scene has no fixed loop."
