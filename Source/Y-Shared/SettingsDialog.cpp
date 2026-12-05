@@ -18,9 +18,7 @@ import ClaFi.Controls.TabStrip;
 import ClaFi.Controls.PageControl;
 import ClaFi.Controls.DialogTitle;
 import ClaFi.Controls.Label;
-import ClaFi.Controls.TextBox;
 import ClaFi.Controls.Button;
-import ClaFi.Controls.CheckBox;
 import ClaFi.Controls.Divider;
 import ClaFi.Controls.Base.SplitButtonBase;
 import ClaFi.Core.Context.ControlContext;
@@ -34,7 +32,6 @@ import ClaFi.Core.AppTheme_Colors;
 import ClaFi.Core.AppTheme_Theme;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.AppContext;
-import ClaFi.Core.Context.UpdateCheck;
 import ClaFi.Core.TextEngine.Text;
 import ClaFi.Core.TextEngine.Types;
 import ClaFi.Core.AppTheme_Metrics;
@@ -468,7 +465,6 @@ namespace ClaFiScreensavers
         Settings& m_settings;
         SceneOptions* m_options{};
         std::optional<ScreenWatcher> m_screenWatcher;
-        ScopedEventConnection m_updateConnection;
     };
 
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
@@ -483,14 +479,16 @@ namespace ClaFiScreensavers
         tabs.pageControl().setRadius(0.0f);
         tabs.pageControl().setBorder(Thickness::None);
         Tab* firstTab{};
-        const auto addPage = [&tabs, &firstTab](const wchar_t* name) -> StackPanel& {
-            auto& scroll = tabs.pageControl().add<ScrollBoxWith<StackPanel>>(
-                HostProps{ ScrollBars::Auto }, BodyProps{ Orientation::Vertical,
-                    VerticalAlign::Top, Padding{ 14 }, Spacing{ 8 } });
+        const auto addTab = [&tabs, &firstTab](const wchar_t* name) -> ScrollBox& {
+            auto& scroll = tabs.pageControl().add<ScrollBox>(ScrollBars::Auto);
             Tab& tab = tabs.strip().addTab(Text{ name }, Padding{ 14, 6 }, Page{ scroll });
             if (!firstTab)
                 firstTab = &tab;
-            return scroll.body();
+            return scroll;
+        };
+        constexpr Padding pagePadding{ 14 };
+        const auto addPage = [&](const wchar_t* name) -> StackPanel& {
+            return addTab(name).createBody<StackPanel>(Orientation::Vertical, VerticalAlign::Top, pagePadding, Spacing{ 8 });
         };
         StackPanel& scenePage = addPage(L"Scene");
         scenePage.setSpacing(Spacing{ 3.0f });
@@ -533,78 +531,13 @@ namespace ClaFiScreensavers
                 m_options->restorePreview();
         });
 
-        StackPanel& info = addPage(L"Information");
-        info.setVerticalAlign(VerticalAlign::Fill);
-        info.setSpacing(Spacing{ 10.0f });
-        info.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f },
-            Text{ StyledText{ TextStyles::Title, settings.scene->name() }, Space{ 8.0f },
-                ColoredText{ InkGrade::Muted, L"Version ", appContext().version() } });
-
-        auto& updates = appContext().updateCheck();
-        constexpr MinSize updateControlMinSize{ 136.0f, 0.0f };
-        auto& updateSection = info.add<StackPanel>(UiElement::Section, Orientation::Vertical,
-            VerticalAlign::Top, Padding{ 8.0f }, Spacing{ 10.0f });
-        auto& statusRow = updateSection.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
-        auto& status = statusRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
-        statusRow.add<FlexSpacer>();
-        auto& check = statusRow.add<Button>(updateControlMinSize, VerticalAlign::Center, HorizontalTextAnchor::Center);
-        check.onGetState([&updates](GetStateEvent& e) { e.state.enabled = updates.state() != UpdateState::Checking; });
-        check.onClick([&updates](ClickEvent&) { updates.start(); });
-
-        auto& optionsRow = updateSection.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
-        auto& lastCheck = optionsRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
-        optionsRow.add<FlexSpacer>();
-        auto& automatic = optionsRow.add<CheckBox>(L"Check automatically",
-            TooltipText{ L"Check for updates when full-screen playback starts, at most once every 24 hours." },
-            updateControlMinSize, VerticalAlign::Center);
-        automatic.onGetState([&updates](GetStateEvent& e) { e.state.selected = updates.automatic(); });
-        automatic.onClick([&updates, &automatic](ClickEvent&) {
-            updates.setAutomatic(!updates.automatic());
-            automatic.invalidateState();
+        auto& info = addTab(L"Information").createBody<InformationPage>(InformationPageOptions{
+            .showThemeCompatibility = false,
+            .savesSettingsOnAccept = true,
+            .automaticUpdateTooltip = L"Check for updates when full-screen playback starts, at most once every 24 hours."
         });
-        const auto refresh = [&updates, &status, &lastCheck, &check] {
-            const auto shown = updates.newerVersion().empty() ? updates.state() : UpdateState::Newer;
-            Text answer;
-            switch (shown)
-            {
-                case UpdateState::Unchecked: answer << L"No update check yet"; break;
-                case UpdateState::Checking: answer << L"Checking for updates\u2026"; break;
-                case UpdateState::Latest: answer << L"You're up to date"; break;
-                case UpdateState::Newer:
-                    answer << LinkText{ updates.releaseAddress(), L"Version ", updates.newerVersion(), L" is available" };
-                    break;
-                case UpdateState::Failed: answer << L"Could not check for updates"; break;
-            }
-            status.text() = Text{ StyledText{ TextStyles::SubHeading, answer } };
-            const auto time = updates.answeredAt();
-            const auto now = std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
-            lastCheck.text() = Text{ StyledText{ TextStyles::SubBody, L"Last checked: ",
-                time ? ageSpelling(*time, now) : L"Never" } };
-            check.text() = Text{ TextAlign::Center, updates.state() == UpdateState::Failed ? L"Try again" : L"Check for updates" };
-            check.invalidateState();
-        };
-        m_updateConnection = ScopedEventConnection{ updates.onChange([this, refresh](UpdateCheckEvent&) {
-            refresh();
-            invalidateFormAlign();
-        }) };
-        refresh();
-
-        Text about;
-        for (const UINT id : { 2u, 4u, 5u }) // Description, repeat information and optional scene note.
-        {
-            wchar_t line[192]{};
-            if (LoadStringW(GetModuleHandleW(nullptr), id, line, 192))
-                about << line << L"\n\n";
-        }
-        about << ColoredText{ InkGrade::Muted, appContext().publisher() } << L"\n\n" << builtWithClaFi();
-        if (settings.scene->name() == L"Earth")
-            about << L"\n\nMap data from " << LinkText{ L"https://naturalearthdata.com", L"Natural Earth" } << L".";
-        if (settings.scene->name() == L"Soft Hours")
-            about << L"\n\nInspired by Salvador Dal\u00ed's "
-                  << LinkText{ L"https://www.moma.org/collection/works/79018", L"The Persistence of Memory" }
-                  << L" (1931).";
-        info.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, HorizontalAlign::Left,
-            MaxSize{ 400.0f, k_maxFloat }, std::move(about));
+        info.setPadding(pagePadding);
+        info.setVerticalAlign(VerticalAlign::Fill);
 
         info.add<FlexSpacer>();
         info.add<LabelWithTextLayout>(settingsFolderText(appContext()), WordWrap::Yes);
