@@ -332,7 +332,7 @@ namespace ClaFiScreensavers
         PlaybackGraphicsSettings(const CreateParams& params, Settings& settings)
             : GraphicsSettings{ params, GraphicsPreferences{ params.form.appContext().backendChoice(),
                   params.form.appContext().renderScale() } },
-              m_limits{ add<SingleSelectionStackView>(Orientation::Horizontal, Spacing{ 3 }) }
+              m_limits{ addFrameLimitRow() }
         {
             m_limits.add<Label>(L"Frame limit:", TextFormat{ InkGrade::Strong }, MinSize{ 88, 0 },
                 MaxSize{ 88, k_maxFloat }, VerticalTextAnchor::Center);
@@ -389,6 +389,12 @@ namespace ClaFiScreensavers
         }
 
     private:
+        SingleSelectionStackView& addFrameLimitRow()
+        {
+            add<Divider>();
+            return add<SingleSelectionStackView>(Orientation::Horizontal, Spacing{ 3 });
+        }
+
         SingleSelectionStackView& m_limits;
     };
 
