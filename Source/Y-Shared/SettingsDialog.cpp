@@ -374,8 +374,11 @@ namespace ClaFiScreensavers
             {
                 for (const auto& control : controls())
                 {
-                    if (auto* row = dynamic_cast<StackViewBase*>(control.get()); row && row != &m_limits && row->visible())
+                    if (auto* row = dynamic_cast<StackViewBase*>(control.get());
+                        row && row != &m_limits && row->visible() && row->enabled(true))
+                    {
                         target = row->currentItem();
+                    }
                 }
             }
             if (target && target->trySetFocus())
