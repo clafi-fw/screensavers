@@ -464,7 +464,7 @@ namespace ClaFiScreensavers
             Text hint;
             for (const auto& gesture : settings.scene->gestures())
                 hint << gesture.name << L" " << gesture.effect << L". ";
-            scenePage.add<Label>(hint, WordWrap::Yes);
+            scenePage.add<Label>(hint, TextFormat{ TextAlign::Center, InkGrade::Muted }, WordWrap::Yes);
         }
         scenePage.add<Divider>();
         m_options = &scenePage.add<SceneOptions>(*settings.scene, SceneOptionBindings{
