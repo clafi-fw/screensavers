@@ -28,6 +28,10 @@ h1 { margin: 0; font-size: clamp(3.55rem, 5.85vw, 6.1rem); line-height: .96; let
 .lead { max-width: 35ch; margin: 24px 0; font-size: clamp(1.05rem, 1.36vw, 1.3rem); color: #414e5c; }
 .browse { display: inline-flex; gap: 20px; align-items: center; background: var(--ink); padding: 11px 18px; border-radius: 3px; color: white; font-weight: 550; text-decoration: none; }
 .browse:hover { background: #29405d; color: white; }
+.file-size { color: var(--muted); font-size: .83rem; font-weight: 400; }
+.browse .file-size { color: inherit; }
+.actions .file-size { margin-right: auto; white-space: nowrap; }
+.demo-link .file-size { display: block; margin-top: .2rem; }
 .pack-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .featured-scene { margin: 0; }
 .sunset-view, .theme-picker { display: none; }

@@ -68,6 +68,7 @@ def scenes():
 
 
 def gallery(catalog):
+    sizes = json.loads(Path(__file__).with_name("gallery-archive-sizes.json").read_text(encoding="utf-8"))
     cards = []
     for scene in catalog:
         image = f"images/{scene.slug}.jpg"
@@ -76,6 +77,7 @@ def gallery(catalog):
             if not (ROOT / "docs" / asset).is_file():
                 raise FileNotFoundError(asset)
         name = escape(scene.name)
+        size = f"{sizes[scene.archive] / 1_000_000:.2f} MB" if scene.archive in sizes else ""
         heading = f"<h3>{name}</h3>"
         if scene.slug in ("chase", "mill"):
             heading = (f'<div class="scene-heading">{heading} '
@@ -90,7 +92,8 @@ def gallery(catalog):
           {heading}
           <p>{escape(description)}</p>
           <div class="actions">
-            <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64" aria-describedby="{scene.slug}-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <small class="file-size" id="{scene.slug}-size">{size}</small>
             <a class="release" href="{RELEASES}/tag/{scene.tag}" aria-label="{name} release {scene.version}">v{scene.version}</a>
           </div>
         </article>''')
