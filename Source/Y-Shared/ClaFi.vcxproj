@@ -10,6 +10,7 @@
     <ClaFiNoDiagnostic>true</ClaFiNoDiagnostic>
   </PropertyGroup>
   <ItemGroup>
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\SceneViewPanel.cppm" />
     <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cppm" />
     <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cpp">
       <ObjectFileName>$(IntDir)StarterTheme.implementation.obj</ObjectFileName>

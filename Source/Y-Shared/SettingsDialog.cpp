@@ -9,6 +9,7 @@ import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.App.WindowApplication;
 import ClaFi.App.Information;
 import ClaFi.App.Settings;
+import ClaFiApps.SceneViewPanel;
 import ClaFi.Controls.SceneOptions;
 import ClaFi.Controls.Panel;
 import ClaFi.Controls.ScrollBox;
@@ -59,31 +60,19 @@ namespace ClaFiScreensavers
         }
     };
 
-    class ScenePreview : public Panel
+    class ScenePreview : public ClaFiApps::SceneViewPanel
     {
     public:
         ScenePreview(const CreateParams&, Settings&);
         void showFullscreen(Control& owner);
         void setScreen(const Screen*);
-        void pauseAnimation() { m_tick.stop(); }
+        void pauseAnimation();
     protected:
         void paintSurface(PaintEvent&) override;
-        void nestedPressDown(PressDownEvent&) override;
-        void nestedDrag(DragEvent&) override;
-        void nestedPressUp(PressUpEvent&) override;
-        void nestedMouseWheel(MouseWheelEvent&) override;
-        void nestedDoubleClick(NestedDoubleClickEvent&) override;
     private:
         Settings& m_settings;
         Graphics::Canvas m_canvas{ std::make_unique<Graphics::Cpu::CpuBackend>(IntSize{1, 1}) };
-        FloatRect m_area{};
-        std::optional<PointInForm> m_drag;
-        std::size_t m_view{};
-        bool m_moved{};
         bool m_connected{};
-        FloatRect localBounds() const { return { 0, 0, m_area.width(), m_area.height() }; }
-        FloatPoint m_velocity{};
-        Clock::time_point m_lastMove{};
         Clock::time_point m_start{ Clock::now() };
     public:
         PathArt::SceneTime time() const { return m_settings.timeAt(std::chrono::duration<double>(Clock::now() - m_start).count()); }
@@ -94,7 +83,7 @@ namespace ClaFiScreensavers
     };
 
     ScenePreview::ScenePreview(const CreateParams& params, Settings& settings)
-        : Panel{ params, ClickTarget::Self }, m_settings{ settings },
+        : SceneViewPanel{ params, ClickTarget::Self }, m_settings{ settings },
           m_tick{ [this](RepeatEvent& event) {
               if (form().isMinimized() || form().rectOfControl(this, true).empty())
                   event.stop = true;
@@ -131,22 +120,24 @@ namespace ClaFiScreensavers
     {
         if (m_showingFullscreen)
             return;
-        m_area = event.controlBounds();
+        const FloatRect area = event.controlBounds();
         if (!m_connected)
         {
-            event.canvas().fillRectangle(m_area, Color{0, 0, 0});
+            event.canvas().fillRectangle(area, Color{0, 0, 0});
             return;
         }
-        const IntSize size{ static_cast<int>(m_area.width()), static_cast<int>(m_area.height()) };
+        const IntSize size{ static_cast<int>(area.width()), static_cast<int>(area.height()) };
         if (size.x <= 0 || size.y <= 0)
             return;
         if (size.x != m_canvas.width() || size.y != m_canvas.height())
             m_canvas.resize(size);
         if (!m_tick.active())
             m_tick.start();
+        showScene(*m_settings.scene, area, IntRect{ 0, 0, size.x, size.y }.toFloat());
+        advanceView();
         const std::chrono::duration<double> elapsed = Clock::now() - m_start;
         if (const auto* bitmap = drawFrame(m_settings, m_canvas, size, elapsed.count()))
-            event.canvas().drawBitmap(*bitmap, m_area.topLeft());
+            event.canvas().drawBitmap(*bitmap, area.topLeft());
     }
 
     void ScenePreview::showFullscreen(Control& owner)
@@ -166,77 +157,10 @@ namespace ClaFiScreensavers
         invalidate();
     }
 
-    void ScenePreview::nestedPressDown(PressDownEvent& event)
+    void ScenePreview::pauseAnimation()
     {
-        Panel::nestedPressDown(event);
-        const auto point = event.clickPos();
-        const FloatPoint local{ point.x - m_area.left, point.y - m_area.top };
-        const FloatRect bounds = localBounds();
-        if (m_connected && event.control == this && m_settings.scene->dragMovesViewFrom(local, bounds))
-        {
-            m_view = m_settings.scene->viewIndexAt(local, bounds);
-            m_drag = point;
-            m_lastMove = Clock::now();
-            m_velocity = {};
-            m_moved = false;
-            m_settings.scene->holdViewIn(m_view, true);
-        }
-    }
-
-    void ScenePreview::nestedDrag(DragEvent& event)
-    {
-        if (!m_drag)
-            return Panel::nestedDrag(event);
-        const auto point = event.currentPos();
-        const auto now = Clock::now();
-        const float seconds = std::max(std::chrono::duration<float>(now - m_lastMove).count(), 1.0f / 120.0f);
-        const FloatPoint movement{ point.x - m_drag->x, point.y - m_drag->y };
-        if (movement.x != 0 || movement.y != 0)
-        {
-            m_velocity = movement * (1.0f / seconds);
-            m_lastMove = now;
-            m_settings.scene->dragViewIn(m_view, movement, localBounds());
-        }
-        m_drag = point;
-        m_moved |= event.pastThreshold();
-        event.lockHoveredControl();
-        event.stopPropagation();
-        invalidate();
-    }
-
-    void ScenePreview::nestedPressUp(PressUpEvent& event)
-    {
-        Panel::nestedPressUp(event);
-        if (m_drag)
-        {
-            if (m_moved)
-            {
-                const bool still = Clock::now() - m_lastMove > std::chrono::milliseconds{ 80 };
-                m_settings.scene->letGoView(still ? FloatPoint{} : m_velocity, localBounds());
-            }
-            else
-                m_settings.scene->clickView(localBounds());
-            m_drag.reset();
-        }
-    }
-
-    void ScenePreview::nestedMouseWheel(MouseWheelEvent& event)
-    {
-        if (!m_connected || !m_settings.scene->offersView())
-            return Panel::nestedMouseWheel(event);
-        const FloatPoint local{ event.posOnForm.x - m_area.left, event.posOnForm.y - m_area.top };
-        const auto index = m_settings.scene->viewIndexAt(local, localBounds());
-        m_settings.scene->scrollViewIn(index, event.delta);
-        event.handled = true;
-        invalidate();
-    }
-
-    void ScenePreview::nestedDoubleClick(NestedDoubleClickEvent& event)
-    {
-        if (m_connected && &event.clickedControl == this && m_settings.scene->doubleClickView(localBounds()))
-            event.stopPropagation();
-        else
-            Panel::nestedDoubleClick(event);
+        m_tick.stop();
+        clearScene();
     }
 
     class ScreenMap : public Panel
