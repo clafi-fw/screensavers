@@ -599,7 +599,7 @@ namespace ClaFiScreensavers
         info.add<LabelWithTextLayout>(settingsFolderText(appContext()), WordWrap::Yes);
 
         StackPanel& footer = createBottomBar<StackPanel>(Orientation::Horizontal,
-            Padding{ 12, 8 }, Spacing{ 8 });
+            UiElement::ToolBar, Radius{ 0.0f }, Padding{ 12, 8 }, Spacing{ 8 });
         auto& play = footer.add<Button>(L"Preview", HorizontalTextAnchor::Center);
         play.setFixedWidth(76);
         play.onClick([this, &play, &preview](ClickEvent&) {
