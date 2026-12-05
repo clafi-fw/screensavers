@@ -22,7 +22,7 @@ import ClaFi.Controls.TextBox;
 import ClaFi.Controls.Button;
 import ClaFi.Controls.CheckBox;
 import ClaFi.Controls.Divider;
-import ClaFi.Controls.RadioButton;
+import ClaFi.Controls.Base.SplitButtonBase;
 import ClaFi.Core.Context.ControlContext;
 import ClaFi.Core.TextEngine;
 import ClaFi.Core.Foundation;
@@ -275,6 +275,18 @@ namespace ClaFiScreensavers
         std::vector<FloatRect> m_tiles;
     };
 
+    class ScreenChoice : public SplitButtonBase
+    {
+    public:
+        ScreenChoice(const CreateParams& params, Text caption, Text dimensions)
+            : SplitButtonBase{ params, UiElement::ListItem, IndicatorStyle::Radio, IndicatorVisibility::Always,
+                MouseFocus::Self, ClickTarget::Self, NavigationReach::Yes, WordWrap::Yes, std::move(caption) }
+        {
+            if (!dimensions.empty())
+                createSecondaryPart<Label>(std::move(dimensions), WordWrap::No, Padding{ 0.0f });
+        }
+    };
+
     class ScreenSettings : public StackPanel
     {
     public:
@@ -300,8 +312,8 @@ namespace ClaFiScreensavers
                 auto label = screen.number;
                 if (!screen.model.empty())
                     label += L" \u2014 " + screen.model;
-                addChoice(std::format(L"Show on display {}{}  ({} \u00d7 {})", label,
-                    screen.primary ? L" \u2014 primary" : L"", screen.bounds.width(), screen.bounds.height()), screen.id);
+                addChoice(std::format(L"Show on display {}{}", label, screen.primary ? L" \u2014 primary" : L""),
+                    screen.id, std::format(L"({} \u00d7 {})", screen.bounds.width(), screen.bounds.height()));
             }
             if (!m_settings.selectedScreen.empty() && !playbackScreen(m_screens, m_settings.selectedScreen))
                 addChoice(L"Show on disconnected display", m_settings.selectedScreen);
@@ -314,9 +326,9 @@ namespace ClaFiScreensavers
             return add<StackPanel>(Orientation::Vertical, Spacing{ 4 });
         }
 
-        void addChoice(std::wstring text, std::wstring id)
+        void addChoice(std::wstring text, std::wstring id, std::wstring dimensions = {})
         {
-            auto& button = m_choices.add<RadioButton>(Text{std::move(text)});
+            auto& button = m_choices.add<ScreenChoice>(Text{std::move(text)}, Text{std::move(dimensions)});
             button.onGetState([this, id](GetStateEvent& e) { e.state.selected = m_settings.selectedScreen == id; });
             button.onClick([this, id](ClickEvent&) { select(id); });
         }
