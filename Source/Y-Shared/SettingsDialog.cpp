@@ -532,14 +532,16 @@ namespace ClaFiScreensavers
 
         auto& updates = appContext().updateCheck();
         constexpr MinSize updateControlMinSize{ 136.0f, 0.0f };
-        auto& statusRow = info.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
+        auto& updateSection = info.add<StackPanel>(UiElement::Section, Orientation::Vertical,
+            VerticalAlign::Top, Padding{ 8.0f }, Spacing{ 10.0f });
+        auto& statusRow = updateSection.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
         auto& status = statusRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
         statusRow.add<FlexSpacer>();
         auto& check = statusRow.add<Button>(updateControlMinSize, VerticalAlign::Center, HorizontalTextAnchor::Center);
         check.onGetState([&updates](GetStateEvent& e) { e.state.enabled = updates.state() != UpdateState::Checking; });
         check.onClick([&updates](ClickEvent&) { updates.start(); });
 
-        auto& optionsRow = info.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
+        auto& optionsRow = updateSection.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
         auto& lastCheck = optionsRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
         optionsRow.add<FlexSpacer>();
         auto& automatic = optionsRow.add<CheckBox>(L"Check automatically",
