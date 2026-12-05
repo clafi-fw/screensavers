@@ -76,6 +76,10 @@ def gallery(catalog):
             if not (ROOT / "docs" / asset).is_file():
                 raise FileNotFoundError(asset)
         name = escape(scene.name)
+        heading = f"<h3>{name}</h3>"
+        if scene.slug in ("chase", "mill"):
+            heading = (f'<div class="scene-heading">{heading} '
+                       '<a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>')
         description = f"{scene.description} {scene.note}" if scene.note else scene.description
         alt = {"earth": "City lights trace the night side of Earth below a satellite.",
                "high-wire": "The wire walker crosses a moonlit city avenue."}.get(scene.slug, "")
@@ -83,7 +87,7 @@ def gallery(catalog):
           <div class="scene-media" data-preview="{preview}">
             <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
           </div>
-          <h3>{name}</h3>
+          {heading}
           <p>{escape(description)}</p>
           <div class="actions">
             <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>

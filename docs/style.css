@@ -51,12 +51,19 @@ h2 { font-size: clamp(2.2rem, 4vw, 3.65rem); line-height: 1.07; letter-spacing: 
 .scene-media video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .scene-media video.playing { opacity: 1; }
 .scene h3 { margin: 14px 0 5px; font-size: 2rem; line-height: 1.08; letter-spacing: -.045em; }
+.scene-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45rem; }
+.scene-heading a { color: var(--muted); font-size: .88rem; }
+.scene-heading a:hover { color: var(--link); }
 .scene p { color: var(--muted); margin: 0 0 20px; }
 .actions { margin-top: auto; gap: 12px; font-size: .91rem; }
 .download { font-weight: 650; color: var(--link); }
 .release { color: var(--muted); font-variant-numeric: tabular-nums; }
 .guide { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; padding-bottom: 36px; }
 .guide p { max-width: 64ch; margin: 0 0 12px; }
+#themes h2 { margin-bottom: 16px; }
+#themes h2 sup { color: var(--muted); font-size: .5em; margin-right: .18em; }
+.theme-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: 20px 16px; }
+.theme-gallery figure { margin: 0; }
 footer { border-top: 1px solid var(--rule); padding: 18px 0 24px; font-size: .9rem; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {

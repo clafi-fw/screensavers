@@ -7,7 +7,7 @@
   <meta name="description" content="Explore twelve animated Windows screensavers by ClaFi. See each scene and download your favorites individually.">
   <title>ClaFi Screensavers</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
-  <link rel="stylesheet" href="style.css?v=27e9d48e0b">
+  <link rel="stylesheet" href="style.css?v=f4ef3edc84">
   <script src="releases.js" defer></script>
   <script src="previews.js" defer></script>
 </head>
@@ -65,7 +65,7 @@
           <div class="scene-media" data-preview="previews/chase.mp4">
             <img src="images/chase.jpg" alt="" width="1280" height="720" loading="lazy">
           </div>
-          <h3>Chase</h3>
+          <div class="scene-heading"><h3>Chase</h3> <a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>
           <p>A clumsy wolf pursues a hare across the countryside. Recommended for keeping your kid busy all day.</p>
           <div class="actions">
             <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/chase-v0.1.5/chase-v0.1.5-windows-x64.zip" aria-label="Download Chase for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>
@@ -153,7 +153,7 @@
           <div class="scene-media" data-preview="previews/mill.mp4">
             <img src="images/mill.jpg" alt="" width="1280" height="720" loading="lazy">
           </div>
-          <h3>Mill</h3>
+          <div class="scene-heading"><h3>Mill</h3> <a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>
           <p>A waterwheel turns beside a valley pond.</p>
           <div class="actions">
             <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/mill-v0.1.5/mill-v0.1.5-windows-x64.zip" aria-label="Download Mill for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>
@@ -197,6 +197,30 @@
     <section class="guide" id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Sources</h2>
       <p>All twelve screensavers are open source under the <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">zlib licence</a>. The Windows projects are in the <a href="https://github.com/clafi-fw/screensavers">screensavers repository</a>. The code that draws each scene lives in the ClaFi framework’s <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> directory. GitHub assembles the complete pack using <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">the pack workflow</a>.</p>
+    </section>
+    <section class="guide" id="themes" aria-labelledby="themes-title" tabindex="-1">
+      <div>
+        <h2 id="themes-title"><sup aria-hidden="true">*</sup>Themes and weather effects</h2>
+        <p>Chase and Mill let you choose a theme and set the weather separately. Keep the theme’s own effects or try a different combination, like falling petals on a winter night.</p>
+      </div>
+      <div class="theme-gallery">
+        <figure>
+          <img src="images/chase-cherry-blossom.jpg" alt="The wolf races after the hare through pink petals and blossoming trees." width="576" height="324" loading="lazy">
+          <figcaption>Chase · Cherry Blossom</figcaption>
+        </figure>
+        <figure>
+          <img src="images/chase-toxic-waste.jpg" alt="Green rain streaks across the dark hills as the hare leaves the wolf behind." width="576" height="324" loading="lazy">
+          <figcaption>Chase · Toxic Waste</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mill-warm-autumn.jpg" alt="Orange leaves blow across the millpond in the afternoon light." width="576" height="324" loading="lazy">
+          <figcaption>Mill · Warm Autumn</figcaption>
+        </figure>
+        <figure>
+          <img src="images/mill-winter-night.jpg" alt="Snow falls around the moonlit mill and its glowing windows." width="576" height="324" loading="lazy">
+          <figcaption>Mill · Winter Night</figcaption>
+        </figure>
+      </div>
     </section>
   </main>
   <footer><span>ClaFi Screensavers</span><a href="https://github.com/clafi-fw/screensavers/releases">All releases <span aria-hidden="true">↗</span></a></footer>
