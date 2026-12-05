@@ -447,6 +447,7 @@ namespace ClaFiScreensavers
             return scroll.body();
         };
         StackPanel& scenePage = addPage(L"Scene");
+        scenePage.setSpacing(Spacing{ 3.0f });
         auto& previewRow = scenePage.add<StackPanel>(Orientation::Horizontal, HorizontalAlign::Center);
         ScenePreview& preview = previewRow.add<ScenePreview>(settings);
         if (!settings.scene->gestures().empty())
@@ -456,6 +457,7 @@ namespace ClaFiScreensavers
                 hint << gesture.name << L" " << gesture.effect << L". ";
             scenePage.add<Label>(hint, WordWrap::Yes);
         }
+        scenePage.add<Divider>();
         m_options = &scenePage.add<SceneOptions>(*settings.scene, SceneOptionBindings{
             .theme = settings.theme, .weather = settings.weather,
             .setTheme = [&settings](std::size_t index, SceneOptionEdit edit) {
