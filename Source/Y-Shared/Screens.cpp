@@ -34,11 +34,8 @@ namespace ClaFiScreensavers
                     id = device.DeviceID;
                     break;
                 }
-            std::wstring_view deviceName{ info.szDevice };
-            const auto digits = deviceName.find_last_not_of(L"0123456789");
-            auto number = digits == deviceName.npos ? deviceName : deviceName.substr(digits + 1);
             const RECT& r = info.rcMonitor;
-            screens.push_back({ std::move(id), number.empty() ? std::to_wstring(screens.size() + 1) : std::wstring{number},
+            screens.push_back({ std::move(id), {},
                 { r.left, r.top, r.right, r.bottom }, (info.dwFlags & MONITORINFOF_PRIMARY) != 0 });
         }
 
@@ -70,6 +67,10 @@ namespace ClaFiScreensavers
         std::ranges::sort(enumeration.screens, [](const Screen& a, const Screen& b) {
             return std::tie(a.bounds.left, a.bounds.top, a.id) < std::tie(b.bounds.left, b.bounds.top, b.id);
         });
+        for (std::size_t index = 0; index != enumeration.screens.size(); ++index)
+        {
+            enumeration.screens[index].name = std::to_wstring(index + 1);
+        }
         return std::move(enumeration.screens);
     }
 
