@@ -578,7 +578,6 @@ namespace ClaFiScreensavers
             invalidateFormAlign();
         }) };
         refresh();
-        info.add<Divider>();
 
         Text about;
         for (const UINT id : { 2u, 4u, 5u }) // Description, repeat information and optional scene note.
