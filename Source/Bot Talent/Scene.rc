@@ -3,5 +3,5 @@
 #define SCENE_DESCRIPTION "A talented android and his team perform a series of acts."
 // The 15 ten-second acts and the 40-second stage animation line up every 600 seconds.
 #define SCENE_REPEAT "The full scene repeats every 10 minutes."
-#define SCENE_NOTE "Well, you can't say they don't try hard."
+#define SCENE_NOTE "Don't tell me they don't try hard."
 #include "../Y-Shared/Saver.rc2"
