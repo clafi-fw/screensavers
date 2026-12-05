@@ -533,7 +533,7 @@ namespace ClaFiScreensavers
         auto& updates = appContext().updateCheck();
         constexpr MinSize updateControlMinSize{ 136.0f, 0.0f };
         auto& updateSection = info.add<StackPanel>(UiElement::Section, Orientation::Vertical,
-            VerticalAlign::Top, Padding{ 8.0f }, Spacing{ 10.0f });
+            VerticalAlign::Top, Radius{ params.styleMetrics(UiElement::Expander).radius }, Padding{ 8.0f }, Spacing{ 10.0f });
         auto& statusRow = updateSection.add<StackPanel>(Orientation::Horizontal, Spacing{ 8.0f });
         auto& status = statusRow.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f }, VerticalAlign::Center);
         statusRow.add<FlexSpacer>();
