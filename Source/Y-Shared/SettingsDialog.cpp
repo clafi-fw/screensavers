@@ -29,8 +29,7 @@ import ClaFi.Core.Foundation;
 import ClaFi.Core.System.Props;
 import ClaFi.Core.System.InkWell;
 import ClaFi.App.ApplicationProperties;
-import ClaFi.App.Settings;
-import ClaFi.App.FramePacer;
+import ClaFi.Controls.Base.StackBase;
 import ClaFi.Core.AppTheme_Colors;
 import ClaFi.Core.AppTheme_Theme;
 import ClaFi.Core.Context.FormContext;
@@ -78,15 +77,12 @@ namespace ClaFiScreensavers
     public:
         PathArt::SceneTime time() const { return m_settings.timeAt(std::chrono::duration<double>(Clock::now() - m_start).count()); }
     private:
-        FramePacer m_tick;
+        EventRepeater m_tick;
     };
 
     ScenePreview::ScenePreview(const CreateParams& params, Settings& settings)
         : Panel{ params, ClickTarget::Self }, m_settings{ settings },
-          m_tick{ form(), [this]() {
-              if (visible())
-                  invalidate();
-          } }
+          m_tick{ [this](RepeatEvent&) { if (visible()) invalidate(); }, MilliSeconds{ 80 } }
     {
         setFixedSize(FixedSize{256, 144});
         m_tick.start();
@@ -330,6 +326,69 @@ namespace ClaFiScreensavers
         StackPanel& m_choices;
     };
 
+    class PlaybackGraphicsSettings : public GraphicsSettings
+    {
+    public:
+        PlaybackGraphicsSettings(const CreateParams& params, Settings& settings)
+            : GraphicsSettings{ params, GraphicsPreferences{ params.form.appContext().backendChoice(),
+                  params.form.appContext().renderScale() } },
+              m_limits{ add<SingleSelectionStackView>(Orientation::Horizontal, Spacing{ 3 }) }
+        {
+            m_limits.add<Label>(L"Frame limit:", TextFormat{ InkGrade::Strong }, MinSize{ 88, 0 },
+                MaxSize{ 88, k_maxFloat }, VerticalTextAnchor::Center);
+            for (const int fps : k_frameLimits)
+            {
+                const auto caption = fps ? std::to_wstring(fps) : L"Unlimited";
+                auto& button = m_limits.add<ToolButton>(Text{ caption }, MouseFocus::Self, ButtonViewMode::TextLabel,
+                    ShowSelectionOnSurface::Yes, HorizontalTextAnchor::Center, VerticalAlign::Center,
+                    TooltipText{ fps ? std::format(L"Limit playback to {} frames per second.", fps)
+                        : L"Draw the next frame as soon as the renderer is ready." });
+                button.setFixedWidth(fps ? 54 : 76);
+                button.onGetState([&settings, fps](GetStateEvent& event) { event.state.selected = settings.frameLimit() == fps; });
+                const auto pick = [this, fps, &button](ClickEventBase& event) {
+                    event.stopPropagation();
+                    button.makeCurrentItem();
+                    appContext().frameLimit()->set(fps);
+                    m_limits.invalidateChildrenStates();
+                };
+                button.onClick([pick](ClickEvent& event) { pick(event); });
+                button.onContextPopup([pick](ContextPopupEvent& event) {
+                    if (event.mousePos)
+                        pick(event);
+                });
+                if (fps == settings.frameLimit())
+                    m_limits.setCurrentItem(button);
+            }
+        }
+
+    protected:
+        void nestedKeyDown(KeyDownEvent& event) override
+        {
+            GraphicsSettings::nestedKeyDown(event);
+            if (event.handled || !event.modifiers.empty())
+                return;
+            Control* target{};
+            if (event.key == Keys::Down && !m_limits.isFocused())
+                target = m_limits.currentItem();
+            if (event.key == Keys::Up && m_limits.isFocused())
+            {
+                for (const auto& control : controls())
+                {
+                    if (auto* row = dynamic_cast<StackViewBase*>(control.get()); row && row != &m_limits && row->visible())
+                        target = row->currentItem();
+                }
+            }
+            if (target && target->trySetFocus())
+            {
+                target->scrollIntoView();
+                event.handled = true;
+            }
+        }
+
+    private:
+        SingleSelectionStackView& m_limits;
+    };
+
     static Text settingsFolderText(AppContext& context)
     {
         const auto directory = std::filesystem::absolute(context.config().path()).parent_path();
@@ -417,7 +476,7 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
-        addPage(L"Graphics").add<GraphicsSettings>();
+        addPage(L"Graphics").add<PlaybackGraphicsSettings>(settings);
         auto& screens = addPage(L"Screens").add<ScreenSettings>(settings, preview);
         m_screenWatcher.emplace(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
             [&screens] { screens.refresh(); });
