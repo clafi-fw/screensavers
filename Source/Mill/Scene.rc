@@ -1,5 +1,6 @@
 #define SCENE_NAME "Mill"
 #define SCENE_TAG_PREFIX "mill-v"
-#define SCENE_DESCRIPTION "A peaceful valley with a turning windmill, swimming ducks, and drifting birds. Just don't ask what the creature behind the tree is planning for that cow."
+#define SCENE_DESCRIPTION "A peaceful valley with a turning windmill and casual meadow life. Just don't ask what the creature behind the tree is planning for that cow."
+#define SCENE_GALLERY_EMPHASIS "a turning windmill and casual meadow life"
 #define SCENE_REPEAT "The scene repeats every 80 seconds."
 #include "../Y-Shared/Saver.rc2"
