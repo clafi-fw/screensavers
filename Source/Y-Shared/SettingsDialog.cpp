@@ -8,6 +8,7 @@ import ClaFi.Core.System.Utils;
 import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.App.WindowApplication;
 import ClaFi.App.Information;
+import ClaFi.App.Settings;
 import ClaFi.Controls.SceneOptions;
 import ClaFi.Controls.Panel;
 import ClaFi.Controls.ScrollBox;
@@ -37,6 +38,7 @@ import ClaFi.Core.TextEngine.Types;
 import ClaFi.Core.AppTheme_Metrics;
 import ClaFi.Core.System.Animation;
 import ClaFi.Core.System.Events;
+import ClaFi.Core.DomEngine;
 
 namespace ClaFiScreensavers
 {
@@ -63,6 +65,7 @@ namespace ClaFiScreensavers
         ScenePreview(const CreateParams&, Settings&);
         void showFullscreen(Control& owner);
         void setScreen(const Screen*);
+        void pauseAnimation() { m_tick.stop(); }
     protected:
         void paintSurface(PaintEvent&) override;
         void nestedPressDown(PressDownEvent&) override;
@@ -86,14 +89,28 @@ namespace ClaFiScreensavers
         PathArt::SceneTime time() const { return m_settings.timeAt(std::chrono::duration<double>(Clock::now() - m_start).count()); }
     private:
         EventRepeater m_tick;
+        ScopedEventConnection m_frameLimitChange;
+        bool m_showingFullscreen{};
     };
 
     ScenePreview::ScenePreview(const CreateParams& params, Settings& settings)
         : Panel{ params, ClickTarget::Self }, m_settings{ settings },
-          m_tick{ [this](RepeatEvent&) { if (visible()) invalidate(); }, MilliSeconds{ 80 } }
+          m_tick{ [this](RepeatEvent& event) {
+              if (form().isMinimized() || form().rectOfControl(this, true).empty())
+                  event.stop = true;
+              else
+                  invalidate();
+          } }
     {
         setFixedSize(FixedSize{256, 144});
-        m_tick.start();
+        Dom::Value<int>& limit = *appContext().frameLimit();
+        const auto applyLimit = [this, &limit] {
+            const int fps = limit.get();
+            const MilliSeconds interval{ fps == 120 ? 9u : frameIntervalMs(fps) };
+            m_tick.setIntervals(interval, interval);
+        };
+        m_frameLimitChange = ScopedEventConnection{ limit.connectEvent([applyLimit](Dom::ChangeEvent&) { applyLimit(); }) };
+        applyLimit();
     }
 
     void ScenePreview::setScreen(const Screen* screen)
@@ -105,12 +122,14 @@ namespace ClaFiScreensavers
                 static_cast<float>(screen->bounds.width()), static_cast<float>(screen->bounds.height())).dimensions();
             setFixedSize(FixedSize{size.x, size.y});
         }
+        else
+            pauseAnimation();
         invalidate();
     }
 
     void ScenePreview::paintSurface(PaintEvent& event)
     {
-        if (!m_tick.active())
+        if (m_showingFullscreen)
             return;
         m_area = event.controlBounds();
         if (!m_connected)
@@ -123,6 +142,8 @@ namespace ClaFiScreensavers
             return;
         if (size.x != m_canvas.width() || size.y != m_canvas.height())
             m_canvas.resize(size);
+        if (!m_tick.active())
+            m_tick.start();
         const std::chrono::duration<double> elapsed = Clock::now() - m_start;
         if (const auto* bitmap = drawFrame(m_settings, m_canvas, size, elapsed.count()))
             event.canvas().drawBitmap(*bitmap, m_area.topLeft());
@@ -130,7 +151,8 @@ namespace ClaFiScreensavers
 
     void ScenePreview::showFullscreen(Control& owner)
     {
-        m_tick.stop();
+        m_showingFullscreen = true;
+        pauseAnimation();
         try
         {
             previewPlayback(owner, m_settings);
@@ -140,7 +162,8 @@ namespace ClaFiScreensavers
             MessageBoxA(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
                 error.what(), "Screen Saver Preview", MB_OK | MB_ICONERROR);
         }
-        m_tick.start();
+        m_showingFullscreen = false;
+        invalidate();
     }
 
     void ScenePreview::nestedPressDown(PressDownEvent& event)
@@ -526,9 +549,12 @@ namespace ClaFiScreensavers
         auto& screens = addPage(L"Screens").add<ScreenSettings>(settings, preview);
         m_screenWatcher.emplace(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
             [&screens] { screens.refresh(); });
-        tabs.strip().onCurrentItemChange([this, firstTab](CurrentItemChangeEvent& event) {
+        tabs.strip().onCurrentItemChange([this, firstTab, &preview](CurrentItemChangeEvent& event) {
             if (event.previousItem == firstTab)
+            {
+                preview.pauseAnimation();
                 m_options->restorePreview();
+            }
         });
 
         auto& info = addTab(L"Information").createBody<InformationPage>(InformationPageOptions{
