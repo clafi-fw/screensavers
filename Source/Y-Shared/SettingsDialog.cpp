@@ -469,6 +469,7 @@ namespace ClaFiScreensavers
         form().setWindowTitle(title.plainText());
         createTopBar<DialogTitle>(title, TitleButtons::Close);
         TabbedBox& tabs = createBody<TabbedBox>(TabsOrientation::HorizontalTop);
+        tabs.pageControl().setRadius(0.0f);
         Tab* firstTab{};
         const auto addPage = [&tabs, &firstTab](const wchar_t* name) -> StackPanel& {
             auto& scroll = tabs.pageControl().add<ScrollBoxWith<StackPanel>>(
