@@ -1,6 +1,6 @@
 #define SCENE_NAME "Comet"
 #define SCENE_TAG_PREFIX "comet-v"
-#define SCENE_DESCRIPTION "A comet crosses the night sky and falls behind the mountains."
+#define SCENE_DESCRIPTION "A comet crosses the sky and falls behind the range. Hopefully nobody was camping back there."
 // The two fog banks take 26 and 72 forty-second cycles to turn.
 #define SCENE_REPEAT "The full scene repeats every 10 hours and 24 minutes."
 #include "../Y-Shared/Saver.rc2"
