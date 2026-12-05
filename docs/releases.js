@@ -75,7 +75,9 @@
   }).catch(() => { });
 
   latestReleases("cpp", new Set(["MillScene"])).then(releases => {
-    if (releases.MillScene)
-      document.querySelector("[data-millscene]").href = releases.MillScene.page;
+    const link = document.querySelector("[data-millscene]");
+    const linkedVersion = link.href.split("-v").pop();
+    if (releases.MillScene && versions.compare(releases.MillScene.version, linkedVersion) > 0)
+      link.href = releases.MillScene.page;
   }).catch(() => { });
 })();
