@@ -265,7 +265,7 @@ namespace ClaFiScreensavers
                 event.canvas().fillRectangle(tile, lit ? colors.selectionRgb() : colors.surfaceRgb());
                 event.canvas().drawRectangle(tile, lit ? colors.indicatorRgb() : colors.textRgb(InkGrade::Strong),
                     event.scale(lit ? 2 : 1));
-                textEngine().drawText(colors, tile, Text{screen.name},
+                textEngine().drawText(colors, tile, Text{screen.number},
                     {VerticalTextAnchor::Center, HorizontalTextAnchor::Center});
             }
         }
@@ -288,6 +288,7 @@ namespace ClaFiScreensavers
         void refresh()
         {
             auto screens = connectedScreens();
+            readMonitorModels(screens);
             if (screens == m_screens && !m_choices.controls().empty())
                 return;
             m_screens = std::move(screens);
@@ -295,8 +296,13 @@ namespace ClaFiScreensavers
             m_choices.clearControls();
             addChoice(L"Mirror", {});
             for (const auto& screen : m_screens)
-                addChoice(std::format(L"Show on display {}{}  ({} \u00d7 {})", screen.name,
+            {
+                auto label = screen.number;
+                if (!screen.model.empty())
+                    label += L" \u2014 " + screen.model;
+                addChoice(std::format(L"Show on display {}{}  ({} \u00d7 {})", label,
                     screen.primary ? L" \u2014 primary" : L"", screen.bounds.width(), screen.bounds.height()), screen.id);
+            }
             if (!m_settings.selectedScreen.empty() && !playbackScreen(m_screens, m_settings.selectedScreen))
                 addChoice(L"Show on disconnected display", m_settings.selectedScreen);
             updateSelection();

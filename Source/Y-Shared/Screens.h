@@ -9,7 +9,8 @@ namespace ClaFiScreensavers
     struct Screen
     {
         std::wstring id;
-        std::wstring name;
+        std::wstring number;
+        std::wstring model;
         ClaFi::IntRect bounds;
         bool primary{};
         bool operator==(const Screen&) const = default;
@@ -17,6 +18,7 @@ namespace ClaFiScreensavers
 
     using Screens = std::vector<Screen>;
     Screens connectedScreens();
+    void readMonitorModels(Screens&);
     const Screen* playbackScreen(const Screens&, std::wstring_view selected);
 
     // Both the settings dialog and full-screen playback follow Windows display broadcasts.

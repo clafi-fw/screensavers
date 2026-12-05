@@ -35,7 +35,7 @@ namespace ClaFiScreensavers
                     break;
                 }
             const RECT& r = info.rcMonitor;
-            screens.push_back({ std::move(id), {},
+            screens.push_back({ std::move(id), {}, {},
                 { r.left, r.top, r.right, r.bottom }, (info.dwFlags & MONITORINFOF_PRIMARY) != 0 });
         }
 
@@ -69,9 +69,41 @@ namespace ClaFiScreensavers
         });
         for (std::size_t index = 0; index != enumeration.screens.size(); ++index)
         {
-            enumeration.screens[index].name = std::to_wstring(index + 1);
+            enumeration.screens[index].number = std::to_wstring(index + 1);
         }
         return std::move(enumeration.screens);
+    }
+
+    void readMonitorModels(Screens& screens)
+    {
+        std::vector<DISPLAYCONFIG_PATH_INFO> paths;
+        std::vector<DISPLAYCONFIG_MODE_INFO> modes;
+        UINT32 pathCount{}, modeCount{};
+        LONG status;
+        do
+        {
+            if (GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) != ERROR_SUCCESS || !pathCount)
+                return;
+            paths.resize(pathCount);
+            modes.resize(modeCount);
+            status = QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths.data(), &modeCount, modes.data(), nullptr);
+        } while (status == ERROR_INSUFFICIENT_BUFFER);
+        if (status != ERROR_SUCCESS)
+            return;
+
+        paths.resize(pathCount);
+        for (const auto& path : paths)
+        {
+            DISPLAYCONFIG_TARGET_DEVICE_NAME target{};
+            target.header = { DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME, sizeof(target), path.targetInfo.adapterId, path.targetInfo.id };
+            if (DisplayConfigGetDeviceInfo(&target.header) != ERROR_SUCCESS || !target.monitorFriendlyDeviceName[0])
+                continue;
+            const auto screen = std::ranges::find_if(screens, [&](const Screen& item) {
+                return CompareStringOrdinal(item.id.c_str(), -1, target.monitorDevicePath, -1, TRUE) == CSTR_EQUAL;
+            });
+            if (screen != screens.end())
+                screen->model = target.monitorFriendlyDeviceName;
+        }
     }
 
     const Screen* playbackScreen(const Screens& screens, std::wstring_view selected)
