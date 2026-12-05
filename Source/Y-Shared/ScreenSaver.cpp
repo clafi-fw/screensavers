@@ -48,10 +48,10 @@ namespace
         {
             const auto paragraph = resourceString(instance, id);
             if (!paragraph.empty())
-                description << L"\n\n" << paragraph;
+                description << k_endLine << paragraph;
         }
         if (!credit.empty())
-            description << L"\n\n" << credit;
+            description << k_endLine << credit;
         return description;
     }
 

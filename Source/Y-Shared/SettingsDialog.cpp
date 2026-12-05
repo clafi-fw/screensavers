@@ -444,11 +444,11 @@ namespace ClaFiScreensavers
         const auto& path = folder.plainText();
         const std::size_t prefix = path.starts_with(root) ? root.size() : 0;
 
-        Text text{ L"Settings folder:\n", VSpace{ 8.0f }, L"\n", TextIndent{ 12.0f } };
+        Text text{ L"Settings folder:\n", TextSpaceBefore{ 6.0f }, TextIndent{ 12.0f } };
         text << folder.selectedText({ prefix, path.size() - prefix });
         if (prefix)
         {
-            text << ColoredText{ InkGrade::Muted, L"\nin " };
+            text << k_endLine << TextSpaceBefore{ 0.0f } << ColoredText{ InkGrade::Muted, L"in " };
             text << folderLink(root, InkWell::textInk(InkGrade::Muted));
         }
         return text;
