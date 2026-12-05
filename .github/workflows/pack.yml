@@ -28,4 +28,4 @@ jobs:
       - name: Assemble and publish the pack
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/pack.py
+        run: python3 .github/release/pack.py

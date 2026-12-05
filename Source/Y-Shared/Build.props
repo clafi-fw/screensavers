@@ -12,8 +12,8 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <PackRoot>$(MSBuildThisFileDirectory)..\</PackRoot>
-    <PackSourceRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</PackSourceRoot>
+    <PackSourceRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..'))</PackSourceRoot>
+    <PackRoot>$(PackSourceRoot)\</PackRoot>
     <BuildRoot Condition="'$(BuildRoot)' == ''">$(PackRoot)build</BuildRoot>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />

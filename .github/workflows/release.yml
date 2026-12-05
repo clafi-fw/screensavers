@@ -3,7 +3,7 @@ name: Release screensavers
 on:
   push:
     branches: [main]
-    paths: ['*/version.txt']
+    paths: ['Source/*/version.txt']
   workflow_dispatch:
     inputs:
       dry_run:
@@ -45,7 +45,7 @@ jobs:
         run: |
           args=()
           if [[ "$DRY_RUN" == true ]]; then args+=(--all); fi
-          scenes=$(python3 tools/release.py plan "${args[@]}")
+          scenes=$(python3 .github/release/release.py plan "${args[@]}")
           echo "scenes=$scenes" >> "$GITHUB_OUTPUT"
 
   windows:
@@ -76,9 +76,9 @@ jobs:
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\amd64\MSBuild.exe' | Select-Object -First 1
           foreach ($scene in ($env:SCENES | ConvertFrom-Json)) {
-            & $msbuild "$scene/$scene.vcxproj" -nologo -m -p:Configuration=Release -p:Platform=x64
+            & $msbuild "Source/$scene/$scene.vcxproj" -nologo -m -p:Configuration=Release -p:Platform=x64
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            python tools/release.py package $scene
+            python .github/release/release.py package $scene
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -108,7 +108,7 @@ jobs:
           SCENES: ${{ needs.plan.outputs.scenes }}
         run: |
           mapfile -t scenes < <(jq -r '.[]' <<< "$SCENES")
-          python3 tools/release.py publish "${scenes[@]}"
+          python3 .github/release/release.py publish "${scenes[@]}"
 
   pack:
     needs: publish

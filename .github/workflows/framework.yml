@@ -34,4 +34,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           UPDATE_PIN: ${{ github.ref == 'refs/heads/main' && !inputs.preview }}
-        run: python3 tools/sync_framework.py
+        run: python3 .github/release/sync_framework.py

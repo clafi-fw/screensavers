@@ -1,6 +1,6 @@
 /build/
 /dist/
 /.vs/
-/*/*.log
+/Source/*/*.log
 *.user
 __pycache__/
