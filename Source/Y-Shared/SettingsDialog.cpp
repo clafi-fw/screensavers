@@ -279,9 +279,9 @@ namespace ClaFiScreensavers
     {
     public:
         ScreenSettings(const CreateParams& params, Settings& settings, ScenePreview& preview)
-            : StackPanel{params, Orientation::Vertical, Spacing{8}}, m_settings{settings}, m_preview{preview},
+            : StackPanel{params, Orientation::Vertical, Spacing{4}}, m_settings{settings}, m_preview{preview},
               m_map{add<ScreenMap>(m_screens, settings, [this](const std::wstring& id) { select(id); })},
-              m_choices{add<StackPanel>(Orientation::Vertical, Spacing{4})}
+              m_choices{addDisplayChoices()}
         {
             refresh();
         }
@@ -302,6 +302,12 @@ namespace ClaFiScreensavers
             updateSelection();
         }
     private:
+        StackPanel& addDisplayChoices()
+        {
+            add<Divider>();
+            return add<StackPanel>(Orientation::Vertical, Spacing{ 4 });
+        }
+
         void addChoice(std::wstring text, std::wstring id)
         {
             auto& button = m_choices.add<RadioButton>(Text{std::move(text)});
