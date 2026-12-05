@@ -1,5 +1,5 @@
 #define SCENE_NAME "Ghost"
 #define SCENE_TAG_PREFIX "ghost-v"
-#define SCENE_DESCRIPTION "A ghost is trying to be more spooky than squishy over a moonlit graveyard."
+#define SCENE_DESCRIPTION "A chunky ghost is trying to be more spooky than squishy over a moonlit graveyard."
 #define SCENE_REPEAT "The scene repeats every 40 seconds."
 #include "../Y-Shared/Saver.rc2"
