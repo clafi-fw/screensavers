@@ -49,6 +49,17 @@ namespace ClaFiScreensavers
 
     void previewPlayback(Control& owner, Settings&);
 
+    class PreviewHint : public LabelWithTextLayout
+    {
+    public:
+        PreviewHint(const CreateParams& params, Text hint)
+            : LabelWithTextLayout{ params, std::move(hint), TextFormat{ TextAlign::Center, InkGrade::Muted },
+                HorizontalTextAnchor::Center, WordWrap::Yes }
+        {
+            setBalancedWrapStart(0);
+        }
+    };
+
     class ScenePreview : public Panel
     {
     public:
@@ -490,7 +501,7 @@ namespace ClaFiScreensavers
             Text hint;
             for (const auto& gesture : settings.scene->gestures())
                 hint << gesture.name << L" " << gesture.effect << L". ";
-            scenePage.add<Label>(hint, TextFormat{ TextAlign::Center, InkGrade::Muted }, WordWrap::Yes);
+            scenePage.add<PreviewHint>(std::move(hint));
         }
         scenePage.add<Divider>();
         m_options = &scenePage.add<SceneOptions>(*settings.scene, SceneOptionBindings{
