@@ -71,16 +71,20 @@ def gallery(catalog):
     cards = []
     for scene in catalog:
         image = f"images/{scene.slug}.jpg"
-        if not (ROOT / "docs" / image).is_file():
-            raise FileNotFoundError(image)
+        preview = f"previews/{scene.slug}.mp4"
+        for asset in (image, preview):
+            if not (ROOT / "docs" / asset).is_file():
+                raise FileNotFoundError(asset)
         name = escape(scene.name)
-        note = f'\n          <p class="scene-note">{escape(scene.note)}</p>' if scene.note else ""
+        description = f"{scene.description} {scene.note}" if scene.note else scene.description
         alt = {"earth": "City lights trace the night side of Earth below a satellite.",
                "high-wire": "The wire walker crosses a moonlit city avenue."}.get(scene.slug, "")
         cards.append(f'''        <article class="scene" id="{scene.slug}">
-          <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
+          <div class="scene-media" data-preview="{preview}">
+            <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
+          </div>
           <h3>{name}</h3>
-          <p>{escape(scene.description)}</p>{note}
+          <p>{escape(description)}</p>
           <div class="actions">
             <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64">Download ZIP <span aria-hidden="true">↓</span></a>
             <a class="release" href="{RELEASES}/tag/{scene.tag}" aria-label="{name} release {scene.version}">v{scene.version}</a>

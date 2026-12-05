@@ -47,9 +47,11 @@ h2 { font-size: clamp(2.2rem, 4vw, 3.65rem); line-height: 1.07; letter-spacing: 
 .collection { padding-bottom: 52px; }
 .grid { margin: 30px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(18px, 2vw, 34px); }
 .scene { display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); padding-bottom: 16px; scroll-margin-top: 16px; }
+.scene-media { position: relative; }
+.scene-media video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.scene-media video.playing { opacity: 1; }
 .scene h3 { margin: 14px 0 5px; font-size: 2rem; line-height: 1.08; letter-spacing: -.045em; }
 .scene p { color: var(--muted); margin: 0 0 20px; }
-.scene .scene-note { margin-top: -12px; font-style: italic; }
 .actions { margin-top: auto; gap: 12px; font-size: .91rem; }
 .download { font-weight: 650; color: var(--link); }
 .release { color: var(--muted); font-variant-numeric: tabular-nums; }
