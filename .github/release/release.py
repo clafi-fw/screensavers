@@ -15,6 +15,20 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASES = "https://github.com/clafi-fw/screensavers/releases"
+THUMBNAIL_ALT = {
+    "bot-talent": "A robot juggles colored balls beside a marionette on a red-curtained stage.",
+    "chase": "A gray wolf runs after a tan hare along a trail beneath blue mountains.",
+    "clockwork": "A brass pendulum hangs below interlocking gears, with a cobweb in the upper left corner.",
+    "comet": "A bright comet leaves a golden trail above a dark mountain lake.",
+    "earth": "City lights trace the night side of Earth below a satellite.",
+    "ghost": "A white ghost floats above gravestones and a glowing pumpkin under a full moon.",
+    "high-wire": "The wire walker crosses a moonlit city avenue.",
+    "jellyfish": "Pink and blue jellyfish float in shafts of light while a small blue one hovers by a spiral shell.",
+    "lighthouse": "A red-and-white lighthouse shines from a rocky point above the moonlit sea.",
+    "mill": "A windmill stands beside a pond, with a black-and-white cow across the water.",
+    "orrery": "Planets and a belt of asteroids circle a glowing sun. A ringed planet sits at the lower left.",
+    "soft-hours": "Melting clocks drape over a bare branch and a ledge, with sunlit cliffs in the distance.",
+}
 
 
 @dataclass(frozen=True)
@@ -56,7 +70,10 @@ def scenes():
     for project in solution.getroot().findall("Project"):
         folder = (ROOT / project.attrib["Path"]).parent
         resource = (folder / "Scene.rc").read_text(encoding="utf-8-sig")
-        values = dict(re.findall(r'^#define SCENE_(\w+) "([^"]+)"', resource, re.MULTILINE))
+        values = {
+            key: re.sub(r"\\x([0-9a-fA-F]{4})", lambda match: chr(int(match[1], 16)), value)
+            for key, value in re.findall(r'^#define SCENE_(\w+) L?"([^"]+)"', resource, re.MULTILINE)
+        }
         scene = Scene(values["NAME"], values["DESCRIPTION"], read_version(folder / "version.txt"),
                       values["TAG_PREFIX"], values.get("NOTE", ""))
         if scene.name != folder.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-v", scene.prefix):
@@ -83,8 +100,7 @@ def gallery(catalog):
             heading = (f'<div class="scene-heading">{heading} '
                        '<a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>')
         description = f"{scene.description} {scene.note}" if scene.note else scene.description
-        alt = {"earth": "City lights trace the night side of Earth below a satellite.",
-               "high-wire": "The wire walker crosses a moonlit city avenue."}.get(scene.slug, "")
+        alt = escape(THUMBNAIL_ALT[scene.slug])
         cards.append(f'''        <article class="scene" id="{scene.slug}">
           <div class="scene-media" data-preview="{preview}">
             <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
