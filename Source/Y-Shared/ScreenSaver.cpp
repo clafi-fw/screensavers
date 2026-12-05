@@ -34,6 +34,27 @@ namespace
     using namespace ClaFiScreensavers;
     using Clock = std::chrono::steady_clock;
 
+    std::wstring_view resourceString(HINSTANCE instance, UINT id)
+    {
+        const wchar_t* value{};
+        const int length = LoadStringW(instance, id, reinterpret_cast<LPWSTR>(&value), 0);
+        return length ? std::wstring_view{ value, static_cast<std::size_t>(length) } : std::wstring_view{};
+    }
+
+    Text sceneDescription(HINSTANCE instance, const Text& credit)
+    {
+        Text description{ resourceString(instance, 2) };
+        for (const UINT id : { 4u, 5u }) // Repeat information and optional scene note.
+        {
+            const auto paragraph = resourceString(instance, id);
+            if (!paragraph.empty())
+                description << L"\n\n" << paragraph;
+        }
+        if (!credit.empty())
+            description << L"\n\n" << credit;
+        return description;
+    }
+
     enum class Mode { Settings, Playback, Preview };
 
     struct Launch
@@ -538,15 +559,15 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
     try
     {
         auto saver = sceneDefinition();
-        wchar_t name[64]{};
-        wchar_t version[32]{};
-        wchar_t tagPrefix[64]{};
-        if (!LoadStringW(instance, 3, name, 64) || !LoadStringW(instance, 6, version, 32)
-            || !LoadStringW(instance, 7, tagPrefix, 64))
+        const auto name = resourceString(instance, 3);
+        const auto version = resourceString(instance, 6);
+        const auto tagPrefix = resourceString(instance, 7);
+        if (name.empty() || version.empty() || tagPrefix.empty())
             return 1;
         const UpdateSource source{ L"clafi-fw/screensavers", tagPrefix, L"PlaybackUpdate.cfg" };
         const ApplicationProperties properties{
             .name = Text{ name }, .publisher = L"ClaFi Screensavers",
+            .description = sceneDescription(instance, saver.credit),
             .version = version,
             .updates = source,
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }, .offersRenderScale = true,
