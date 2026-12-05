@@ -524,7 +524,6 @@ namespace ClaFiScreensavers
 
         StackPanel& info = addPage(L"Information");
         info.setVerticalAlign(VerticalAlign::Fill);
-        info.setPadding(12.0f);
         info.setSpacing(Spacing{ 10.0f });
         info.add<TextBox>(ReadOnly::Yes, Padding{ 0.0f },
             Text{ StyledText{ TextStyles::Title, settings.scene->name() }, Space{ 8.0f },
