@@ -38,7 +38,6 @@ class Scene:
     version: str
     prefix: str
     note: str = ""
-    gallery_emphasis: str = ""
 
     @property
     def slug(self):
@@ -76,7 +75,7 @@ def scenes():
             for key, value in re.findall(r'^#define SCENE_(\w+) L?"([^"]+)"', resource, re.MULTILINE)
         }
         scene = Scene(values["NAME"], values["DESCRIPTION"], read_version(folder / "version.txt"),
-                      values["TAG_PREFIX"], values.get("NOTE", ""), values.get("GALLERY_EMPHASIS", ""))
+                      values["TAG_PREFIX"], values.get("NOTE", ""))
         if scene.name != folder.name or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-v", scene.prefix):
             raise ValueError(f"Invalid release metadata in {folder.name}/Scene.rc")
         result.append(scene)
@@ -100,17 +99,14 @@ def gallery(catalog):
         if scene.slug in ("chase", "mill"):
             heading = (f'<div class="scene-heading">{heading} '
                        '<a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>')
-        description = escape(f"{scene.description} {scene.note}" if scene.note else scene.description)
-        if scene.gallery_emphasis:
-            phrase = escape(scene.gallery_emphasis)
-            description = description.replace(phrase, f"<strong>{phrase}</strong>", 1)
+        description = f"{scene.description} {scene.note}" if scene.note else scene.description
         alt = escape(THUMBNAIL_ALT[scene.slug])
         cards.append(f'''        <article class="scene" id="{scene.slug}">
           <div class="scene-media" data-preview="{preview}">
             <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
           </div>
           {heading}
-          <p>{description}</p>
+          <p>{escape(description)}</p>
           <div class="actions">
             <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64" aria-describedby="{scene.slug}-size">Download ZIP <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="{scene.slug}-size">{size}</small>
