@@ -3,6 +3,7 @@
 #include <windows.h>
 #include "Settings.h"
 
+import ClaFi.App.FramePacer;
 import ClaFi.Controls.SceneOptions;
 import ClaFi.Dom.Formats.ClaFi;
 import ClaFi.Core.Dom_StdSerializers;
@@ -13,11 +14,6 @@ namespace ClaFiScreensavers
 
     namespace
     {
-        int supportedFrameLimit(int limit)
-        {
-            return std::ranges::find(k_frameLimits, limit) != k_frameLimits.end() ? limit : 0;
-        }
-
         std::wstring registryKey(std::wstring_view scene, bool legacy)
         {
             return std::wstring{ legacy ? L"Software\\MillScene Screensavers\\" : L"Software\\ClaFi Screensavers\\" }
@@ -86,7 +82,7 @@ namespace ClaFiScreensavers
         for (const int percent : AppContext::k_renderScalePercents)
             if (scaleLabel.get() == std::format(L"{}%", percent))
                 scale = percent;
-        for (const int fps : k_frameLimits)
+        for (const int fps : FramePacer::k_frameLimits)
             if (limitLabel.get() == std::format(L"{} fps", fps))
                 limit = fps;
 
@@ -101,7 +97,7 @@ namespace ClaFiScreensavers
             scale = 50;
         app.context().backendChoice()->set(gpu ? BackendChoice::Gpu : BackendChoice::Cpu);
         app.context().renderScale()->set(scale);
-        app.context().frameLimit()->set(supportedFrameLimit(limit));
+        app.context().frameLimit()->set(FramePacer::supportedLimit(limit));
     }
 
     Settings::Settings(WindowApplicationBase& app, std::unique_ptr<PathArt::Scene> value)
@@ -158,10 +154,5 @@ namespace ClaFiScreensavers
         const double whole = std::floor(cycles);
         const float fraction = std::min(static_cast<float>(cycles - whole), std::nextafter(1.0f, 0.0f));
         return { fraction, static_cast<std::int64_t>(whole) };
-    }
-
-    int Settings::frameLimit() const
-    {
-        return supportedFrameLimit(m_app.context().frameLimit()->get());
     }
 }

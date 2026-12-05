@@ -8,6 +8,7 @@
 #include "Frame.h"
 #include "Screens.h"
 
+import ClaFi.App.FramePacer;
 import ClaFi.Platform.Windows;
 import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.Controls.Panel;
@@ -85,20 +86,15 @@ namespace
     {
     public:
         Playback(const CreateParams& params, Settings& settings, HWND previewParent, UpdateCheck* updates = nullptr)
-            : Panel{ params }, m_settings{ settings }, m_parent{ previewParent }, m_updates{ updates }
+            : Panel{ params }, m_settings{ settings }, m_parent{ previewParent }, m_updates{ updates },
+              m_frames{ form(), [this]() {
+                  if (m_parent)
+                      resizePreview();
+                  if (m_frames.active() && m_screenSize.x)
+                      invalidate();
+              } },
+              m_previewWatch{ [this](RepeatEvent&) { resizePreview(); }, MilliSeconds{ 250 } }
         {
-        }
-
-        ~Playback() override
-        {
-            if (m_frameWait)
-            {
-                SetThreadpoolWait(m_frameWait, nullptr, nullptr);
-                WaitForThreadpoolWaitCallbacks(m_frameWait, TRUE);
-                CloseThreadpoolWait(m_frameWait);
-            }
-            if (m_timer)
-                CloseHandle(m_timer);
         }
 
         void setScreen(const Screen* screen)
@@ -109,26 +105,16 @@ namespace
 
         void start()
         {
-            const int fps = m_settings.frameLimit();
-            if (!SetWindowSubclass(handle(), frameMessage, 1, reinterpret_cast<DWORD_PTR>(this)))
-                throw std::runtime_error("Could not start screen saver playback.");
-            if (fps || m_parent)
+            if (m_parent)
             {
-                // A zero-size preview still needs to notice its host growing again.
-                m_interval = fps ? TimerTicks{ (10'000'000LL + fps - 1) / fps } : std::chrono::milliseconds{ 250 };
-                m_deadline = Clock::now();
-                m_timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
-                    TIMER_MODIFY_STATE | SYNCHRONIZE);
-                if (!m_timer && GetLastError() == ERROR_INVALID_PARAMETER)
-                    m_timer = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_MODIFY_STATE | SYNCHRONIZE);
-                if (!m_timer)
-                    throw std::system_error(GetLastError(), std::system_category(), "Could not create the frame timer");
-                m_frameWait = CreateThreadpoolWait(frameReady, handle(), nullptr);
-                if (!m_frameWait || !scheduleFrame())
-                    throw std::system_error(GetLastError(), std::system_category(), "Could not start the frame timer");
+                if (!SetWindowSubclass(handle(), previewMessage, 1, 0))
+                    throw std::runtime_error("Could not watch the screen saver preview window.");
+                // A zero-size preview needs to notice its host growing even while painting is suspended.
+                m_previewWatch.start();
+                resizePreview();
             }
-            m_unlimited = !fps;
-            nextFrame();
+            else
+                m_frames.start();
             if (m_updates)
             {
                 refreshUpdateNotice();
@@ -139,54 +125,12 @@ namespace
         }
 
     private:
-        static constexpr UINT k_nextFrame = WM_APP + 0x120;
-        using TimerTicks = std::chrono::duration<LONGLONG, std::ratio<1, 10'000'000>>;
-
-        static void CALLBACK frameReady(PTP_CALLBACK_INSTANCE, void* window, PTP_WAIT, TP_WAIT_RESULT)
+        static LRESULT CALLBACK previewMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
+            UINT_PTR, DWORD_PTR)
         {
-            PostMessageW(static_cast<HWND>(window), k_nextFrame, 0, 0);
-        }
-
-        bool scheduleFrame()
-        {
-            const auto now = Clock::now();
-            m_deadline += m_interval;
-            if (m_deadline <= now)
-                m_deadline = now + m_interval;
-            LARGE_INTEGER due{};
-            due.QuadPart = -std::chrono::ceil<TimerTicks>(m_deadline - now).count();
-            if (!SetWaitableTimer(m_timer, &due, 0, nullptr, nullptr, FALSE))
-                return false;
-            SetThreadpoolWait(m_frameWait, m_timer, nullptr);
-            return true;
-        }
-
-        static LRESULT CALLBACK frameMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
-            UINT_PTR, DWORD_PTR data)
-        {
-            auto& playback = *reinterpret_cast<Playback*>(data);
             if (message == WM_DESTROY)
-            {
-                // A preview host in another process can destroy this window while
-                // GetMessage is waiting. Wake the form loop so it sees the closed handle.
                 PostThreadMessageW(GetCurrentThreadId(), WM_NULL, 0, 0);
-            }
-            if (message == k_nextFrame)
-            {
-                if (playback.scheduleFrame())
-                    playback.nextFrame();
-                else
-                    PostMessageW(window, WM_CLOSE, 0, 0);
-                return 0;
-            }
-            if (message != WM_PAINT || !playback.m_unlimited || !playback.m_screenSize.x)
-                return DefSubclassProc(window, message, wParam, lParam);
-            const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
-            // Windows dispatches input ahead of WM_PAINT. Unlimited playback asks for the
-            // next frame here so both input and the compositor can set the pace.
-            playback.nextFrame();
-            InvalidateRect(window, nullptr, FALSE);
-            return result;
+            return DefSubclassProc(window, message, wParam, lParam);
         }
 
         HWND handle() const
@@ -194,25 +138,23 @@ namespace
             return static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle();
         }
 
-        void nextFrame()
+        void resizePreview()
         {
-            if (m_parent)
+            RECT bounds{};
+            if (GetParent(handle()) != m_parent || !GetClientRect(m_parent, &bounds))
             {
-                RECT bounds{};
-                if (GetParent(handle()) != m_parent || !GetClientRect(m_parent, &bounds))
-                {
-                    PostMessageW(handle(), WM_CLOSE, 0, 0);
-                    return;
-                }
-                const IntSize size{ bounds.right, bounds.bottom };
-                if (size != m_previewSize)
-                {
-                    if (SetWindowPos(handle(), nullptr, 0, 0, size.x, size.y, SWP_NOZORDER | SWP_NOACTIVATE))
-                        m_previewSize = size;
-                }
+                PostMessageW(handle(), WM_CLOSE, 0, 0);
+                return;
             }
-            if (m_screenSize.x)
-                invalidate();
+            const IntSize size{ bounds.right - bounds.left, bounds.bottom - bounds.top };
+            if (size == m_previewSize ||
+                !SetWindowPos(handle(), nullptr, 0, 0, size.x, size.y, SWP_NOZORDER | SWP_NOACTIVATE))
+                return;
+            m_previewSize = size;
+            if (size.x && size.y)
+                m_frames.start();
+            else
+                m_frames.stop();
         }
 
         void paintSurface(PaintEvent& event) override
@@ -313,11 +255,8 @@ namespace
         IntSize m_screenSize{};
         std::unique_ptr<Graphics::Canvas> m_scaled;
         Clock::time_point m_start{ Clock::now() };
-        HANDLE m_timer{};
-        PTP_WAIT m_frameWait{};
-        TimerTicks m_interval{};
-        Clock::time_point m_deadline{};
-        bool m_unlimited{};
+        FramePacer m_frames;
+        EventRepeater m_previewWatch;
     };
 
     struct PlaybackInput
