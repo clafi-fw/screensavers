@@ -3,7 +3,7 @@
   const versions = new Intl.Collator("en", { numeric: true });
 
   async function latestReleases(repository, projects, archiveName) {
-    const cacheKey = `screensavers.releases.v2.${repository}`;
+    const cacheKey = `screensavers.releases.v3.${repository}`;
     try {
       const cached = JSON.parse(sessionStorage.getItem(cacheKey));
       if (cached && Date.now() - cached.at < cacheAge)
