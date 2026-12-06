@@ -22,6 +22,7 @@ import ClaFi.Core.TextEngine;
 import ClaFi.Core.TextEngine.Text;
 import ClaFi.Core.TextEngine.Types;
 import ClaFiApps.StarterTheme;
+import ClaFiApps.GraphicsDetection;
 
 namespace ClaFiScreensavers
 {
@@ -102,6 +103,36 @@ namespace
         return Launch{ option == L'p' ? Mode::Preview : Mode::Settings, parent };
     }
 
+    void drawScaledFrame(PathArt::Scene& scene, Graphics::Canvas& canvas, const FloatRect& bounds,
+        double seconds, int scale, std::unique_ptr<Graphics::Canvas>& scaled)
+    {
+        const IntRect area = bounds.roundedOut();
+        const IntSize size{ std::max(1, MulDiv(area.width(), scale, 100)),
+            std::max(1, MulDiv(area.height(), scale, 100)) };
+        if (!scaled)
+            scaled = std::make_unique<Graphics::Canvas>(std::make_unique<Graphics::Cpu::CpuBackend>(size));
+        else if (scaled->width() != size.x || scaled->height() != size.y)
+            scaled->resize(size);
+        if (const auto* bitmap = drawFrame(scene, *scaled, size, seconds))
+        {
+            canvas.stagingDraw(bounds, [&](const Graphics::PixelView view, const Graphics::Matrix3x2&) {
+                const IntRect clip = IntRect::intersection(area, view.clippedBounds().roundedOut());
+                if (clip.empty())
+                    return;
+                std::vector<int> columns(clip.width());
+                for (int x = 0; x < clip.width(); ++x)
+                    columns[x] = (clip.left + x - area.left) * size.x / area.width();
+                for (int y = clip.top; y < clip.bottom; ++y)
+                {
+                    const auto* source = bitmap->data() + bitmap->stride() * ((y - area.top) * size.y / area.height());
+                    auto* row = view.scanLineAbs(static_cast<float>(clip.left), static_cast<float>(y));
+                    for (const int column : columns)
+                        *row++ = source[column];
+                }
+            });
+        }
+    }
+
     class Playback : public Controls::Panel
     {
     public:
@@ -112,14 +143,13 @@ namespace
 
         ~Playback() override
         {
-            if (m_frameWait)
+            stopFrameTimer();
+            if (m_window)
             {
-                SetThreadpoolWait(m_frameWait, nullptr, nullptr);
-                WaitForThreadpoolWaitCallbacks(m_frameWait, TRUE);
-                CloseThreadpoolWait(m_frameWait);
+                if (m_parent)
+                    KillTimer(m_window, k_previewSizeTimer);
+                RemoveWindowSubclass(m_window, frameMessage, 1);
             }
-            if (m_timer)
-                CloseHandle(m_timer);
         }
 
         void setScreen(const Screen* screen)
@@ -130,13 +160,15 @@ namespace
 
         void start()
         {
-            const int fps = m_settings.frameLimit();
-            if (!SetWindowSubclass(handle(), frameMessage, 1, reinterpret_cast<DWORD_PTR>(this)))
+            const double fps = m_settings.frameLimit();
+            m_window = handle();
+            if (!SetWindowSubclass(m_window, frameMessage, 1, reinterpret_cast<DWORD_PTR>(this)))
                 throw std::runtime_error("Could not start screen saver playback.");
-            if (fps || m_parent)
+            if (m_parent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
+                throw std::system_error(GetLastError(), std::system_category(), "Could not start the preview size timer");
+            if (fps)
             {
-                // A zero-size preview still needs to notice its host growing again.
-                m_interval = fps ? TimerTicks{ (10'000'000LL + fps - 1) / fps } : std::chrono::milliseconds{ 250 };
+                m_interval = TimerTicks{ static_cast<LONGLONG>(std::ceil(10'000'000.0 / fps)) };
                 m_deadline = Clock::now();
                 m_timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
                     TIMER_MODIFY_STATE | SYNCHRONIZE);
@@ -144,7 +176,7 @@ namespace
                     m_timer = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_MODIFY_STATE | SYNCHRONIZE);
                 if (!m_timer)
                     throw std::system_error(GetLastError(), std::system_category(), "Could not create the frame timer");
-                m_frameWait = CreateThreadpoolWait(frameReady, handle(), nullptr);
+                m_frameWait = CreateThreadpoolWait(frameReady, this, nullptr);
                 if (!m_frameWait || !scheduleFrame())
                     throw std::system_error(GetLastError(), std::system_category(), "Could not start the frame timer");
             }
@@ -160,12 +192,30 @@ namespace
         }
 
     private:
-        static constexpr UINT k_nextFrame = WM_APP + 0x120;
+        static constexpr UINT_PTR k_previewSizeTimer = 1;
         using TimerTicks = std::chrono::duration<LONGLONG, std::ratio<1, 10'000'000>>;
 
-        static void CALLBACK frameReady(PTP_CALLBACK_INSTANCE, void* window, PTP_WAIT, TP_WAIT_RESULT)
+        static void CALLBACK frameReady(PTP_CALLBACK_INSTANCE, void* data, PTP_WAIT, TP_WAIT_RESULT)
         {
-            PostMessageW(static_cast<HWND>(window), k_nextFrame, 0, 0);
+            auto& playback = *static_cast<Playback*>(data);
+            playback.m_frameDue.store(true);
+            ::InvalidateRect(playback.m_window, nullptr, FALSE);
+        }
+
+        void stopFrameTimer()
+        {
+            if (m_frameWait)
+            {
+                SetThreadpoolWait(m_frameWait, nullptr, nullptr);
+                WaitForThreadpoolWaitCallbacks(m_frameWait, TRUE);
+                CloseThreadpoolWait(m_frameWait);
+                m_frameWait = nullptr;
+            }
+            if (m_timer)
+            {
+                CloseHandle(m_timer);
+                m_timer = nullptr;
+            }
         }
 
         bool scheduleFrame()
@@ -190,15 +240,23 @@ namespace
             {
                 // A preview host in another process can destroy this window while
                 // GetMessage is waiting. Wake the form loop so it sees the closed handle.
+                playback.stopFrameTimer();
+                RemoveWindowSubclass(window, frameMessage, 1);
+                playback.m_window = nullptr;
                 PostThreadMessageW(GetCurrentThreadId(), WM_NULL, 0, 0);
             }
-            if (message == k_nextFrame)
+            if (message == WM_TIMER && wParam == k_previewSizeTimer && playback.m_parent)
             {
-                if (playback.scheduleFrame())
-                    playback.nextFrame();
-                else
-                    PostMessageW(window, WM_CLOSE, 0, 0);
+                playback.fitPreview();
                 return 0;
+            }
+            if (message == WM_PAINT && playback.m_frameDue.exchange(false))
+            {
+                playback.nextFrame();
+                const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
+                if (!playback.scheduleFrame())
+                    PostMessageW(window, WM_CLOSE, 0, 0);
+                return result;
             }
             if (message != WM_PAINT || !playback.m_unlimited || !playback.m_screenSize.x)
                 return DefSubclassProc(window, message, wParam, lParam);
@@ -215,23 +273,24 @@ namespace
             return static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle();
         }
 
+        void fitPreview()
+        {
+            RECT bounds{};
+            if (GetParent(handle()) != m_parent || !GetClientRect(m_parent, &bounds))
+            {
+                PostMessageW(handle(), WM_CLOSE, 0, 0);
+                return;
+            }
+            const IntSize size{ bounds.right, bounds.bottom };
+            if (size != m_previewSize
+                && SetWindowPos(handle(), nullptr, 0, 0, size.x, size.y, SWP_NOZORDER | SWP_NOACTIVATE))
+                m_previewSize = size;
+        }
+
         void nextFrame()
         {
             if (m_parent)
-            {
-                RECT bounds{};
-                if (GetParent(handle()) != m_parent || !GetClientRect(m_parent, &bounds))
-                {
-                    PostMessageW(handle(), WM_CLOSE, 0, 0);
-                    return;
-                }
-                const IntSize size{ bounds.right, bounds.bottom };
-                if (size != m_previewSize)
-                {
-                    if (SetWindowPos(handle(), nullptr, 0, 0, size.x, size.y, SWP_NOZORDER | SWP_NOACTIVATE))
-                        m_previewSize = size;
-                }
-            }
+                fitPreview();
             if (m_screenSize.x)
                 invalidate();
         }
@@ -261,37 +320,13 @@ namespace
             {
                 if (m_parent)
                     canvas.pushClip(bounds);
-                drawScene(m_settings, canvas, bounds, seconds);
+                drawScene(*m_settings.scene, canvas, bounds, seconds);
                 if (m_parent)
                     canvas.popClip();
                 return;
             }
 
-            const IntRect area = bounds.roundedOut();
-            const IntSize size{ std::max(1, MulDiv(area.width(), scale, 100)),
-                std::max(1, MulDiv(area.height(), scale, 100)) };
-            if (!m_scaled)
-                m_scaled = std::make_unique<Graphics::Canvas>(std::make_unique<Graphics::Cpu::CpuBackend>(size));
-            else if (m_scaled->width() != size.x || m_scaled->height() != size.y)
-                m_scaled->resize(size);
-            if (const auto* bitmap = drawFrame(m_settings, *m_scaled, size, seconds))
-            {
-                canvas.stagingDraw(bounds, [&](const Graphics::PixelView view, const Graphics::Matrix3x2&) {
-                    const IntRect clip = IntRect::intersection(area, view.clippedBounds().roundedOut());
-                    if (clip.empty())
-                        return;
-                    std::vector<int> columns(clip.width());
-                    for (int x = 0; x < clip.width(); ++x)
-                        columns[x] = (clip.left + x - area.left) * size.x / area.width();
-                    for (int y = clip.top; y < clip.bottom; ++y)
-                    {
-                        const auto* source = bitmap->data() + bitmap->stride() * ((y - area.top) * size.y / area.height());
-                        auto* row = view.scanLineAbs(static_cast<float>(clip.left), static_cast<float>(y));
-                        for (const int column : columns)
-                            *row++ = source[column];
-                    }
-                });
-            }
+            drawScaledFrame(*m_settings.scene, canvas, bounds, seconds, scale, m_scaled);
         }
 
         void refreshUpdateNotice()
@@ -336,6 +371,8 @@ namespace
         Clock::time_point m_start{ Clock::now() };
         HANDLE m_timer{};
         PTP_WAIT m_frameWait{};
+        HWND m_window{};
+        std::atomic_bool m_frameDue{};
         TimerTicks m_interval{};
         Clock::time_point m_deadline{};
         bool m_unlimited{};
@@ -346,12 +383,17 @@ namespace
         HWND sceneWindow;
         POINT origin;
         RECT screenBounds{};
+        bool measuring{};
     };
 
     LRESULT CALLBACK saverInput(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
         UINT_PTR, DWORD_PTR data)
     {
         const auto& input = *reinterpret_cast<const PlaybackInput*>(data);
+        // A mouse move cancels normal saver playback. A benchmark output can receive a
+        // mouse move as soon as it appears under the pointer.
+        if (input.measuring && (message == WM_MOUSEMOVE || message == WM_MOUSEWHEEL || message == WM_MOUSEHWHEEL))
+            return DefSubclassProc(window, message, wParam, lParam);
         switch (message)
         {
         case WM_DPICHANGED:
@@ -408,14 +450,27 @@ namespace
 
     struct OutputWindow
     {
+        explicit OutputWindow(PlaybackInput& source) : input{ source } {}
+        PlaybackInput& input;
         HWND window{};
         HTHUMBNAIL mirror{};
         ~OutputWindow()
         {
             if (mirror)
                 DwmUnregisterThumbnail(mirror);
-            if (window && IsWindow(window))
+            if (window)
                 DestroyWindow(window);
+        }
+
+        static LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
+            UINT_PTR id, DWORD_PTR data)
+        {
+            auto& output = *reinterpret_cast<OutputWindow*>(data);
+            // Destroying the full-screen owner also destroys its outputs. The handle can
+            // already belong to another window when the measurement returns.
+            if (message == WM_NCDESTROY)
+                output.window = nullptr;
+            return saverInput(window, message, wParam, lParam, id, reinterpret_cast<DWORD_PTR>(&output.input));
         }
     };
 
@@ -432,14 +487,14 @@ namespace
         }();
         if (!windowClass)
             throw std::runtime_error("Could not register the screen saver output window.");
-        auto output = std::make_unique<OutputWindow>();
+        auto output = std::make_unique<OutputWindow>(input);
         const auto& r = screen.bounds;
         output->window = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST,
             MAKEINTATOM(windowClass), L"", WS_POPUP, r.left, r.top, r.width(), r.height(),
             input.sceneWindow, nullptr, GetModuleHandleW(nullptr), nullptr);
         if (!output->window)
             throw std::system_error(GetLastError(), std::system_category(), "Could not create a screen saver window");
-        if (!SetWindowSubclass(output->window, saverInput, 1, reinterpret_cast<DWORD_PTR>(&input)))
+        if (!SetWindowSubclass(output->window, OutputWindow::windowProc, 1, reinterpret_cast<DWORD_PTR>(output.get())))
             throw std::runtime_error("Could not enable screen saver input.");
         if (mirror)
         {
@@ -458,7 +513,8 @@ namespace
             if (FAILED(hr))
                 throw std::system_error(hr, std::system_category(), "Could not mirror the screen saver");
         }
-        ShowWindow(output->window, SW_SHOWNOACTIVATE);
+        if (!input.measuring)
+            ShowWindow(output->window, SW_SHOWNOACTIVATE);
         outputs.push_back(std::move(output));
     }
 
@@ -545,6 +601,42 @@ namespace
 
 namespace ClaFiScreensavers
 {
+    void detectPlaybackGraphics(ClaFi::Control& owner, Settings& settings)
+    {
+        PlaybackInput input{ .measuring = true };
+        std::vector<std::unique_ptr<OutputWindow>> outputs;
+        std::unique_ptr<Graphics::Canvas> scaled;
+        const auto place = [&](FormBase& test) {
+            const Screens screens = connectedScreens();
+            const Screen* screen = playbackScreen(screens, settings.selectedScreen);
+            if (!screen)
+                throw std::runtime_error("The selected playback display is disconnected.");
+            const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(test.window()).handle();
+            input.sceneWindow = window;
+            GetCursorPos(&input.origin);
+            const IntRect bounds = screen->bounds;
+            if (!SetWindowPos(window, nullptr, std::midpoint(bounds.left, bounds.right),
+                std::midpoint(bounds.top, bounds.bottom), 1, 1, SWP_NOZORDER | SWP_NOACTIVATE))
+                throw std::system_error(GetLastError(), std::system_category(), "Could not select the playback display");
+            test.setFullscreen(true);
+            for (const Screen& other : screens)
+            {
+                if (&other != screen)
+                    addOutput(outputs, input, other, settings.selectedScreen.empty() ? screen : nullptr);
+            }
+        };
+        ClaFiApps::detectGraphicsSettings(owner, *settings.scene, [&](PathArt::Scene& scene, Graphics::Canvas& canvas, const FloatRect& bounds,
+            int scale, double seconds) {
+            if (scale == 100)
+                drawScene(scene, canvas, bounds, seconds);
+            else
+                drawScaledFrame(scene, canvas, bounds, seconds, scale, scaled);
+        }, place, [&outputs] { outputs.clear(); }, [&outputs] {
+            for (const auto& output : outputs)
+                ShowWindow(output->window, SW_SHOWNOACTIVATE);
+        });
+    }
+
     void previewPlayback(ClaFi::Control& owner, Settings& settings)
     {
         runPlayback(owner.appContext(), settings, nullptr, &owner, &owner.appContext().updateCheck());

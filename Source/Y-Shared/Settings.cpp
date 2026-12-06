@@ -101,7 +101,7 @@ namespace ClaFiScreensavers
             scale = 50;
         app.context().backendChoice()->set(gpu ? BackendChoice::Gpu : BackendChoice::Cpu);
         app.context().renderScale()->set(scale);
-        app.context().frameLimit()->set(supportedFrameLimit(limit));
+        app.context().frameLimit()->set(static_cast<double>(supportedFrameLimit(limit)));
     }
 
     Settings::Settings(WindowApplicationBase& app, std::unique_ptr<PathArt::Scene> value)
@@ -154,14 +154,11 @@ namespace ClaFiScreensavers
 
     PathArt::SceneTime Settings::timeAt(const double seconds) const
     {
-        const double cycles = seconds / scene->cycleDuration().count();
-        const double whole = std::floor(cycles);
-        const float fraction = std::min(static_cast<float>(cycles - whole), std::nextafter(1.0f, 0.0f));
-        return { fraction, static_cast<std::int64_t>(whole) };
+        return scene->timeAt(seconds);
     }
 
-    int Settings::frameLimit() const
+    double Settings::frameLimit() const
     {
-        return supportedFrameLimit(m_app.context().frameLimit()->get());
+        return m_app.context().playbackFrameRate();
     }
 }

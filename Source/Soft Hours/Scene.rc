@@ -1,5 +1,5 @@
 #define SCENE_NAME "Soft Hours"
 #define SCENE_TAG_PREFIX "soft-hours-v"
-#define SCENE_DESCRIPTION L"A surreal world where clocks melt and time loses all meaning\x2014pretty much the whole point of a screensaver."
+#define SCENE_DESCRIPTION L"A surreal world where clocks melt and time loses all meaning \x2013 pretty much the whole point of a screensaver."
 #define SCENE_REPEAT "The scene repeats every 8 minutes."
 #include "../Y-Shared/Saver.rc2"

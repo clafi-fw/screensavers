@@ -10,6 +10,7 @@ import ClaFi.App.WindowApplication;
 import ClaFi.App.Information;
 import ClaFi.App.Settings;
 import ClaFiApps.SceneViewPanel;
+import ClaFiApps.PlaybackClock;
 import ClaFi.Controls.SceneOptions;
 import ClaFi.Controls.Panel;
 import ClaFi.Controls.ScrollBox;
@@ -48,6 +49,7 @@ namespace ClaFiScreensavers
     using Clock = std::chrono::steady_clock;
 
     void previewPlayback(Control& owner, Settings&);
+    void detectPlaybackGraphics(Control& owner, Settings&);
 
     class PreviewHint : public LabelWithTextLayout
     {
@@ -77,29 +79,20 @@ namespace ClaFiScreensavers
     public:
         PathArt::SceneTime time() const { return m_settings.timeAt(std::chrono::duration<double>(Clock::now() - m_start).count()); }
     private:
-        EventRepeater m_tick;
-        ScopedEventConnection m_frameLimitChange;
+        ClaFiApps::PlaybackClock m_tick;
         bool m_showingFullscreen{};
     };
 
     ScenePreview::ScenePreview(const CreateParams& params, Settings& settings)
         : SceneViewPanel{ params, ClickTarget::Self }, m_settings{ settings },
-          m_tick{ [this](RepeatEvent& event) {
+          m_tick{ params.form, [this] {
               if (form().isMinimized() || form().rectOfControl(this, true).empty())
-                  event.stop = true;
+                  m_tick.stop();
               else
                   invalidate();
           } }
     {
         setFixedSize(FixedSize{256, 144});
-        Dom::Value<int>& limit = *appContext().frameLimit();
-        const auto applyLimit = [this, &limit] {
-            const int fps = limit.get();
-            const MilliSeconds interval{ fps == 120 ? 9u : frameIntervalMs(fps) };
-            m_tick.setIntervals(interval, interval);
-        };
-        m_frameLimitChange = ScopedEventConnection{ limit.connectEvent([applyLimit](Dom::ChangeEvent&) { applyLimit(); }) };
-        applyLimit();
     }
 
     void ScenePreview::setScreen(const Screen* screen)
@@ -136,7 +129,7 @@ namespace ClaFiScreensavers
         showScene(*m_settings.scene, area, IntRect{ 0, 0, size.x, size.y }.toFloat());
         advanceView();
         const std::chrono::duration<double> elapsed = Clock::now() - m_start;
-        if (const auto* bitmap = drawFrame(m_settings, m_canvas, size, elapsed.count()))
+        if (const auto* bitmap = drawFrame(*m_settings.scene, m_canvas, size, elapsed.count()))
             event.canvas().drawBitmap(*bitmap, area.topLeft());
     }
 
@@ -305,78 +298,6 @@ namespace ClaFiScreensavers
         StackPanel& m_choices;
     };
 
-    class PlaybackGraphicsSettings : public GraphicsSettings
-    {
-    public:
-        PlaybackGraphicsSettings(const CreateParams& params, Settings& settings)
-            : GraphicsSettings{ params, GraphicsPreferences{ params.form.appContext().backendChoice(),
-                  params.form.appContext().renderScale() } },
-              m_limits{ addFrameLimitRow() }
-        {
-            m_limits.add<Label>(L"Frame limit:", TextFormat{ InkGrade::Strong }, MinSize{ 88, 0 },
-                MaxSize{ 88, k_maxFloat }, VerticalTextAnchor::Center);
-            for (const int fps : k_frameLimits)
-            {
-                const auto caption = fps ? std::to_wstring(fps) : L"Unlimited";
-                auto& button = m_limits.add<ToolButton>(Text{ caption }, MouseFocus::Self, ButtonViewMode::TextLabel,
-                    ShowSelectionOnSurface::Yes, HorizontalTextAnchor::Center, VerticalAlign::Center,
-                    TooltipText{ fps ? std::format(L"Limit playback to {} frames per second.", fps)
-                        : L"Draw the next frame as soon as the renderer is ready." });
-                button.setFixedWidth(fps ? 54 : 76);
-                button.onGetState([&settings, fps](GetStateEvent& event) { event.state.selected = settings.frameLimit() == fps; });
-                const auto pick = [this, fps, &button](ClickEventBase& event) {
-                    event.stopPropagation();
-                    button.makeCurrentItem();
-                    appContext().frameLimit()->set(fps);
-                    m_limits.invalidateChildrenStates();
-                };
-                button.onClick([pick](ClickEvent& event) { pick(event); });
-                button.onContextPopup([pick](ContextPopupEvent& event) {
-                    if (event.mousePos)
-                        pick(event);
-                });
-                if (fps == settings.frameLimit())
-                    m_limits.setCurrentItem(button);
-            }
-        }
-
-    protected:
-        void nestedKeyDown(KeyDownEvent& event) override
-        {
-            GraphicsSettings::nestedKeyDown(event);
-            if (event.handled || !event.modifiers.empty())
-                return;
-            Control* target{};
-            if (event.key == Keys::Down && !m_limits.isFocused())
-                target = m_limits.currentItem();
-            if (event.key == Keys::Up && m_limits.isFocused())
-            {
-                for (const auto& control : controls())
-                {
-                    if (auto* row = dynamic_cast<StackViewBase*>(control.get());
-                        row && row != &m_limits && row->visible() && row->enabled(true))
-                    {
-                        target = row->currentItem();
-                    }
-                }
-            }
-            if (target && target->trySetFocus())
-            {
-                target->scrollIntoView();
-                event.handled = true;
-            }
-        }
-
-    private:
-        SingleSelectionStackView& addFrameLimitRow()
-        {
-            add<Divider>();
-            return add<SingleSelectionStackView>(Orientation::Horizontal, Spacing{ 3 });
-        }
-
-        SingleSelectionStackView& m_limits;
-    };
-
     static Text settingsFolderText(AppContext& context)
     {
         const auto directory = std::filesystem::absolute(context.config().path()).parent_path();
@@ -412,6 +333,8 @@ namespace ClaFiScreensavers
         Settings& m_settings;
         SceneOptions* m_options{};
         std::optional<ScreenWatcher> m_screenWatcher;
+        ScopedEventConnection m_detectionConnection;
+        bool m_detecting{};
     };
 
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
@@ -469,7 +392,15 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
-        addPage(L"Graphics").add<PlaybackGraphicsSettings>(settings);
+        m_detectionConnection = ScopedEventConnection{ appContext().events().connect<DetectGraphicsSettingsEvent>(
+            [this](DetectGraphicsSettingsEvent& request) {
+                if (m_detecting)
+                    return;
+                const ScopedPushPop<bool> detecting{ m_detecting, true };
+                detectPlaybackGraphics(request.sender(), m_settings);
+            }) };
+        addPage(L"Graphics").add<GraphicsSettings>(GraphicsPreferences{ appContext().backendChoice(),
+            appContext().renderScale(), appContext().frameLimit() });
         auto& screens = addPage(L"Screens").add<ScreenSettings>(settings, preview);
         m_screenWatcher.emplace(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
             [&screens] { screens.refresh(); });

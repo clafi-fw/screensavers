@@ -21,7 +21,7 @@ namespace ClaFiScreensavers
         static ClaFi::Dom::Dt::Section schema(SaverScene&);
         void save();
         ClaFi::PathArt::SceneTime timeAt(double seconds) const;
-        int frameLimit() const;
+        double frameLimit() const;
 
         std::unique_ptr<ClaFi::PathArt::Scene> scene;
         std::size_t theme{};

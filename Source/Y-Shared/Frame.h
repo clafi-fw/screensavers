@@ -8,7 +8,7 @@ import ClaFi.Core.System.UiTypes;
 
 namespace ClaFiScreensavers
 {
-    void drawScene(Settings&, ClaFi::Graphics::Canvas&, const ClaFi::FloatRect&, double seconds);
-    ClaFi::Graphics::Bitmap* drawFrame(Settings&, ClaFi::Graphics::Canvas&,
+    void drawScene(ClaFi::PathArt::Scene&, ClaFi::Graphics::Canvas&, const ClaFi::FloatRect&, double seconds);
+    ClaFi::Graphics::Bitmap* drawFrame(ClaFi::PathArt::Scene&, ClaFi::Graphics::Canvas&,
         ClaFi::IntSize, double seconds);
 }

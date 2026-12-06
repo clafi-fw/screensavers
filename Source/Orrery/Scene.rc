@@ -1,5 +1,5 @@
 #define SCENE_NAME "Orrery"
 #define SCENE_TAG_PREFIX "orrery-v"
-#define SCENE_DESCRIPTION L"Planets and an asteroid belt orbit the Sun. Nothing explodes, nobody wanders off\x2014just a peaceful cosmic spin."
+#define SCENE_DESCRIPTION L"Planets and an asteroid belt orbit the Sun. Nothing explodes, nobody wanders off \x2013 just a peaceful cosmic spin."
 #define SCENE_REPEAT "The scene repeats every 4 minutes."
 #include "../Y-Shared/Saver.rc2"

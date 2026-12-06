@@ -10,6 +10,14 @@
     <ClaFiNoDiagnostic>true</ClaFiNoDiagnostic>
   </PropertyGroup>
   <ItemGroup>
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\GraphicsDetection.cppm" />
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\GraphicsDetection.cpp">
+      <ObjectFileName>$(IntDir)GraphicsDetection.implementation.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\PlaybackClock.cppm" />
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\PlaybackClock.cpp">
+      <ObjectFileName>$(IntDir)PlaybackClock.implementation.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\SceneViewPanel.cppm" />
     <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cppm" />
     <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cpp">
