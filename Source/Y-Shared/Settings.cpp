@@ -2,6 +2,7 @@
 #define NOMINMAX
 #include <windows.h>
 #include "Settings.h"
+#include "Screens.h"
 
 import ClaFi.Controls.SceneOptions;
 import ClaFi.Dom.Formats.ClaFi;
@@ -13,11 +14,6 @@ namespace ClaFiScreensavers
 
     namespace
     {
-        int supportedFrameLimit(int limit)
-        {
-            return std::ranges::find(k_frameLimits, limit) != k_frameLimits.end() ? limit : 0;
-        }
-
         std::wstring registryKey(std::wstring_view scene, bool legacy)
         {
             return std::wstring{ legacy ? L"Software\\MillScene Screensavers\\" : L"Software\\ClaFi Screensavers\\" }
@@ -50,7 +46,8 @@ namespace ClaFiScreensavers
                 Dom::Dt::Value{ L"Lightning", std::wstring{ L"Theme default" } }
             },
             Dom::Dt::Section{ L"View", std::move(saver.viewSchema) },
-            Dom::Dt::Section{ L"Screens", Dom::Dt::Value{ L"ShowOn", std::wstring{} } }
+            Dom::Dt::Section{ L"Screens", Dom::Dt::Value{ L"ShowOn", std::wstring{} },
+                Dom::Dt::Value{ L"AutoFrameRate", false } }
         };
     }
 
@@ -86,7 +83,7 @@ namespace ClaFiScreensavers
         for (const int percent : AppContext::k_renderScalePercents)
             if (scaleLabel.get() == std::format(L"{}%", percent))
                 scale = percent;
-        for (const int fps : k_frameLimits)
+        for (const int fps : { 15, 30, 60, 120 })
             if (limitLabel.get() == std::format(L"{} fps", fps))
                 limit = fps;
 
@@ -101,7 +98,7 @@ namespace ClaFiScreensavers
             scale = 50;
         app.context().backendChoice()->set(gpu ? BackendChoice::Gpu : BackendChoice::Cpu);
         app.context().renderScale()->set(scale);
-        app.context().frameLimit()->set(static_cast<double>(supportedFrameLimit(limit)));
+        app.context().frameLimit()->set(static_cast<double>(limit));
     }
 
     Settings::Settings(WindowApplicationBase& app, std::unique_ptr<PathArt::Scene> value)
@@ -109,7 +106,9 @@ namespace ClaFiScreensavers
     {
         if (!std::filesystem::exists(app.config().path()))
             importRegistrySettings(app, scene->name());
-        selectedScreen = (app.config().childSection(L"Screens") / L"ShowOn").get<std::wstring>();
+        auto& screens = app.config().childSection(L"Screens");
+        selectedScreen = (screens / L"ShowOn").get<std::wstring>();
+        setFrameLimit((screens / L"AutoFrameRate").get<bool>() ? 0.0 : app.context().playbackFrameRate());
         auto& views = app.config().childSection(L"View");
         if (views.child(scene->name()))
             scene->restoreView(views.childSection(scene->name()));
@@ -137,7 +136,9 @@ namespace ClaFiScreensavers
 
     void Settings::save()
     {
-        (m_app.config().childSection(L"Screens") / L"ShowOn").set(selectedScreen);
+        auto& screens = m_app.config().childSection(L"Screens");
+        (screens / L"ShowOn").set(selectedScreen);
+        (screens / L"AutoFrameRate").set(m_automaticFrameRate);
         auto& views = m_app.config().childSection(L"View");
         if (views.child(scene->name()))
             scene->storeView(views.childSection(scene->name()));
@@ -159,6 +160,20 @@ namespace ClaFiScreensavers
 
     double Settings::frameLimit() const
     {
-        return m_app.context().playbackFrameRate();
+        const double cap = m_app.context().playbackFrameRate();
+        return m_automaticFrameRate || !AppContext::validFrameRate(cap) ? m_displayFrameRate : cap;
+    }
+
+    void Settings::setFrameLimit(const double fps)
+    {
+        m_automaticFrameRate = !AppContext::validFrameRate(fps);
+        m_app.context().frameLimit()->set(m_automaticFrameRate ? m_displayFrameRate : fps);
+    }
+
+    void Settings::setPlaybackDisplay(const Screen* screen)
+    {
+        m_displayFrameRate = screen && AppContext::validFrameRate(screen->refreshHz) ? screen->refreshHz : k_fallbackFrameRate;
+        if (m_automaticFrameRate)
+            m_app.context().frameLimit()->set(m_displayFrameRate);
     }
 }

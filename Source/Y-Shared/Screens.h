@@ -13,12 +13,12 @@ namespace ClaFiScreensavers
         std::wstring model;
         ClaFi::IntRect bounds;
         bool primary{};
+        double refreshHz{};
         bool operator==(const Screen&) const = default;
     };
 
     using Screens = std::vector<Screen>;
     Screens connectedScreens();
-    void readMonitorModels(Screens&);
     const Screen* playbackScreen(const Screens&, std::wstring_view selected);
 
     // Both the settings dialog and full-screen playback follow Windows display broadcasts.

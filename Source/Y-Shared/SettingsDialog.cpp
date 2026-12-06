@@ -21,6 +21,7 @@ import ClaFi.Controls.TabStrip;
 import ClaFi.Controls.PageControl;
 import ClaFi.Controls.DialogTitle;
 import ClaFi.Controls.Label;
+import ClaFi.Controls.TextBox;
 import ClaFi.Controls.Button;
 import ClaFi.Controls.Divider;
 import ClaFi.Controls.Base.SplitButtonBase;
@@ -41,6 +42,7 @@ import ClaFi.Core.AppTheme_Metrics;
 import ClaFi.Core.System.Animation;
 import ClaFi.Core.System.Events;
 import ClaFi.Core.DomEngine;
+import ClaFi.Core.Dom_StdSerializers;
 
 namespace ClaFiScreensavers
 {
@@ -50,6 +52,78 @@ namespace ClaFiScreensavers
 
     void previewPlayback(Control& owner, Settings&);
     void detectPlaybackGraphics(Control& owner, Settings&);
+
+    class FrameRateField : public TextBox
+    {
+    public:
+        FrameRateField(const CreateParams& params, Settings& settings)
+            : TextBox{ params, UiElement::Field, WordWrap::No, VerticalTextAnchor::Center,
+                TooltipText{ L"Enter 1 to 2000 FPS. Clear the field to follow the playback display." } },
+              m_settings{ settings }
+        {
+            setFixedWidth(166.0f);
+            showRate();
+            onTextEdit([this](TextEditEvent&) {
+                const auto& value = text().plainText();
+                double fps{};
+                if (!value.empty())
+                {
+                    Dom::ScalarSerializer<double>::fromWString(value, fps);
+                    if (!AppContext::validFrameRate(fps))
+                        return;
+                }
+                const ScopedPushPop<bool> writing{ m_writing, true };
+                m_settings.setFrameLimit(fps);
+                if (value.empty())
+                    showAutoRate();
+            });
+            m_connection = ScopedEventConnection{ appContext().frameLimit()->connectEvent([this](Dom::ChangeEvent&) {
+                if (!m_writing)
+                    showRate();
+            }) };
+        }
+    protected:
+        DrawTextResult drawText(PaintEvent& event, const FloatRect& bounds, const Text& value) override
+        {
+            if (value.plainText().empty())
+                textEngine().drawText(event.controlContext(), bounds, m_autoText, textAnchor(), nullptr, wordWrap(), textFormat());
+            return TextBox::drawText(event, bounds, value);
+        }
+        void focusChanged() override
+        {
+            TextBox::focusChanged();
+            if (!isFocused())
+                showRate();
+        }
+        void nestedKeyDown(KeyDownEvent& event) override
+        {
+            if (event.key == Keys::Return && event.modifiers.empty())
+            {
+                showRate();
+                event.handled = true;
+                return;
+            }
+            TextBox::nestedKeyDown(event);
+        }
+    private:
+        void showAutoRate()
+        {
+            const double hz = std::round(m_settings.displayFrameRate() * 1000.0) / 1000.0;
+            m_autoText = Text{ ColoredText{ InkGrade::Muted, std::format(L"Auto ({} FPS)", hz) } };
+            invalidate();
+        }
+        void showRate()
+        {
+            const auto value = m_settings.automaticFrameRate() ? std::wstring{} : std::format(L"{}", m_settings.frameLimit());
+            if (text().plainText() != value)
+                text() = Text{ value };
+            showAutoRate();
+        }
+        Settings& m_settings;
+        Text m_autoText;
+        bool m_writing{};
+        ScopedEventConnection m_connection;
+    };
 
     class PreviewHint : public LabelWithTextLayout
     {
@@ -248,7 +322,6 @@ namespace ClaFiScreensavers
         void refresh()
         {
             auto screens = connectedScreens();
-            readMonitorModels(screens);
             if (screens == m_screens && !m_choices.controls().empty())
                 return;
             m_screens = std::move(screens);
@@ -287,7 +360,9 @@ namespace ClaFiScreensavers
         }
         void updateSelection()
         {
-            m_preview.setScreen(playbackScreen(m_screens, m_settings.selectedScreen));
+            const Screen* screen = playbackScreen(m_screens, m_settings.selectedScreen);
+            m_settings.setPlaybackDisplay(screen);
+            m_preview.setScreen(screen);
             m_choices.invalidateChildrenStates();
             m_map.invalidate();
         }
@@ -399,8 +474,12 @@ namespace ClaFiScreensavers
                 const ScopedPushPop<bool> detecting{ m_detecting, true };
                 detectPlaybackGraphics(request.sender(), m_settings);
             }) };
-        addPage(L"Graphics").add<GraphicsSettings>(GraphicsPreferences{ appContext().backendChoice(),
-            appContext().renderScale(), appContext().frameLimit() });
+        auto& graphics = addPage(L"Graphics");
+        auto& frameRow = graphics.add<StackPanel>(Orientation::Horizontal, Spacing{ 3 });
+        frameRow.add<Label>(L"Max frame rate (FPS):", TextFormat{ InkGrade::Strong }, VerticalTextAnchor::Center);
+        frameRow.add<FrameRateField>(settings);
+        graphics.add<Divider>();
+        graphics.add<GraphicsSettings>(GraphicsPreferences{ appContext().backendChoice(), appContext().renderScale() });
         auto& screens = addPage(L"Screens").add<ScreenSettings>(settings, preview);
         m_screenWatcher.emplace(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
             [&screens] { screens.refresh(); });

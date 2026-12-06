@@ -9,7 +9,8 @@ import ClaFi.PathArt.Types;
 
 namespace ClaFiScreensavers
 {
-    inline constexpr std::array k_frameLimits{ 0, 15, 30, 60, 120 };
+    struct Screen;
+    inline constexpr double k_fallbackFrameRate = 60.0;
 
     class Settings
     {
@@ -22,10 +23,17 @@ namespace ClaFiScreensavers
         void save();
         ClaFi::PathArt::SceneTime timeAt(double seconds) const;
         double frameLimit() const;
+        void setFrameLimit(double fps);
+        void setPlaybackDisplay(const Screen*);
+        bool automaticFrameRate() const { return m_automaticFrameRate; }
+        double displayFrameRate() const { return m_displayFrameRate; }
 
         std::unique_ptr<ClaFi::PathArt::Scene> scene;
         std::size_t theme{};
         ClaFi::PathArt::SceneWeather weather{};
         std::wstring selectedScreen; // Empty selects Mirror.
+    private:
+        bool m_automaticFrameRate{};
+        double m_displayFrameRate{ k_fallbackFrameRate };
     };
 }

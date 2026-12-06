@@ -154,33 +154,29 @@ namespace
 
         void setScreen(const Screen* screen)
         {
+            m_settings.setPlaybackDisplay(screen);
+            m_interval = TimerTicks{ static_cast<LONGLONG>(std::ceil(10'000'000.0 / m_settings.frameLimit())) };
             m_screenSize = screen ? screen->bounds.dimensions() : IntSize{};
             invalidate();
         }
 
         void start()
         {
-            const double fps = m_settings.frameLimit();
             m_window = handle();
             if (!SetWindowSubclass(m_window, frameMessage, 1, reinterpret_cast<DWORD_PTR>(this)))
                 throw std::runtime_error("Could not start screen saver playback.");
             if (m_parent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
                 throw std::system_error(GetLastError(), std::system_category(), "Could not start the preview size timer");
-            if (fps)
-            {
-                m_interval = TimerTicks{ static_cast<LONGLONG>(std::ceil(10'000'000.0 / fps)) };
-                m_deadline = Clock::now();
-                m_timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
-                    TIMER_MODIFY_STATE | SYNCHRONIZE);
-                if (!m_timer && GetLastError() == ERROR_INVALID_PARAMETER)
-                    m_timer = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_MODIFY_STATE | SYNCHRONIZE);
-                if (!m_timer)
-                    throw std::system_error(GetLastError(), std::system_category(), "Could not create the frame timer");
-                m_frameWait = CreateThreadpoolWait(frameReady, this, nullptr);
-                if (!m_frameWait || !scheduleFrame())
-                    throw std::system_error(GetLastError(), std::system_category(), "Could not start the frame timer");
-            }
-            m_unlimited = !fps;
+            m_deadline = Clock::now();
+            m_timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
+                TIMER_MODIFY_STATE | SYNCHRONIZE);
+            if (!m_timer && GetLastError() == ERROR_INVALID_PARAMETER)
+                m_timer = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_MODIFY_STATE | SYNCHRONIZE);
+            if (!m_timer)
+                throw std::system_error(GetLastError(), std::system_category(), "Could not create the frame timer");
+            m_frameWait = CreateThreadpoolWait(frameReady, this, nullptr);
+            if (!m_frameWait || !scheduleFrame())
+                throw std::system_error(GetLastError(), std::system_category(), "Could not start the frame timer");
             nextFrame();
             if (m_updates)
             {
@@ -258,18 +254,7 @@ namespace
                     PostMessageW(window, WM_CLOSE, 0, 0);
                 return result;
             }
-            if (message != WM_PAINT || !playback.m_unlimited || !playback.m_screenSize.x)
-                return DefSubclassProc(window, message, wParam, lParam);
-            const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
-            // Windows dispatches input ahead of WM_PAINT. Unlimited playback asks for the
-            // next frame here so both input and the compositor can set the pace.
-            playback.nextFrame();
-            InvalidateRect(window, nullptr, FALSE);
-            // Continuous WM_PAINT outranks WM_TIMER. Queue a due timer so the message loop
-            // can deliver the update check's reply between frames.
-            MSG timer;
-            PeekMessageW(&timer, nullptr, WM_TIMER, WM_TIMER, PM_NOREMOVE);
-            return result;
+            return DefSubclassProc(window, message, wParam, lParam);
         }
 
         HWND handle() const
@@ -379,7 +364,6 @@ namespace
         std::atomic_bool m_frameDue{};
         TimerTicks m_interval{};
         Clock::time_point m_deadline{};
-        bool m_unlimited{};
     };
 
     struct PlaybackInput
@@ -559,14 +543,11 @@ namespace
         };
         const auto refresh = [&] {
             Screens connected = connectedScreens();
-            if (screens != connected)
-            {
-                const Screen* sceneScreen = playbackScreen(connected, settings.selectedScreen);
-                form.setScreen(sceneScreen);
-                if (form.isFullscreen())
-                    placeOutputs(connected, sceneScreen);
-                screens = std::move(connected);
-            }
+            const Screen* sceneScreen = playbackScreen(connected, settings.selectedScreen);
+            form.setScreen(sceneScreen);
+            if (screens != connected && form.isFullscreen())
+                placeOutputs(connected, sceneScreen);
+            screens = std::move(connected);
         };
         ScreenWatcher watch{window, refresh};
         // Showing and entering fullscreen can both paint synchronously.
@@ -639,6 +620,8 @@ namespace ClaFiScreensavers
             for (const auto& output : outputs)
                 ShowWindow(output->window, SW_SHOWNOACTIVATE);
         });
+        if (settings.automaticFrameRate())
+            settings.setFrameLimit(0.0);
     }
 
     void previewPlayback(ClaFi::Control& owner, Settings& settings)
