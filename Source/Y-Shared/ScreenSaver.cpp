@@ -265,6 +265,10 @@ namespace
             // next frame here so both input and the compositor can set the pace.
             playback.nextFrame();
             InvalidateRect(window, nullptr, FALSE);
+            // Continuous WM_PAINT outranks WM_TIMER. Queue a due timer so the message loop
+            // can deliver the update check's reply between frames.
+            MSG timer;
+            PeekMessageW(&timer, nullptr, WM_TIMER, WM_TIMER, PM_NOREMOVE);
             return result;
         }
 
