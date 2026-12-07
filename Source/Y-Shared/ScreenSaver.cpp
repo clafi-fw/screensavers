@@ -620,8 +620,6 @@ namespace ClaFiScreensavers
             for (const auto& output : outputs)
                 ShowWindow(output->window, SW_SHOWNOACTIVATE);
         });
-        if (settings.automaticFrameRate())
-            settings.setFrameLimit(0.0);
     }
 
     void previewPlayback(ClaFi::Control& owner, Settings& settings)

@@ -108,7 +108,12 @@ namespace ClaFiScreensavers
             importRegistrySettings(app, scene->name());
         auto& screens = app.config().childSection(L"Screens");
         selectedScreen = (screens / L"ShowOn").get<std::wstring>();
-        setFrameLimit((screens / L"AutoFrameRate").get<bool>() ? 0.0 : app.context().playbackFrameRate());
+        auto& automatic = screens / L"AutoFrameRate";
+        if (automatic.get<bool>())
+        {
+            app.context().frameLimit()->set(0.0);
+            automatic.set(false);
+        }
         auto& views = app.config().childSection(L"View");
         if (views.child(scene->name()))
             scene->restoreView(views.childSection(scene->name()));
@@ -138,7 +143,6 @@ namespace ClaFiScreensavers
     {
         auto& screens = m_app.config().childSection(L"Screens");
         (screens / L"ShowOn").set(selectedScreen);
-        (screens / L"AutoFrameRate").set(m_automaticFrameRate);
         auto& views = m_app.config().childSection(L"View");
         if (views.child(scene->name()))
             scene->storeView(views.childSection(scene->name()));
@@ -160,20 +164,11 @@ namespace ClaFiScreensavers
 
     double Settings::frameLimit() const
     {
-        const double cap = m_app.context().playbackFrameRate();
-        return m_automaticFrameRate || !AppContext::validFrameRate(cap) ? m_displayFrameRate : cap;
-    }
-
-    void Settings::setFrameLimit(const double fps)
-    {
-        m_automaticFrameRate = !AppContext::validFrameRate(fps);
-        m_app.context().frameLimit()->set(m_automaticFrameRate ? m_displayFrameRate : fps);
+        return m_app.context().playbackFrameRate();
     }
 
     void Settings::setPlaybackDisplay(const Screen* screen)
     {
-        m_displayFrameRate = screen && AppContext::validFrameRate(screen->refreshHz) ? screen->refreshHz : k_fallbackFrameRate;
-        if (m_automaticFrameRate)
-            m_app.context().frameLimit()->set(m_displayFrameRate);
+        m_app.context().setPlaybackDisplayRate(screen ? screen->refreshHz : 0.0);
     }
 }
