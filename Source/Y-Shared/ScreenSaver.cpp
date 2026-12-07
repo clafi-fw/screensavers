@@ -646,6 +646,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
             .name = Text{ name }, .publisher = L"ClaFi Screensavers",
             .description = sceneDescription(instance, saver.credit),
             .version = version,
+            .site = L"https://clafi.dev/screensavers/",
             .updates = source,
             .defaultTheme = { L"Default", ClaFiApps::starterTheme() }, .offersRenderScale = true,
             .defaults = { .backend = BackendChoice::Cpu, .renderScalePercent = 50, .frameLimit = 0 },
