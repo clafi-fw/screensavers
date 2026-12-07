@@ -169,6 +169,7 @@ namespace ClaFiScreensavers
 
     void Settings::setPlaybackDisplay(const Screen* screen)
     {
+        m_app.context().setPlaybackDisplaySize(screen ? screen->bounds.dimensions() : IntSize{});
         m_app.context().setPlaybackDisplayRate(screen ? screen->refreshHz : 0.0);
     }
 }
