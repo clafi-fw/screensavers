@@ -379,7 +379,7 @@ namespace ClaFiScreensavers
                 hint << gesture.name << L" " << gesture.effect << L". ";
             scenePage.add<PreviewHint>(std::move(hint));
         }
-        scenePage.add<Divider>();
+        Divider& previewDivider = scenePage.add<Divider>();
         m_options = &scenePage.add<SceneOptions>(*settings.scene, SceneOptionBindings{
             .theme = settings.theme, .weather = settings.weather,
             .setTheme = [&settings](std::size_t index, SceneOptionEdit edit) {
@@ -400,6 +400,9 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
+        const auto children = m_options->controls();
+        if (!children.empty() && dynamic_cast<Divider*>(children.front().get()))
+            previewDivider.setVisible(false);
         m_detectionConnection = ScopedEventConnection{ appContext().events().connect<DetectGraphicsSettingsEvent>(
             [this](DetectGraphicsSettingsEvent& request) {
                 if (m_detecting)
