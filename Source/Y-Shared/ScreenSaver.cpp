@@ -297,7 +297,7 @@ namespace
                     return;
                 bounds = bounds.fitRect(static_cast<float>(m_screenSize.x), static_cast<float>(m_screenSize.y));
             }
-            const double seconds = std::chrono::duration<double>(Clock::now() - m_start).count();
+            const double seconds = m_startingSeconds + std::chrono::duration<double>(Clock::now() - m_start).count();
             const bool gpu = canvas.backend()->type() != Graphics::BackendType::Cpu;
             if (gpu && !canvas.backend()->getNativeRenderTarget())
             {
@@ -357,6 +357,7 @@ namespace
         IntSize m_previewSize{};
         IntSize m_screenSize{};
         std::unique_ptr<Graphics::Canvas> m_scaled;
+        const double m_startingSeconds{ m_settings.scene->playbackSeconds() };
         Clock::time_point m_start{ Clock::now() };
         HANDLE m_timer{};
         PTP_WAIT m_frameWait{};
@@ -653,8 +654,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
             .checkForUpdatesAtStartup = false
         };
         Win32Application app{ { instance }, properties, Settings::schema(saver) };
-        // Suppress the framework's exit save. A preview can outlive a settings dialog,
-        // and only the dialog's OK button commits changes.
+        // Only the settings dialog commits preferences. Playback writes its own position file.
         app.context().setConfigFolderExists(false);
         Settings settings{ app, saver.create() };
         if (launch->mode == Mode::Preview)
@@ -662,7 +662,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR command, int)
 
         if (launch->mode == Mode::Settings)
             return runSettings(app, settings, launch->parent);
-        return runPlayback(app.context(), settings, nullptr, nullptr, &app.context().updateCheck());
+        const int result = runPlayback(app.context(), settings, nullptr, nullptr, &app.context().updateCheck());
+        settings.savePlaybackTime();
+        return result;
     }
     catch (const std::exception& error)
     {

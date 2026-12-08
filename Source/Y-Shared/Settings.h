@@ -15,11 +15,14 @@ namespace ClaFiScreensavers
     {
     private:
         ClaFi::WindowApplicationBase& m_app;
+        std::wstring m_settingsRevision;
+        void restorePlaybackTime();
     public:
         Settings(ClaFi::WindowApplicationBase&, std::unique_ptr<ClaFi::PathArt::Scene>);
         Settings(const Settings&) = delete;
         static ClaFi::Dom::Dt::Section schema(SaverScene&);
         void save();
+        void savePlaybackTime() const;
         ClaFi::PathArt::SceneTime timeAt(double seconds) const;
         double frameLimit() const;
         void setPlaybackDisplay(const Screen*);

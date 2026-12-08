@@ -14,6 +14,41 @@ namespace ClaFiScreensavers
 
     namespace
     {
+        struct PlaybackWriteLock
+        {
+            explicit PlaybackWriteLock(std::wstring_view scene)
+            {
+                const std::wstring name = std::format(L"Local\\ClaFi Screensavers Playback {}", scene);
+                handle = CreateMutexW(nullptr, FALSE, name.c_str());
+                if (!handle)
+                    throw std::system_error(GetLastError(), std::system_category(), "Could not open playback lock");
+                const DWORD result = WaitForSingleObject(handle, INFINITE);
+                if (result == WAIT_FAILED)
+                {
+                    const DWORD error = GetLastError();
+                    CloseHandle(handle);
+                    throw std::system_error(error, std::system_category(), "Could not lock playback position");
+                }
+            }
+
+            ~PlaybackWriteLock()
+            {
+                ReleaseMutex(handle);
+                CloseHandle(handle);
+            }
+
+            PlaybackWriteLock(const PlaybackWriteLock&) = delete;
+            PlaybackWriteLock& operator=(const PlaybackWriteLock&) = delete;
+            HANDLE handle{};
+        };
+
+        std::wstring settingsRevision(const std::filesystem::path& path)
+        {
+            std::error_code error;
+            const auto time = std::filesystem::last_write_time(path, error);
+            return error ? L"" : std::to_wstring(time.time_since_epoch().count());
+        }
+
         std::wstring registryKey(std::wstring_view scene, bool legacy)
         {
             return std::wstring{ legacy ? L"Software\\MillScene Screensavers\\" : L"Software\\ClaFi Screensavers\\" }
@@ -104,6 +139,7 @@ namespace ClaFiScreensavers
     Settings::Settings(WindowApplicationBase& app, std::unique_ptr<PathArt::Scene> value)
         : m_app{ app }, scene{ std::move(value) }
     {
+        m_settingsRevision = settingsRevision(app.config().path());
         if (!std::filesystem::exists(app.config().path()))
             importRegistrySettings(app, scene->name());
         auto& screens = app.config().childSection(L"Screens");
@@ -116,7 +152,9 @@ namespace ClaFiScreensavers
         }
         auto& views = app.config().childSection(L"View");
         if (views.child(scene->name()))
-            scene->restoreView(views.childSection(scene->name()));
+            scene->restorePlayback(views.childSection(scene->name()));
+        if (scene->offersPlaybackResume() && scene->resumePlayback())
+            restorePlaybackTime();
         auto& appearance = app.config().childSection(L"Scene");
         if (scene->offersThemes())
         {
@@ -145,7 +183,7 @@ namespace ClaFiScreensavers
         (screens / L"ShowOn").set(selectedScreen);
         auto& views = m_app.config().childSection(L"View");
         if (views.child(scene->name()))
-            scene->storeView(views.childSection(scene->name()));
+            scene->storePlayback(views.childSection(scene->name()));
 
         if (scene->offersThemes())
         {
@@ -155,6 +193,46 @@ namespace ClaFiScreensavers
             (appearance / L"Lightning").set(std::wstring{ !weather.lightning ? L"Theme default" : *weather.lightning ? L"On" : L"Off" });
         }
         m_app.config().saveOrThrow();
+    }
+
+    void Settings::restorePlaybackTime()
+    {
+        Dom::Section record;
+        auto& revision = record.addValue(L"SettingsRevision", std::wstring{});
+        auto& seconds = record.addValue(L"PlaybackSeconds", -1.0);
+        const auto path = m_app.config().path().parent_path() / L"Playback.cfg";
+        std::error_code error;
+        if (Dom::FileFormat::ClaFi{}.loadSectionFromFile(record, path, error)
+            && revision.get() == m_settingsRevision && std::isfinite(seconds.get()) && seconds.get() >= 0.0)
+            scene->setPlaybackSeconds(seconds.get());
+    }
+
+    void Settings::savePlaybackTime() const
+    {
+        if (!scene->offersPlaybackResume() || !scene->resumePlayback())
+            return;
+        const PlaybackWriteLock lock{ scene->name() };
+        const auto configPath = m_app.config().path();
+        if (settingsRevision(configPath) != m_settingsRevision)
+            return;
+
+        Dom::Section record;
+        record.addValue(L"SettingsRevision", m_settingsRevision);
+        record.addValue(L"PlaybackSeconds", scene->playbackSeconds());
+        const auto path = configPath.parent_path() / L"Playback.cfg";
+        const auto temporary = configPath.parent_path() / std::format(L"Playback.{}.tmp", GetCurrentProcessId());
+        try
+        {
+            std::filesystem::create_directories(path.parent_path());
+            Dom::FileFormat::ClaFi{}.saveSectionToFileOrThrow(record, temporary);
+            std::filesystem::rename(temporary, path);
+        }
+        catch (const std::system_error&)
+        {
+            std::error_code ignored;
+            std::filesystem::remove(temporary, ignored);
+            throw;
+        }
     }
 
     PathArt::SceneTime Settings::timeAt(const double seconds) const

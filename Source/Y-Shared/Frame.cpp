@@ -8,7 +8,7 @@ namespace ClaFiScreensavers
     {
         scene.prepare({ bounds, canvas.transform(), canvas.backend()->type() });
         scene.animationTick();
-        scene.draw(canvas, bounds, scene.timeAt(seconds));
+        scene.drawPlayback(canvas, bounds, scene.timeAt(seconds));
     }
 
     Graphics::Bitmap* drawFrame(PathArt::Scene& scene, Graphics::Canvas& canvas,
