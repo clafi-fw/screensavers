@@ -49,6 +49,12 @@
   }
 
   const cards = [...document.querySelectorAll(".scene[id]")];
+  const fallbackSizes = new Map([...document.querySelectorAll(".file-size")].map(label => [label, label.textContent]));
+  const demo = document.querySelector("[data-millscene]");
+  const demoVersion = demo.href.split("-v").pop();
+  let sceneReleases = {};
+  let demoRelease;
+  let megabytes;
   const projects = new Set(cards.map(card => card.id));
   projects.add("pack");
   function archiveName(project, tag) {
@@ -56,7 +62,7 @@
   }
 
   function fileSize(bytes) {
-    return `${(bytes / 1_000_000).toFixed(2)} MB`;
+    return `${megabytes.format(bytes / 1_000_000)} MB`;
   }
 
   function updateDownload(link, sizeLabel, file) {
@@ -64,38 +70,58 @@
     sizeLabel.textContent = fileSize(file.size);
   }
 
-  // The links in the HTML remain usable if either repository is unavailable.
-  latestReleases("screensavers", projects, archiveName).then(releases => {
+  function renderSceneDownloads() {
+    const releaseLabel = screensaverTranslations[document.documentElement.lang].releaseLabel;
     for (const card of cards) {
-      const release = releases[card.id];
-      if (!release)
-        continue;
-      updateDownload(card.querySelector(".download"), card.querySelector(".file-size"), release.files[0]);
+      const release = sceneReleases[card.id];
       const notes = card.querySelector(".release");
-      notes.href = release.page;
-      notes.textContent = `v${release.version}`;
-      notes.setAttribute("aria-label", `${card.querySelector("h3").textContent} release ${release.version}`);
+      if (release) {
+        updateDownload(card.querySelector(".download"), card.querySelector(".file-size"), release.files[0]);
+        notes.href = release.page;
+        notes.textContent = `v${release.version}`;
+      }
+      const name = card.querySelector("h3").textContent;
+      notes.setAttribute("aria-label", releaseLabel.replace("{name}", name).replace("{version}", notes.textContent.slice(1)));
     }
-    if (releases.pack) {
+    if (sceneReleases.pack) {
       for (const link of document.querySelectorAll("[data-pack-download]"))
-        updateDownload(link, link.querySelector(".file-size"), releases.pack.files[0]);
-      document.querySelector("[data-pack-release]").href = releases.pack.page;
+        updateDownload(link, link.querySelector(".file-size"), sceneReleases.pack.files[0]);
+      document.querySelector("[data-pack-release]").href = sceneReleases.pack.page;
     }
-  }).catch(() => { });
+  }
 
-  latestReleases("cpp", new Set(["MillScene"])).then(releases => {
-    const link = document.querySelector("[data-millscene]");
-    const linkedVersion = link.href.split("-v").pop();
-    const release = releases.MillScene;
-    if (!release || versions.compare(release.version, linkedVersion) < 0)
+  function renderDemoDownload() {
+    if (!demoRelease || versions.compare(demoRelease.version, demoVersion) < 0)
       return;
-    link.href = release.page;
+    demo.href = demoRelease.page;
     const sizes = [];
     for (const [platform, suffix] of [["Windows", "-windows-x64.zip"], ["Linux", "-linux-x86_64.tar.gz"]]) {
-      const file = release.files.find(asset => asset.name.endsWith(suffix));
+      const file = demoRelease.files.find(asset => asset.name.endsWith(suffix));
       if (file)
         sizes.push(`${platform} ${fileSize(file.size)}`);
     }
     document.getElementById("millscene-sizes").textContent = sizes.join(" · ");
+  }
+
+  function localizeDownloads() {
+    megabytes = new Intl.NumberFormat(document.documentElement.lang, {
+      minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false,
+    });
+    for (const [label, english] of fallbackSizes)
+      label.textContent = english.replace(/(\d+\.\d+) MB/g, (_, size) => `${megabytes.format(Number(size))} MB`);
+    renderSceneDownloads();
+    renderDemoDownload();
+  }
+  document.addEventListener("gallerylanguagechange", localizeDownloads);
+  localizeDownloads();
+
+  // The links in the HTML remain usable if either repository is unavailable.
+  latestReleases("screensavers", projects, archiveName).then(releases => {
+    sceneReleases = releases;
+    renderSceneDownloads();
+  }).catch(() => { });
+  latestReleases("cpp", new Set(["MillScene"])).then(releases => {
+    demoRelease = releases.MillScene;
+    renderDemoDownload();
   }).catch(() => { });
 })();

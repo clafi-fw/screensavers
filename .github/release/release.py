@@ -98,17 +98,17 @@ def gallery(catalog):
         heading = f"<h3>{name}</h3>"
         if scene.slug in ("chase", "mill"):
             heading = (f'<div class="scene-heading">{heading} '
-                       '<a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>')
+                       '<a href="#themes"><span data-i18n="withThemes">with themes</span><sup aria-hidden="true">*</sup></a></div>')
         description = f"{scene.description} {scene.note}" if scene.note else scene.description
         alt = escape(THUMBNAIL_ALT[scene.slug])
         cards.append(f'''        <article class="scene" id="{scene.slug}">
           <div class="scene-media" data-preview="{preview}">
-            <img src="{image}" alt="{alt}" width="1280" height="720" loading="lazy">
+            <img src="{image}" alt="{alt}" data-i18n-alt="alt.{scene.slug}" width="1280" height="720" loading="lazy">
           </div>
           {heading}
-          <p>{escape(description)}</p>
+          <p data-i18n="scene.{scene.slug}">{escape(description)}</p>
           <div class="actions">
-            <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64" aria-describedby="{scene.slug}-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="{RELEASES}/download/{scene.tag}/{scene.archive}" aria-label="Download {name} for Windows x64" aria-describedby="{scene.slug}-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="{scene.slug}-size">{size}</small>
             <a class="release" href="{RELEASES}/tag/{scene.tag}" aria-label="{name} release {scene.version}">v{scene.version}</a>
           </div>

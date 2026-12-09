@@ -4,241 +4,282 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17253b">
-  <meta name="description" content="Explore twelve animated Windows screensavers by ClaFi. See each scene and download your favorites individually.">
-  <title>ClaFi Screensavers</title>
+  <meta name="description" content="Explore twelve animated Windows screensavers by ClaFi. See each scene and download your favorites individually." data-i18n-content="metaDescription">
+  <title data-i18n="pageTitle">ClaFi Screensavers</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
-  <link rel="stylesheet" href="style.css?v=5e4b2c2ccf">
-  <script src="releases.js?v=1ebc78b0e7" defer></script>
+  <link rel="stylesheet" href="style.css?v=86622b3e8a">
+  <script src="translations.js?v=f19326e6b9" defer></script>
+  <script src="language.js?v=648ebb317a" defer></script>
+  <script src="releases.js?v=c79acd1ae7" defer></script>
   <script src="previews.js" defer></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="wordmark" href="./">ClaFi<span> Screensavers</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#collection">Collection</a>
-      <a href="#install">Install</a>
-      <a href="#sources">Sources</a>
+    <a class="wordmark" href="./">ClaFi<span data-i18n="wordmark"> Screensavers</span></a>
+    <nav aria-label="Main navigation" data-i18n-label="mainNavigation">
+      <a href="#collection" data-i18n="collection">Collection</a>
+      <a href="#install" data-i18n="install">Install</a>
+      <a href="#sources" data-i18n="sources">Sources</a>
       <a href="https://github.com/clafi-fw/screensavers">GitHub <span aria-hidden="true">↗</span></a>
+      <label class="language-picker" hidden>
+        <span data-i18n="language">Language</span>
+        <select id="gallery-language">
+          <option value="auto" data-i18n="automatic">Browser default</option>
+          <option value="en" lang="en">English</option>
+          <option value="pt-PT" lang="pt-PT">Português</option>
+          <option value="es" lang="es">Español</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+        </select>
+      </label>
     </nav>
   </header>
   <main>
     <section class="feature" aria-labelledby="title">
       <div class="intro">
-        <p class="platform">For Windows x64</p>
-        <h1 id="title">ClaFi<br>Screensavers</h1>
-        <p class="lead">Twelve animated scenes for your idle screen. Walk a wire above the city, drift through a jellyfish garden, or watch night fall from orbit.</p>
+        <p class="platform" data-i18n="platform">For Windows x64</p>
+        <h1 id="title">ClaFi<br><span data-i18n="heading">Screensavers</span></h1>
+        <p class="lead" data-i18n="lead">Twelve animated scenes for your idle screen. Walk a wire above the city, drift through a jellyfish garden, or watch night fall from orbit.</p>
         <div class="pack-links">
-          <a class="browse" data-pack-download href="https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip">Download all 12 <small class="file-size">17.35 MB</small> <span aria-hidden="true">↓</span></a>
+          <a class="browse" data-pack-download href="https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip"><span data-i18n="packDownload">Download all 12</span> <small class="file-size">17.35 MB</small> <span aria-hidden="true">↓</span></a>
           <div class="demo-link">
-            <a data-millscene aria-describedby="millscene-sizes" href="https://github.com/clafi-fw/cpp/releases/tag/MillScene-v0.1.4">To preview all 12 scenes in one app try MillScene <span aria-hidden="true">↗</span></a>
+            <a data-millscene aria-describedby="millscene-sizes" href="https://github.com/clafi-fw/cpp/releases/tag/MillScene-v0.1.4"><span data-i18n="millDemo">To preview all 12 scenes in one app try MillScene</span> <span aria-hidden="true">↗</span></a>
             <small class="file-size" id="millscene-sizes">Windows 2.28 MB · Linux 3.20 MB</small>
           </div>
         </div>
       </div>
       <figure class="featured-scene">
         <a href="#high-wire">
-          <img class="night-view" src="images/high-wire.jpg" alt="A tightrope walker crosses a moonlit avenue lined with illuminated windows." width="1280" height="720" fetchpriority="high">
-          <img class="sunset-view" src="images/high-wire-sunset.jpg" alt="The same walker balances on the wire above the avenue as the sun sets." width="1280" height="720">
+          <img class="night-view" src="images/high-wire.jpg" alt="A tightrope walker crosses a moonlit avenue lined with illuminated windows." data-i18n-alt="nightAlt" width="1280" height="720" fetchpriority="high">
+          <img class="sunset-view" src="images/high-wire-sunset.jpg" alt="The same walker balances on the wire above the avenue as the sun sets." data-i18n-alt="sunsetAlt" width="1280" height="720">
         </a>
         <figcaption>
           <a href="#high-wire">High Wire <span aria-hidden="true">↘</span></a>
-          <fieldset class="theme-picker" aria-label="High Wire screenshot theme">
-            <label><input type="radio" name="high-wire-theme" value="night" checked> Night</label>
-            <label><input type="radio" name="high-wire-theme" value="sunset"> Sunset</label>
+          <fieldset class="theme-picker" aria-label="High Wire screenshot theme" data-i18n-label="screenshotTheme">
+            <label><input type="radio" name="high-wire-theme" value="night" checked> <span data-i18n="night">Night</span></label>
+            <label><input type="radio" name="high-wire-theme" value="sunset"> <span data-i18n="sunset">Sunset</span></label>
           </fieldset>
         </figcaption>
       </figure>
     </section>
     <section class="collection" id="collection" aria-labelledby="collection-title">
-      <h2 id="collection-title">The collection</h2>
+      <h2 id="collection-title" data-i18n="collectionTitle">The collection</h2>
       <div class="grid">
 <!-- scenes -->
         <article class="scene" id="bot-talent">
           <div class="scene-media" data-preview="previews/bot-talent.mp4">
-            <img src="images/bot-talent.jpg" alt="A robot juggles colored balls beside a marionette on a red-curtained stage." width="1280" height="720" loading="lazy">
+            <img src="images/bot-talent.jpg" alt="A robot juggles colored balls beside a marionette on a red-curtained stage." data-i18n-alt="alt.bot-talent" width="1280" height="720" loading="lazy">
           </div>
           <h3>Bot Talent</h3>
-          <p>A talented android and his team perform a series of acts. Don&#x27;t tell me they don&#x27;t try hard.</p>
+          <p data-i18n="scene.bot-talent">A talented android and his team perform a series of acts. Don&#x27;t tell me they don&#x27;t try hard.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/bot-talent-v0.1.8/bot-talent-v0.1.8-windows-x64.zip" aria-label="Download Bot Talent for Windows x64" aria-describedby="bot-talent-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/bot-talent-v0.1.8/bot-talent-v0.1.8-windows-x64.zip" aria-label="Download Bot Talent for Windows x64" aria-describedby="bot-talent-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="bot-talent-size">1.47 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/bot-talent-v0.1.8" aria-label="Bot Talent release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="chase">
           <div class="scene-media" data-preview="previews/chase.mp4">
-            <img src="images/chase.jpg" alt="A gray wolf runs after a tan hare along a trail beneath blue mountains." width="1280" height="720" loading="lazy">
+            <img src="images/chase.jpg" alt="A gray wolf runs after a tan hare along a trail beneath blue mountains." data-i18n-alt="alt.chase" width="1280" height="720" loading="lazy">
           </div>
-          <div class="scene-heading"><h3>Chase</h3> <a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>
-          <p>A hungry but clumsy wolf chases a hare. Recommended for keeping your kid busy all day.</p>
+          <div class="scene-heading"><h3>Chase</h3> <a href="#themes"><span data-i18n="withThemes">with themes</span><sup aria-hidden="true">*</sup></a></div>
+          <p data-i18n="scene.chase">A hungry but clumsy wolf chases a hare. Recommended for keeping your kid busy all day.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/chase-v0.1.8/chase-v0.1.8-windows-x64.zip" aria-label="Download Chase for Windows x64" aria-describedby="chase-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/chase-v0.1.8/chase-v0.1.8-windows-x64.zip" aria-label="Download Chase for Windows x64" aria-describedby="chase-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="chase-size">1.43 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/chase-v0.1.8" aria-label="Chase release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="clockwork">
           <div class="scene-media" data-preview="previews/clockwork.mp4">
-            <img src="images/clockwork.jpg" alt="A brass pendulum hangs below interlocking gears, with a cobweb in the upper left corner." width="1280" height="720" loading="lazy">
+            <img src="images/clockwork.jpg" alt="A brass pendulum hangs below interlocking gears, with a cobweb in the upper left corner." data-i18n-alt="alt.clockwork" width="1280" height="720" loading="lazy">
           </div>
           <h3>Clockwork</h3>
-          <p>A pendulum drives a train of brass and copper gears. With an itsy-bitsy spider doing its own thing.</p>
+          <p data-i18n="scene.clockwork">A pendulum drives a train of brass and copper gears. With an itsy-bitsy spider doing its own thing.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/clockwork-v0.1.8/clockwork-v0.1.8-windows-x64.zip" aria-label="Download Clockwork for Windows x64" aria-describedby="clockwork-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/clockwork-v0.1.8/clockwork-v0.1.8-windows-x64.zip" aria-label="Download Clockwork for Windows x64" aria-describedby="clockwork-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="clockwork-size">1.40 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/clockwork-v0.1.8" aria-label="Clockwork release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="comet">
           <div class="scene-media" data-preview="previews/comet.mp4">
-            <img src="images/comet.jpg" alt="A bright comet leaves a golden trail above a dark mountain lake." width="1280" height="720" loading="lazy">
+            <img src="images/comet.jpg" alt="A bright comet leaves a golden trail above a dark mountain lake." data-i18n-alt="alt.comet" width="1280" height="720" loading="lazy">
           </div>
           <h3>Comet</h3>
-          <p>A comet crosses the sky and falls behind the range. Hopefully nobody was camping back there.</p>
+          <p data-i18n="scene.comet">A comet crosses the sky and falls behind the range. Hopefully nobody was camping back there.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/comet-v0.1.8/comet-v0.1.8-windows-x64.zip" aria-label="Download Comet for Windows x64" aria-describedby="comet-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/comet-v0.1.8/comet-v0.1.8-windows-x64.zip" aria-label="Download Comet for Windows x64" aria-describedby="comet-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="comet-size">1.43 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/comet-v0.1.8" aria-label="Comet release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="earth">
           <div class="scene-media" data-preview="previews/earth.mp4">
-            <img src="images/earth.jpg" alt="City lights trace the night side of Earth below a satellite." width="1280" height="720" loading="lazy">
+            <img src="images/earth.jpg" alt="City lights trace the night side of Earth below a satellite." data-i18n-alt="alt.earth" width="1280" height="720" loading="lazy">
           </div>
           <h3>Earth</h3>
-          <p>A satellite view of Earth where you’re in charge. Zoom in, set your own orbit, or play with the globe like a ball.</p>
+          <p data-i18n="scene.earth">A satellite view of Earth where you’re in charge. Zoom in, set your own orbit, or play with the globe like a ball.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/earth-v0.1.8/earth-v0.1.8-windows-x64.zip" aria-label="Download Earth for Windows x64" aria-describedby="earth-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/earth-v0.1.8/earth-v0.1.8-windows-x64.zip" aria-label="Download Earth for Windows x64" aria-describedby="earth-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="earth-size">1.62 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/earth-v0.1.8" aria-label="Earth release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="ghost">
           <div class="scene-media" data-preview="previews/ghost.mp4">
-            <img src="images/ghost.jpg" alt="A white ghost floats above gravestones and a glowing pumpkin under a full moon." width="1280" height="720" loading="lazy">
+            <img src="images/ghost.jpg" alt="A white ghost floats above gravestones and a glowing pumpkin under a full moon." data-i18n-alt="alt.ghost" width="1280" height="720" loading="lazy">
           </div>
           <h3>Ghost</h3>
-          <p>Chunky the ghost is trying to be more spooky than squishy. The wobble at the end of “BOO” still needed work.</p>
+          <p data-i18n="scene.ghost">Chunky the ghost is trying to be more spooky than squishy. The wobble at the end of “BOO” still needed work.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/ghost-v0.1.8/ghost-v0.1.8-windows-x64.zip" aria-label="Download Ghost for Windows x64" aria-describedby="ghost-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/ghost-v0.1.8/ghost-v0.1.8-windows-x64.zip" aria-label="Download Ghost for Windows x64" aria-describedby="ghost-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="ghost-size">1.41 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/ghost-v0.1.8" aria-label="Ghost release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="high-wire">
           <div class="scene-media" data-preview="previews/high-wire.mp4">
-            <img src="images/high-wire.jpg" alt="The wire walker crosses a moonlit city avenue." width="1280" height="720" loading="lazy">
+            <img src="images/high-wire.jpg" alt="The wire walker crosses a moonlit city avenue." data-i18n-alt="alt.high-wire" width="1280" height="720" loading="lazy">
           </div>
           <h3>High Wire</h3>
-          <p>Meet Grace – she decided to skip the crosswalk and take the scenic route.</p>
+          <p data-i18n="scene.high-wire">Meet Grace – she decided to skip the crosswalk and take the scenic route.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/high-wire-v0.1.9/high-wire-v0.1.9-windows-x64.zip" aria-label="Download High Wire for Windows x64" aria-describedby="high-wire-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/high-wire-v0.1.9/high-wire-v0.1.9-windows-x64.zip" aria-label="Download High Wire for Windows x64" aria-describedby="high-wire-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="high-wire-size">1.53 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/high-wire-v0.1.9" aria-label="High Wire release 0.1.9">v0.1.9</a>
           </div>
         </article>
         <article class="scene" id="jellyfish">
           <div class="scene-media" data-preview="previews/jellyfish.mp4">
-            <img src="images/jellyfish.jpg" alt="Pink and blue jellyfish float in shafts of light while a small blue one hovers by a spiral shell." width="1280" height="720" loading="lazy">
+            <img src="images/jellyfish.jpg" alt="Pink and blue jellyfish float in shafts of light while a small blue one hovers by a spiral shell." data-i18n-alt="alt.jellyfish" width="1280" height="720" loading="lazy">
           </div>
           <h3>Jellyfish</h3>
-          <p>A jellyfish family is out for a calm drift – until the youngest gets distracted.</p>
+          <p data-i18n="scene.jellyfish">A jellyfish family is out for a calm drift – until the youngest gets distracted.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/jellyfish-v0.1.8/jellyfish-v0.1.8-windows-x64.zip" aria-label="Download Jellyfish for Windows x64" aria-describedby="jellyfish-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/jellyfish-v0.1.8/jellyfish-v0.1.8-windows-x64.zip" aria-label="Download Jellyfish for Windows x64" aria-describedby="jellyfish-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="jellyfish-size">1.42 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/jellyfish-v0.1.8" aria-label="Jellyfish release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="lighthouse">
           <div class="scene-media" data-preview="previews/lighthouse.mp4">
-            <img src="images/lighthouse.jpg" alt="A red-and-white lighthouse shines from a rocky point above the moonlit sea." width="1280" height="720" loading="lazy">
+            <img src="images/lighthouse.jpg" alt="A red-and-white lighthouse shines from a rocky point above the moonlit sea." data-i18n-alt="alt.lighthouse" width="1280" height="720" loading="lazy">
           </div>
           <h3>Lighthouse</h3>
-          <p>The keeper steps out to catch a view – good thing they brought a lighthouse for lighting.</p>
+          <p data-i18n="scene.lighthouse">The keeper steps out to catch a view – good thing they brought a lighthouse for lighting.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/lighthouse-v0.1.8/lighthouse-v0.1.8-windows-x64.zip" aria-label="Download Lighthouse for Windows x64" aria-describedby="lighthouse-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/lighthouse-v0.1.8/lighthouse-v0.1.8-windows-x64.zip" aria-label="Download Lighthouse for Windows x64" aria-describedby="lighthouse-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="lighthouse-size">1.40 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/lighthouse-v0.1.8" aria-label="Lighthouse release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="mill">
           <div class="scene-media" data-preview="previews/mill.mp4">
-            <img src="images/mill.jpg" alt="A windmill stands beside a pond, with a black-and-white cow across the water." width="1280" height="720" loading="lazy">
+            <img src="images/mill.jpg" alt="A windmill stands beside a pond, with a black-and-white cow across the water." data-i18n-alt="alt.mill" width="1280" height="720" loading="lazy">
           </div>
-          <div class="scene-heading"><h3>Mill</h3> <a href="#themes">with themes<sup aria-hidden="true">*</sup></a></div>
-          <p>A peaceful valley with a turning windmill and casual meadow life. Just don&#x27;t ask what the creature behind the tree is planning for that cow.</p>
+          <div class="scene-heading"><h3>Mill</h3> <a href="#themes"><span data-i18n="withThemes">with themes</span><sup aria-hidden="true">*</sup></a></div>
+          <p data-i18n="scene.mill">A peaceful valley with a turning windmill and casual meadow life. Just don&#x27;t ask what the creature behind the tree is planning for that cow.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/mill-v0.1.8/mill-v0.1.8-windows-x64.zip" aria-label="Download Mill for Windows x64" aria-describedby="mill-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/mill-v0.1.8/mill-v0.1.8-windows-x64.zip" aria-label="Download Mill for Windows x64" aria-describedby="mill-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="mill-size">1.43 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/mill-v0.1.8" aria-label="Mill release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="orrery">
           <div class="scene-media" data-preview="previews/orrery.mp4">
-            <img src="images/orrery.jpg" alt="Planets and a belt of asteroids circle a glowing sun. A ringed planet sits at the lower left." width="1280" height="720" loading="lazy">
+            <img src="images/orrery.jpg" alt="Planets and a belt of asteroids circle a glowing sun. A ringed planet sits at the lower left." data-i18n-alt="alt.orrery" width="1280" height="720" loading="lazy">
           </div>
           <h3>Orrery</h3>
-          <p>Planets and an asteroid belt orbit the Sun. Nothing explodes, nobody wanders off – just a peaceful cosmic spin.</p>
+          <p data-i18n="scene.orrery">Planets and an asteroid belt orbit the Sun. Nothing explodes, nobody wanders off – just a peaceful cosmic spin.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/orrery-v0.1.8/orrery-v0.1.8-windows-x64.zip" aria-label="Download Orrery for Windows x64" aria-describedby="orrery-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/orrery-v0.1.8/orrery-v0.1.8-windows-x64.zip" aria-label="Download Orrery for Windows x64" aria-describedby="orrery-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="orrery-size">1.38 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/orrery-v0.1.8" aria-label="Orrery release 0.1.8">v0.1.8</a>
           </div>
         </article>
         <article class="scene" id="soft-hours">
           <div class="scene-media" data-preview="previews/soft-hours.mp4">
-            <img src="images/soft-hours.jpg" alt="Melting clocks drape over a bare branch and a ledge, with sunlit cliffs in the distance." width="1280" height="720" loading="lazy">
+            <img src="images/soft-hours.jpg" alt="Melting clocks drape over a bare branch and a ledge, with sunlit cliffs in the distance." data-i18n-alt="alt.soft-hours" width="1280" height="720" loading="lazy">
           </div>
           <h3>Soft Hours</h3>
-          <p>A surreal world where clocks melt and time loses all meaning – pretty much the whole point of a screensaver.</p>
+          <p data-i18n="scene.soft-hours">A surreal world where clocks melt and time loses all meaning – pretty much the whole point of a screensaver.</p>
           <div class="actions">
-            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/soft-hours-v0.1.8/soft-hours-v0.1.8-windows-x64.zip" aria-label="Download Soft Hours for Windows x64" aria-describedby="soft-hours-size">Download ZIP <span aria-hidden="true">↓</span></a>
+            <a class="download" href="https://github.com/clafi-fw/screensavers/releases/download/soft-hours-v0.1.8/soft-hours-v0.1.8-windows-x64.zip" aria-label="Download Soft Hours for Windows x64" aria-describedby="soft-hours-size"><span data-i18n="downloadZip">Download ZIP</span> <span aria-hidden="true">↓</span></a>
             <small class="file-size" id="soft-hours-size">1.43 MB</small>
             <a class="release" href="https://github.com/clafi-fw/screensavers/releases/tag/soft-hours-v0.1.8" aria-label="Soft Hours release 0.1.8">v0.1.8</a>
           </div>
         </article>
 <!-- /scenes -->
       </div>
-      <a class="browse" data-pack-download href="https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip">Download all 12 <small class="file-size">17.35 MB</small> <span aria-hidden="true">↓</span></a>
+      <a class="browse" data-pack-download href="https://github.com/clafi-fw/screensavers/releases/latest/download/ClaFi-Screensavers-windows-x64.zip"><span data-i18n="packDownload">Download all 12</span> <small class="file-size">17.35 MB</small> <span aria-hidden="true">↓</span></a>
     </section>
     <section class="guide" id="themes" aria-labelledby="themes-title" tabindex="-1">
       <div>
-        <h2 id="themes-title"><sup aria-hidden="true">*</sup>Themes and weather effects</h2>
-        <p>Chase and Mill let you choose a theme and set the weather separately. Keep the theme’s own effects or try a different combination, like falling petals on a winter night.</p>
+        <h2 id="themes-title"><sup aria-hidden="true">*</sup><span data-i18n="themesTitle">Themes and weather effects</span></h2>
+        <p data-i18n="themesText">Chase and Mill let you choose a theme and set the weather separately. Keep the theme’s own effects or try a different combination, like falling petals on a winter night.</p>
       </div>
       <div class="theme-gallery">
         <figure>
-          <img src="images/chase-cherry-blossom.jpg" alt="The wolf races after the hare through pink petals and blossoming trees." width="576" height="324" loading="lazy">
-          <figcaption>Chase · Cherry Blossom</figcaption>
+          <img src="images/chase-cherry-blossom.jpg" alt="The wolf races after the hare through pink petals and blossoming trees." data-i18n-alt="blossomAlt" width="576" height="324" loading="lazy">
+          <figcaption data-i18n="blossom">Chase · Cherry Blossom</figcaption>
         </figure>
         <figure>
-          <img src="images/chase-toxic-waste.jpg" alt="Green rain streaks across the dark hills as the hare leaves the wolf behind." width="576" height="324" loading="lazy">
-          <figcaption>Chase · Toxic Waste</figcaption>
+          <img src="images/chase-toxic-waste.jpg" alt="Green rain streaks across the dark hills as the hare leaves the wolf behind." data-i18n-alt="toxicAlt" width="576" height="324" loading="lazy">
+          <figcaption data-i18n="toxic">Chase · Toxic Waste</figcaption>
         </figure>
         <figure>
-          <img src="images/mill-warm-autumn.jpg" alt="Orange leaves blow across the millpond in the afternoon light." width="576" height="324" loading="lazy">
-          <figcaption>Mill · Warm Autumn</figcaption>
+          <img src="images/mill-warm-autumn.jpg" alt="Orange leaves blow across the millpond in the afternoon light." data-i18n-alt="autumnAlt" width="576" height="324" loading="lazy">
+          <figcaption data-i18n="autumn">Mill · Warm Autumn</figcaption>
         </figure>
         <figure>
-          <img src="images/mill-winter-night.jpg" alt="Snow falls around the moonlit mill and its glowing windows." width="576" height="324" loading="lazy">
-          <figcaption>Mill · Winter Night</figcaption>
+          <img src="images/mill-winter-night.jpg" alt="Snow falls around the moonlit mill and its glowing windows." data-i18n-alt="winterAlt" width="576" height="324" loading="lazy">
+          <figcaption data-i18n="winter">Mill · Winter Night</figcaption>
         </figure>
       </div>
     </section>
     <section class="guide" id="install" aria-labelledby="install-title">
-      <h2 id="install-title">Install a screensaver</h2>
-      <div>
+      <h2 id="install-title" data-i18n="installTitle">Install a screensaver</h2>
+      <div id="install-instructions">
         <p>Download an individual scene or the <a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">complete pack</a>. Extract the ZIP where you want to keep the files. The pack puts all twelve <code>.scr</code> files side by side in one <strong>ClaFi Screensavers</strong> folder.</p>
         <p>Right-click a <code>.scr</code> file and choose <strong>Test</strong> to watch it or <strong>Install</strong> to select it in Windows Screen Saver Settings. On Windows 11, these commands may appear under <strong>Show more options</strong>.</p>
         <p>When you first open an unsigned screensaver, Microsoft Defender SmartScreen may say “Windows protected your PC.” If you downloaded the file from the <a href="https://github.com/clafi-fw/screensavers/releases">official ClaFi releases</a> and trust it, select <strong>More info</strong>, then <strong>Run anyway</strong> if available.</p>
         <p>Open <strong>Settings → Information</strong> to check for updates to that scene. Downloads are built for 64-bit Windows on an AVX2-capable processor.</p>
       </div>
+      <template lang="pt-PT" data-for="install-instructions">
+        <p>Transfira uma cena ou o <a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">pacote completo</a>. Extraia o ZIP para a pasta onde quer guardar os ficheiros. O pacote reúne os doze ficheiros <code>.scr</code> numa pasta chamada <strong>ClaFi Screensavers</strong>.</p>
+        <p>Clique com o botão direito do rato num ficheiro <code>.scr</code> e escolha <strong>Testar</strong> para ver a cena ou <strong>Instalar</strong> para a selecionar nas definições de proteção de ecrã do Windows. No Windows 11, estas opções podem estar em <strong>Mostrar mais opções</strong>.</p>
+        <p>Ao abrir pela primeira vez uma proteção de ecrã sem assinatura digital, o Microsoft Defender SmartScreen pode indicar que o Windows protegeu o seu PC. Se transferiu o ficheiro a partir das <a href="https://github.com/clafi-fw/screensavers/releases">versões oficiais da ClaFi</a> e confia nele, selecione <strong>Mais informações</strong> e depois <strong>Executar mesmo assim</strong>, se a opção estiver disponível.</p>
+        <p>Para procurar atualizações da cena, abra <strong lang="en">Settings → Information</strong>. As proteções de ecrã requerem Windows de 64 bits e um processador compatível com AVX2.</p>
+      </template>
+      <template lang="es" data-for="install-instructions">
+        <p>Descarga una escena o el <a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">paquete completo</a>. Extrae el ZIP en la carpeta donde quieras guardar los archivos. El paquete contiene los doce archivos <code>.scr</code> en una carpeta llamada <strong>ClaFi Screensavers</strong>.</p>
+        <p>Haz clic con el botón derecho en un archivo <code>.scr</code> y elige <strong>Probar</strong> para ver la escena o <strong>Instalar</strong> para seleccionarla en la configuración del protector de pantalla de Windows. En Windows 11, estas opciones pueden aparecer en <strong>Mostrar más opciones</strong>.</p>
+        <p>La primera vez que abras un protector de pantalla sin firma digital, Microsoft Defender SmartScreen puede indicar que Windows protegió tu equipo. Si descargaste el archivo de las <a href="https://github.com/clafi-fw/screensavers/releases">versiones oficiales de ClaFi</a> y confías en él, selecciona <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>, si aparece esa opción.</p>
+        <p>Para buscar actualizaciones de la escena, abre <strong lang="en">Settings → Information</strong>. Los protectores de pantalla requieren Windows de 64 bits y un procesador compatible con AVX2.</p>
+      </template>
+      <template lang="ru" data-for="install-instructions">
+        <p>Скачайте отдельную сцену или <a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">весь набор</a>. Распакуйте ZIP-архив туда, где хотите хранить файлы. В полном наборе все двенадцать файлов <code>.scr</code> находятся в папке <strong>ClaFi Screensavers</strong>.</p>
+        <p>Щёлкните правой кнопкой мыши по файлу <code>.scr</code>. Выберите <strong>Проверить</strong>, чтобы посмотреть заставку, или <strong>Установить</strong>, чтобы выбрать её в параметрах экранной заставки Windows. В Windows 11 эти команды могут находиться в меню <strong>Показать дополнительные параметры</strong>.</p>
+        <p>При первом запуске заставки без цифровой подписи фильтр SmartScreen в Microsoft Defender может сообщить, что система Windows защитила компьютер. Если вы скачали файл со <a href="https://github.com/clafi-fw/screensavers/releases">страницы официальных выпусков ClaFi</a> и доверяете ему, выберите <strong>Подробнее</strong>, а затем <strong>Выполнить в любом случае</strong>, если такая кнопка доступна.</p>
+        <p>Чтобы проверить, есть ли обновления для этой сцены, откройте <strong lang="en">Settings → Information</strong>. Для запуска заставок нужны 64-разрядная версия Windows и процессор с поддержкой AVX2.</p>
+      </template>
+      <template lang="zh-Hans" data-for="install-instructions">
+        <p>你可以下载单个场景，也可以下载<a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">完整合集</a>。将 ZIP 压缩包解压到你想存放文件的位置。合集中的十二个 <code>.scr</code> 文件都在 <strong>ClaFi Screensavers</strong> 文件夹中。</p>
+        <p>右键单击 <code>.scr</code> 文件，选择<strong>测试</strong>即可预览场景，选择<strong>安装</strong>即可在 Windows 的屏幕保护程序设置中选用它。在 Windows 11 中，可能需要先选择<strong>显示更多选项</strong>。</p>
+        <p>首次打开未经数字签名的屏幕保护程序时，Microsoft Defender SmartScreen 可能会提示“Windows 已保护你的电脑”。如果文件来自 <a href="https://github.com/clafi-fw/screensavers/releases">ClaFi 官方发布页</a>，并且你信任该文件，可以选择<strong>更多信息</strong>，然后选择<strong>仍要运行</strong>（如果有此选项）。</p>
+        <p>要检查当前场景是否有更新，请打开 <strong lang="en">Settings → Information</strong>。这些屏幕保护程序需要 64 位 Windows 和支持 AVX2 的处理器。</p>
+      </template>
     </section>
     <section class="guide" id="sources" aria-labelledby="sources-title">
-      <h2 id="sources-title">Sources</h2>
-      <p>All twelve screensavers are open source under the <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">zlib license</a>. The Windows projects are in the <a href="https://github.com/clafi-fw/screensavers">screensavers repository</a>. The code that draws each scene lives in the ClaFi framework’s <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> directory. GitHub assembles the complete pack using <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">the pack workflow</a>.</p>
+      <h2 id="sources-title" data-i18n="sources">Sources</h2>
+      <p id="source-links">All twelve screensavers are open source under the <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">zlib license</a>. The Windows projects are in the <a href="https://github.com/clafi-fw/screensavers">screensavers repository</a>. The code that draws each scene lives in the ClaFi framework’s <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> directory. GitHub assembles the complete pack using <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">the pack workflow</a>.</p>
+      <template lang="pt-PT" data-for="source-links">As doze proteções de ecrã têm código aberto e são distribuídas sob a <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">licença zlib</a>. Os projetos para Windows estão no <a href="https://github.com/clafi-fw/screensavers">repositório das proteções de ecrã</a>. O código que desenha cada cena está na pasta <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> da biblioteca ClaFi. O GitHub cria o pacote completo através do <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">processo de empacotamento</a>.</template>
+      <template lang="es" data-for="source-links">Los doce protectores de pantalla son de código abierto y se distribuyen bajo la <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">licencia zlib</a>. Los proyectos para Windows están en el <a href="https://github.com/clafi-fw/screensavers">repositorio de los protectores de pantalla</a>. El código que dibuja cada escena está en el directorio <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> de la biblioteca ClaFi. GitHub crea el paquete completo mediante un <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">flujo de trabajo de empaquetado</a>.</template>
+      <template lang="ru" data-for="source-links">Исходный код всех двенадцати заставок открыт на условиях <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">лицензии zlib</a>. Проекты для Windows находятся в <a href="https://github.com/clafi-fw/screensavers">репозитории заставок</a>. Код отрисовки сцен находится в каталоге <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> библиотеки ClaFi. Для сборки полного набора GitHub использует <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">сценарий упаковки</a>.</template>
+      <template lang="zh-Hans" data-for="source-links">这十二款屏幕保护程序均以 <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">zlib 许可证</a>开源。Windows 项目位于<a href="https://github.com/clafi-fw/screensavers">屏幕保护程序代码仓库</a>中。绘制各个场景的代码位于 ClaFi 框架的 <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> 目录中。GitHub 通过<a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">打包工作流</a>生成完整合集。</template>
     </section>
   </main>
-  <footer><span>ClaFi Screensavers</span><a href="https://github.com/clafi-fw/screensavers/releases">All releases <span aria-hidden="true">↗</span></a></footer>
+  <footer><span data-i18n="pageTitle">ClaFi Screensavers</span><a href="https://github.com/clafi-fw/screensavers/releases"><span data-i18n="allReleases">All releases</span> <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
