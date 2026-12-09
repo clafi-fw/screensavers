@@ -10,8 +10,10 @@
       try {
         const locale = new Intl.Locale(tag);
         switch (locale.language) {
+          case "de":
           case "en":
           case "es":
+          case "fr":
           case "ru": return locale.language;
           case "pt": return "pt-PT";
           case "zh":

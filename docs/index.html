@@ -8,9 +8,9 @@
   <title data-i18n="pageTitle">ClaFi Screensavers</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
   <link rel="stylesheet" href="style.css?v=86622b3e8a">
-  <script src="translations.js?v=f19326e6b9" defer></script>
-  <script src="language.js?v=648ebb317a" defer></script>
-  <script src="releases.js?v=c79acd1ae7" defer></script>
+  <script src="translations.js?v=514653ea55" defer></script>
+  <script src="language.js?v=fa3bbcc7b6" defer></script>
+  <script src="releases.js?v=111cddec5f" defer></script>
   <script src="previews.js" defer></script>
 </head>
 <body>
@@ -28,6 +28,8 @@
           <option value="en" lang="en">English</option>
           <option value="pt-PT" lang="pt-PT">Português</option>
           <option value="es" lang="es">Español</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="fr" lang="fr">Français</option>
           <option value="ru" lang="ru">Русский</option>
           <option value="zh-Hans" lang="zh-Hans">简体中文</option>
         </select>
@@ -258,6 +260,18 @@
         <p>La primera vez que abras un protector de pantalla sin firma digital, Microsoft Defender SmartScreen puede indicar que Windows protegió tu equipo. Si descargaste el archivo de las <a href="https://github.com/clafi-fw/screensavers/releases">versiones oficiales de ClaFi</a> y confías en él, selecciona <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>, si aparece esa opción.</p>
         <p>Para buscar actualizaciones de la escena, abre <strong lang="en">Settings → Information</strong>. Los protectores de pantalla requieren Windows de 64 bits y un procesador compatible con AVX2.</p>
       </template>
+      <template lang="de" data-for="install-instructions">
+        <p>Laden Sie eine einzelne Szene oder das <a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">gesamte Paket</a> herunter. Entpacken Sie das ZIP-Archiv dort, wo Sie die Dateien aufbewahren möchten. Im Gesamtpaket liegen alle zwölf <code>.scr</code>-Dateien im Ordner <strong>ClaFi Screensavers</strong>.</p>
+        <p>Klicken Sie mit der rechten Maustaste auf eine <code>.scr</code>-Datei. Wählen Sie <strong>Testen</strong>, um die Szene anzusehen, oder <strong>Installieren</strong>, um sie in den Bildschirmschonereinstellungen von Windows auszuwählen. Unter Windows 11 finden Sie diese Befehle gegebenenfalls unter <strong>Weitere Optionen anzeigen</strong>.</p>
+        <p>Wenn Sie einen unsignierten Bildschirmschoner zum ersten Mal öffnen, meldet Microsoft Defender SmartScreen möglicherweise, dass der Computer geschützt wurde. Wenn Sie die Datei von der <a href="https://github.com/clafi-fw/screensavers/releases">offiziellen Downloadseite von ClaFi</a> heruntergeladen haben und ihr vertrauen, wählen Sie <strong>Weitere Informationen</strong> und anschließend <strong>Trotzdem ausführen</strong>, sofern diese Option verfügbar ist.</p>
+        <p>Öffnen Sie <strong lang="en">Settings → Information</strong>, um nach Updates für diese Szene zu suchen. Die Bildschirmschoner benötigen eine 64-Bit-Version von Windows und einen Prozessor mit AVX2-Unterstützung.</p>
+      </template>
+      <template lang="fr" data-for="install-instructions">
+        <p>Téléchargez une scène ou <a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">la collection complète</a>. Décompressez l’archive ZIP à l’endroit où vous souhaitez conserver les fichiers. Dans la collection complète, les douze fichiers <code>.scr</code> se trouvent dans le dossier <strong>ClaFi Screensavers</strong>.</p>
+        <p>Faites un clic droit sur un fichier <code>.scr</code>. Choisissez <strong>Tester</strong> pour voir la scène ou <strong>Installer</strong> pour la sélectionner dans les paramètres de l’écran de veille de Windows. Sous Windows 11, ces commandes peuvent se trouver dans <strong>Afficher plus d’options</strong>.</p>
+        <p>La première fois que vous ouvrez un écran de veille non signé, Microsoft Defender SmartScreen peut indiquer que Windows a protégé votre ordinateur. Si vous avez téléchargé le fichier depuis la <a href="https://github.com/clafi-fw/screensavers/releases">page officielle des versions de ClaFi</a> et que vous lui faites confiance, sélectionnez <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong> si cette option est proposée.</p>
+        <p>Ouvrez <strong lang="en">Settings → Information</strong> pour vérifier si une mise à jour est disponible pour cette scène. Les écrans de veille nécessitent une version 64 bits de Windows et un processeur compatible AVX2.</p>
+      </template>
       <template lang="ru" data-for="install-instructions">
         <p>Скачайте отдельную сцену или <a data-pack-release href="https://github.com/clafi-fw/screensavers/releases/latest">весь набор</a>. Распакуйте ZIP-архив туда, где хотите хранить файлы. В полном наборе все двенадцать файлов <code>.scr</code> находятся в папке <strong>ClaFi Screensavers</strong>.</p>
         <p>Щёлкните правой кнопкой мыши по файлу <code>.scr</code>. Выберите <strong>Проверить</strong>, чтобы посмотреть заставку, или <strong>Установить</strong>, чтобы выбрать её в параметрах экранной заставки Windows. В Windows 11 эти команды могут находиться в меню <strong>Показать дополнительные параметры</strong>.</p>
@@ -274,6 +288,8 @@
     <section class="guide" id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title" data-i18n="sources">Sources</h2>
       <p id="source-links">All twelve screensavers are open source under the <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">zlib license</a>. The Windows projects are in the <a href="https://github.com/clafi-fw/screensavers">screensavers repository</a>. The code that draws each scene lives in the ClaFi framework’s <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> directory. GitHub assembles the complete pack using <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">the pack workflow</a>.</p>
+      <template lang="de" data-for="source-links">Der Quellcode aller zwölf Bildschirmschoner steht unter der <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">zlib-Lizenz</a>. Die Windows-Projekte liegen im <a href="https://github.com/clafi-fw/screensavers">Repository der Bildschirmschoner</a>. Der Code, der die Szenen zeichnet, befindet sich im Verzeichnis <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> des ClaFi-Frameworks. GitHub stellt das Gesamtpaket mit einem <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">Workflow</a> zusammen.</template>
+      <template lang="fr" data-for="source-links">Le code source des douze écrans de veille est distribué sous <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">licence zlib</a>. Les projets Windows se trouvent dans le <a href="https://github.com/clafi-fw/screensavers">dépôt des écrans de veille</a>. Le code qui dessine chaque scène se trouve dans le répertoire <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> du framework ClaFi. GitHub assemble la collection complète à l’aide du <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">processus de création de l’archive</a>.</template>
       <template lang="pt-PT" data-for="source-links">As doze proteções de ecrã têm código aberto e são distribuídas sob a <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">licença zlib</a>. Os projetos para Windows estão no <a href="https://github.com/clafi-fw/screensavers">repositório das proteções de ecrã</a>. O código que desenha cada cena está na pasta <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> da biblioteca ClaFi. O GitHub cria o pacote completo através do <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">processo de empacotamento</a>.</template>
       <template lang="es" data-for="source-links">Los doce protectores de pantalla son de código abierto y se distribuyen bajo la <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">licencia zlib</a>. Los proyectos para Windows están en el <a href="https://github.com/clafi-fw/screensavers">repositorio de los protectores de pantalla</a>. El código que dibuja cada escena está en el directorio <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> de la biblioteca ClaFi. GitHub crea el paquete completo mediante un <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">flujo de trabajo de empaquetado</a>.</template>
       <template lang="ru" data-for="source-links">Исходный код всех двенадцати заставок открыт на условиях <a href="https://github.com/clafi-fw/screensavers/blob/main/ClaFi-LICENSE.txt">лицензии zlib</a>. Проекты для Windows находятся в <a href="https://github.com/clafi-fw/screensavers">репозитории заставок</a>. Код отрисовки сцен находится в каталоге <a href="https://github.com/clafi-fw/cpp/tree/main/Source/PathArt/Scenes">PathArt/Scenes</a> библиотеки ClaFi. Для сборки полного набора GitHub использует <a href="https://github.com/clafi-fw/screensavers/blob/main/.github/workflows/pack.yml">сценарий упаковки</a>.</template>

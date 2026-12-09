@@ -61,13 +61,14 @@
     return project === "pack" ? "ClaFi-Screensavers-windows-x64.zip" : `${tag}-windows-x64.zip`;
   }
 
-  function fileSize(bytes) {
-    return `${megabytes.format(bytes / 1_000_000)} MB`;
+  function formatMegabytes(size) {
+    const unit = screensaverTranslations[document.documentElement.lang].megabyteUnit ?? "MB";
+    return `${megabytes.format(size)} ${unit}`;
   }
 
   function updateDownload(link, sizeLabel, file) {
     link.href = file.url;
-    sizeLabel.textContent = fileSize(file.size);
+    sizeLabel.textContent = formatMegabytes(file.size / 1_000_000);
   }
 
   function renderSceneDownloads() {
@@ -98,7 +99,7 @@
     for (const [platform, suffix] of [["Windows", "-windows-x64.zip"], ["Linux", "-linux-x86_64.tar.gz"]]) {
       const file = demoRelease.files.find(asset => asset.name.endsWith(suffix));
       if (file)
-        sizes.push(`${platform} ${fileSize(file.size)}`);
+        sizes.push(`${platform} ${formatMegabytes(file.size / 1_000_000)}`);
     }
     document.getElementById("millscene-sizes").textContent = sizes.join(" · ");
   }
@@ -108,7 +109,7 @@
       minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false,
     });
     for (const [label, english] of fallbackSizes)
-      label.textContent = english.replace(/(\d+\.\d+) MB/g, (_, size) => `${megabytes.format(Number(size))} MB`);
+      label.textContent = english.replace(/(\d+\.\d+) MB/g, (_, size) => formatMegabytes(Number(size)));
     renderSceneDownloads();
     renderDemoDownload();
   }
