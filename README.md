@@ -2,13 +2,13 @@
 
 Twelve animated 64-bit Windows screensavers built with [ClaFi](https://github.com/clafi-fw/cpp), a C++20 modules UI framework.
 
-**[Browse & Download on the Website →](https://clafi.dev/screensavers)**
+**[Browse & Download on the Website →](https://screensavers.clafi.dev/)**
 
 ---
 
 ## Preview & Benchmark with MillScene
 
-Check out all 12 scenes in one place using **[MillScene](https://clafi.dev/screensavers)** (Windows/Linux), which features live theme/camera switching and a performance overlay tracking resolution, backend (`CPU`/`GPU`), frame times, and live FPS.
+Check out all 12 scenes in one place using **[MillScene](https://screensavers.clafi.dev/)** (Windows/Linux), which features live theme/camera switching and a performance overlay tracking resolution, backend (`CPU`/`GPU`), frame times, and live FPS.
 
 ---
 
