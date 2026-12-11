@@ -11,7 +11,7 @@ import ClaFi.App.Information;
 import ClaFi.App.Settings;
 import ClaFiApps.SceneViewPanel;
 import ClaFiApps.PlaybackClock;
-import ClaFi.Controls.SceneOptions;
+import ClaFi.PathArt.Controls.SceneOptions;
 import ClaFi.Controls.Panel;
 import ClaFi.Controls.ScrollBox;
 import ClaFi.Controls.Stack;
@@ -45,6 +45,7 @@ namespace ClaFiScreensavers
 {
     using namespace ClaFi;
     using namespace ClaFi::Controls;
+    using namespace ClaFi::PathArt::Controls;
     using Clock = std::chrono::steady_clock;
 
     void previewPlayback(Control& owner, Settings&);
