@@ -18,25 +18,24 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
-    <ConfigurationType Condition="'$(IsClaFiLibrary)' == 'true'">StaticLibrary</ConfigurationType>
-    <ConfigurationType Condition="'$(IsClaFiLibrary)' != 'true'">Application</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(PackRoot)Dependencies\ClaFi\Visual Studio Shared Items\ClaFi.Bricks.targets" />
   <PropertyGroup>
+    <ClaFiSelection>$(MSBuildThisFileDirectory)Saver.bricks.txt</ClaFiSelection>
     <IntDir>$(BuildRoot)\$(Platform)\$(Configuration)\$(MSBuildProjectName)\obj\</IntDir>
-    <OutDir>$(BuildRoot)\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</OutDir>
-    <OutDir Condition="'$(IsClaFiLibrary)' != 'true'">$(PackRoot)dist\$(Platform)\$(Configuration)\</OutDir>
-    <TargetExt Condition="'$(IsClaFiLibrary)' != 'true'">.scr</TargetExt>
+    <OutDir>$(PackRoot)dist\$(Platform)\$(Configuration)\</OutDir>
+    <TargetExt>.scr</TargetExt>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <ConformanceMode>true</ConformanceMode>
       <ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
-      <BuildStlModules Condition="'$(IsClaFiLibrary)' == 'true'">true</BuildStlModules>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
       <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>

@@ -12,9 +12,19 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)Frame.cpp" />
     <ResourceCompile Include="Scene.rc" />
     <Image Include="Scene.ico" />
-    <ProjectReference Include="$(MSBuildThisFileDirectory)ClaFi.vcxproj">
-      <Project>{34C30172-C7C1-47C4-B337-B0954A91E3CE}</Project>
-    </ProjectReference>
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\GraphicsDetection.cppm" />
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\GraphicsDetection.cpp">
+      <ObjectFileName>$(IntDir)GraphicsDetection.implementation.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\PlaybackClock.cppm" />
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\PlaybackClock.cpp">
+      <ObjectFileName>$(IntDir)PlaybackClock.implementation.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\SceneViewPanel.cppm" />
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cppm" />
+    <ClCompile Include="$(PackRoot)Dependencies\ClaFi\Showcase\Shared\StarterTheme.cpp">
+      <ObjectFileName>$(IntDir)StarterTheme.implementation.obj</ObjectFileName>
+    </ClCompile>
   </ItemGroup>
   <ItemDefinitionGroup>
     <Link>

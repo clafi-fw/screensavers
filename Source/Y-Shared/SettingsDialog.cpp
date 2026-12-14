@@ -31,7 +31,7 @@ import ClaFi.Core.System.Props;
 import ClaFi.Core.System.InkWell;
 import ClaFi.App.ApplicationProperties;
 import ClaFi.Controls.Base.StackBase;
-import ClaFi.Core.AppTheme_Colors;
+import ClaFi.Core.AppTheme_Elements;
 import ClaFi.Core.AppTheme_Theme;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.AppContext;
@@ -235,7 +235,7 @@ namespace ClaFiScreensavers
     {
     public:
         ScreenChoice(const CreateParams& params, Text caption, Text dimensions)
-            : SplitButtonBase{ params, UiElement::ListItem, IndicatorStyle::Radio, IndicatorVisibility::Always,
+            : SplitButtonBase{ params, Elements::ListItem, IndicatorStyle::Radio, IndicatorVisibility::Always,
                 MouseFocus::Self, ClickTarget::Self, NavigationReach::Yes, WordWrap::Yes, std::move(caption) }
         {
             if (!dimensions.empty())
@@ -347,7 +347,7 @@ namespace ClaFiScreensavers
     };
 
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
-        : Panel{ params, UiElement::Dialog, PreferredSize{ 510, settings.scene->offersThemes() ? 620.0f : 496.0f },
+        : Panel{ params, Elements::Dialog, PreferredSize{ 510, settings.scene->offersThemes() ? 620.0f : 496.0f },
               MinSize{ 408, 275 } },
           m_settings{ settings }
     {
@@ -380,7 +380,13 @@ namespace ClaFiScreensavers
                 hint << gesture.name << L" " << gesture.effect << L". ";
             scenePage.add<PreviewHint>(std::move(hint));
         }
-        Divider& previewDivider = scenePage.add<Divider>();
+        const PathArt::Scene& scene = *settings.scene;
+        const bool resumeOnly = scene.offersPlaybackResume() && !scene.offersThemes()
+            && !scene.offersLooks() && scene.choices().empty() && scene.switches().empty();
+        if (!resumeOnly)
+        {
+            scenePage.add<Divider>();
+        }
         m_options = &scenePage.add<SceneOptions>(*settings.scene, SceneOptionBindings{
             .theme = settings.theme, .weather = settings.weather,
             .setTheme = [&settings](std::size_t index, SceneOptionEdit edit) {
@@ -401,9 +407,6 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
-        const auto children = m_options->controls();
-        if (!children.empty() && dynamic_cast<Divider*>(children.front().get()))
-            previewDivider.setVisible(false);
         m_detectionConnection = ScopedEventConnection{ appContext().events().connect<DetectGraphicsSettingsEvent>(
             [this](DetectGraphicsSettingsEvent& request) {
                 if (m_detecting)
@@ -435,7 +438,7 @@ namespace ClaFiScreensavers
         info.add<LabelWithTextLayout>(settingsFolderText(appContext()), WordWrap::Yes);
 
         StackPanel& footer = createBottomBar<StackPanel>(Orientation::Horizontal,
-            UiElement::ToolBar, Radius{ 0.0f }, Padding{ 12, 8 }, Spacing{ 8 });
+            Elements::ToolBar, Radius{ 0.0f }, Padding{ 12, 8 }, Spacing{ 8 });
         auto& play = footer.add<Button>(L"Preview", HorizontalTextAnchor::Center);
         play.setFixedWidth(76);
         play.onClick([this, &play, &preview](ClickEvent&) {
