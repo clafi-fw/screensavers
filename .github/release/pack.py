@@ -84,7 +84,8 @@ def publish():
     repo = os.environ["GITHUB_REPOSITORY"]
     endpoint = f"repos/{repo}/releases"
     releases = list_releases(repo)
-    selected = components(scenes(), releases)
+    catalog = scenes()
+    selected = components(catalog, releases)
     previous = latest(releases, PACK_PREFIX)
     marker = input_marker(selected)
     if (previous and marker in (previous["body"] or "")
@@ -93,6 +94,15 @@ def publish():
             api(f"{endpoint}/{previous['id']}", "PATCH", {"make_latest": "true"})
         print(f"{previous['tag_name']} already contains these component releases.")
         return
+
+    # Standalone releases join the next pack, but do not trigger one on their own.
+    if previous and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
+        standalone = Path(__file__).with_name("standalone.txt").read_text(encoding="utf-8").splitlines()
+        if any(release["tag_name"] in standalone for _, release, _ in selected):
+            others = [release for release in releases if release["tag_name"] not in standalone]
+            if input_marker(components(catalog, others)) in (previous["body"] or ""):
+                print(f"Only standalone releases changed since {previous['tag_name']}.")
+                return
 
     major, minor, patch = version(previous["tag_name"], PACK_PREFIX) if previous else (0, 1, -1)
     number = f"{major}.{minor}.{patch + 1}"
