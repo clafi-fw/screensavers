@@ -200,7 +200,7 @@ namespace ClaFiScreensavers
         Dom::Section record;
         auto& revision = record.addValue(L"SettingsRevision", std::wstring{});
         auto& seconds = record.addValue(L"PlaybackSeconds", -1.0);
-        const auto path = m_app.config().path().parent_path() / L"Playback.cfg";
+        const auto path = m_app.context().configFolder() / L"Playback.cfg";
         std::error_code error;
         if (Dom::FileFormat::ClaFi{}.loadSectionFromFile(record, path, error)
             && revision.get() == m_settingsRevision && std::isfinite(seconds.get()) && seconds.get() >= 0.0)
@@ -212,18 +212,18 @@ namespace ClaFiScreensavers
         if (!scene->offersPlaybackResume() || !scene->resumePlayback())
             return;
         const PlaybackWriteLock lock{ scene->name() };
-        const auto configPath = m_app.config().path();
-        if (settingsRevision(configPath) != m_settingsRevision)
+        if (settingsRevision(m_app.config().path()) != m_settingsRevision)
             return;
 
         Dom::Section record;
         record.addValue(L"SettingsRevision", m_settingsRevision);
         record.addValue(L"PlaybackSeconds", scene->playbackSeconds());
-        const auto path = configPath.parent_path() / L"Playback.cfg";
-        const auto temporary = configPath.parent_path() / std::format(L"Playback.{}.tmp", GetCurrentProcessId());
+        const auto folder = m_app.context().configFolder();
+        const auto path = folder / L"Playback.cfg";
+        const auto temporary = folder / std::format(L"Playback.{}.tmp", GetCurrentProcessId());
         try
         {
-            std::filesystem::create_directories(path.parent_path());
+            std::filesystem::create_directories(folder);
             Dom::FileFormat::ClaFi{}.saveSectionToFileOrThrow(record, temporary);
             std::filesystem::rename(temporary, path);
         }
@@ -233,16 +233,6 @@ namespace ClaFiScreensavers
             std::filesystem::remove(temporary, ignored);
             throw;
         }
-    }
-
-    PathArt::SceneTime Settings::timeAt(const double seconds) const
-    {
-        return scene->timeAt(seconds);
-    }
-
-    double Settings::frameLimit() const
-    {
-        return m_app.context().playbackFrameRate();
     }
 
     void Settings::setPlaybackDisplay(const Screen* screen)

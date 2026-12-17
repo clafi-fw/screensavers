@@ -66,10 +66,9 @@ namespace
 
     std::optional<Launch> parseLaunch(std::wstring_view command)
     {
-        const auto first = command.find_first_not_of(L" \t");
-        if (first == command.npos)
+        trim(command);
+        if (command.empty())
             return Launch{ Mode::Settings };
-        command = command.substr(first, command.find_last_not_of(L" \t") - first + 1);
         if (command.size() < 2 || (command.front() != L'/' && command.front() != L'-'))
             return {};
         const auto option = std::towlower(command[1]);
@@ -84,11 +83,11 @@ namespace
             command.remove_prefix(1);
         else if (command.front() != L' ' && command.front() != L'\t')
             return {};
-        const auto digits = command.find_first_not_of(L" \t");
-        if (digits == command.npos)
+        trimLeft(command);
+        if (command.empty())
             return {};
         UINT_PTR value{};
-        for (const wchar_t ch : command.substr(digits))
+        for (const wchar_t ch : command)
         {
             if (ch < L'0' || ch > L'9')
                 return {};
@@ -155,7 +154,7 @@ namespace
         void setScreen(const Screen* screen)
         {
             m_settings.setPlaybackDisplay(screen);
-            m_interval = TimerTicks{ static_cast<LONGLONG>(std::ceil(10'000'000.0 / m_settings.frameLimit())) };
+            m_interval = TimerTicks{ static_cast<LONGLONG>(std::ceil(10'000'000.0 / appContext().playbackFrameRate())) };
             m_screenSize = screen ? screen->bounds.dimensions() : IntSize{};
             invalidate();
         }

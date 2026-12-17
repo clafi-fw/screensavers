@@ -20,6 +20,7 @@ import ClaFi.Controls.TabbedBox;
 import ClaFi.Controls.TabStrip;
 import ClaFi.Controls.PageControl;
 import ClaFi.Controls.DialogTitle;
+import ClaFi.Controls.MessageDialog;
 import ClaFi.Controls.Label;
 import ClaFi.Controls.Button;
 import ClaFi.Controls.Divider;
@@ -40,6 +41,7 @@ import ClaFi.Core.TextEngine.Types;
 import ClaFi.Core.AppTheme_Metrics;
 import ClaFi.Core.System.Animation;
 import ClaFi.Core.System.Events;
+import ClaFi.Core.System.UiTypes;
 
 namespace ClaFiScreensavers
 {
@@ -50,6 +52,14 @@ namespace ClaFiScreensavers
 
     void previewPlayback(Control& owner, Settings&);
     void detectPlaybackGraphics(Control& owner, Settings&);
+
+    static void showSettingsError(Control& owner, const std::wstring_view title, const Text& message)
+    {
+        MessageDialog dialog{ owner, title, message, MessageIcon::Error };
+        dialog.add(DialogAnswer::Ok);
+        dialog.setPlacement(FormPlacement::Center, owner.form().geometry());
+        dialog.execute();
+    }
 
     class PreviewHint : public LabelWithTextLayout
     {
@@ -78,7 +88,7 @@ namespace ClaFiScreensavers
         double m_startingSeconds{ m_settings.scene->playbackSeconds() };
         Clock::time_point m_start{ Clock::now() };
     public:
-        PathArt::SceneTime time() const { return m_settings.timeAt(m_startingSeconds + std::chrono::duration<double>(Clock::now() - m_start).count()); }
+        PathArt::SceneTime time() const { return m_settings.scene->timeAt(m_startingSeconds + std::chrono::duration<double>(Clock::now() - m_start).count()); }
     private:
         ClaFiApps::PlaybackClock m_tick;
         bool m_showingFullscreen{};
@@ -151,8 +161,7 @@ namespace ClaFiScreensavers
         }
         catch (const std::exception& error)
         {
-            MessageBoxA(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
-                error.what(), "Screen Saver Preview", MB_OK | MB_ICONERROR);
+            showSettingsError(owner, L"Screen Saver Preview", Text{ fromUtf8(error.what()) });
         }
         m_showingFullscreen = false;
         invalidate();
@@ -309,7 +318,7 @@ namespace ClaFiScreensavers
 
     static Text settingsFolderText(AppContext& context)
     {
-        const auto directory = std::filesystem::absolute(context.config().path()).parent_path();
+        const auto directory = std::filesystem::absolute(context.configFolder());
         const auto folderLink = [&context](const std::filesystem::path& target, Ink ink) {
             auto pieces = context.fileLink(target).pieces();
             for (auto& piece : pieces)
@@ -464,9 +473,8 @@ namespace ClaFiScreensavers
         }
         catch (const std::system_error& error)
         {
-            const std::wstring message = L"Could not save the screen saver settings.\n" + errorDescription(error.code());
-            MessageBoxW(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
-                message.c_str(), L"Screen Saver Settings", MB_OK | MB_ICONERROR);
+            showSettingsError(*this, L"Screen Saver Settings",
+                Text{ L"Could not save the screen saver settings.\n", errorDescription(error.code()) });
             return;
         }
         form().close();

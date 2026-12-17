@@ -23,8 +23,6 @@ namespace ClaFiScreensavers
         static ClaFi::Dom::Dt::Section schema(SaverScene&);
         void save();
         void savePlaybackTime() const;
-        ClaFi::PathArt::SceneTime timeAt(double seconds) const;
-        double frameLimit() const;
         void setPlaybackDisplay(const Screen*);
 
         std::unique_ptr<ClaFi::PathArt::Scene> scene;
