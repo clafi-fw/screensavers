@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SceneFactory.h"
+import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.App.Settings;
 import ClaFi.App.WindowApplication;
 import ClaFi.Core.Context.AppContext;
@@ -9,8 +10,6 @@ import ClaFi.PathArt.Types;
 
 namespace ClaFiScreensavers
 {
-    struct Screen;
-
     class Settings
     {
     private:
@@ -23,7 +22,7 @@ namespace ClaFiScreensavers
         static ClaFi::Dom::Dt::Section schema(SaverScene&);
         void save();
         void savePlaybackTime() const;
-        void setPlaybackDisplay(const Screen*);
+        void setPlaybackDisplay(const ClaFi::PlatformImplementation::Windows::DisplayInfo*);
 
         std::unique_ptr<ClaFi::PathArt::Scene> scene;
         std::size_t theme{};

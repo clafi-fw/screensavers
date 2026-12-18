@@ -542,7 +542,7 @@ namespace
                 outputs.clear();
         };
         const auto refresh = [&] {
-            Screens connected = connectedScreens();
+            Screens connected = connectedDisplays();
             const Screen* sceneScreen = playbackScreen(connected, settings.selectedScreen);
             form.setScreen(sceneScreen);
             if (screens != connected && form.isFullscreen())
@@ -592,7 +592,7 @@ namespace ClaFiScreensavers
         std::vector<std::unique_ptr<OutputWindow>> outputs;
         std::unique_ptr<Graphics::Canvas> scaled;
         const auto place = [&](FormBase& test) {
-            const Screens screens = connectedScreens();
+            const Screens screens = connectedDisplays();
             const Screen* screen = playbackScreen(screens, settings.selectedScreen);
             if (!screen)
                 throw std::runtime_error("The selected playback display is disconnected.");

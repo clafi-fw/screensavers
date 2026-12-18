@@ -29,7 +29,6 @@ import ClaFi.Core.Context.ControlContext;
 import ClaFi.Core.TextEngine;
 import ClaFi.Core.Foundation;
 import ClaFi.Core.System.Props;
-import ClaFi.Core.System.InkWell;
 import ClaFi.App.ApplicationProperties;
 import ClaFi.Controls.Base.StackBase;
 import ClaFi.Core.AppTheme_Elements;
@@ -230,7 +229,7 @@ namespace ClaFiScreensavers
                 event.canvas().fillRectangle(tile, lit ? colors.selectionRgb() : colors.surfaceRgb());
                 event.canvas().drawRectangle(tile, lit ? colors.indicatorRgb() : colors.textRgb(InkGrade::Strong),
                     event.scale(lit ? 2 : 1));
-                textEngine().drawText(colors, tile, Text{screen.number},
+                textEngine().drawText(colors, tile, Text{ std::to_wstring(m_tiles.size()) },
                     {VerticalTextAnchor::Center, HorizontalTextAnchor::Center});
             }
         }
@@ -264,16 +263,17 @@ namespace ClaFiScreensavers
         }
         void refresh()
         {
-            auto screens = connectedScreens();
+            Screens screens = connectedDisplays();
             if (screens == m_screens && !m_choices.controls().empty())
                 return;
             m_screens = std::move(screens);
             m_map.topologyChanged();
             m_choices.clearControls();
             addChoice(L"Mirror", {});
-            for (const auto& screen : m_screens)
+            for (std::size_t index = 0; index < m_screens.size(); ++index)
             {
-                auto label = screen.number;
+                const Screen& screen = m_screens[index];
+                std::wstring label = std::to_wstring(index + 1);
                 if (!screen.model.empty())
                     label += L" \u2014 " + screen.model;
                 addChoice(std::format(L"Show on display {}{}", label, screen.primary ? L" \u2014 primary" : L""),
@@ -315,30 +315,6 @@ namespace ClaFiScreensavers
         ScreenMap& m_map;
         StackPanel& m_choices;
     };
-
-    static Text settingsFolderText(AppContext& context)
-    {
-        const auto directory = std::filesystem::absolute(context.configFolder());
-        const auto folderLink = [&context](const std::filesystem::path& target, Ink ink) {
-            auto pieces = context.fileLink(target).pieces();
-            for (auto& piece : pieces)
-                piece.style.ink = ink;
-            return Text{ std::move(pieces) };
-        };
-        const Text folder = folderLink(directory, InkWell::spotInk());
-        const std::wstring root = Platform::appDataPath();
-        const auto& path = folder.plainText();
-        const std::size_t prefix = path.starts_with(root) ? root.size() : 0;
-
-        Text text{ L"Settings folder:\n", TextSpaceBefore{ 6.0f }, TextIndent{ 12.0f } };
-        text << folder.selectedText({ prefix, path.size() - prefix });
-        if (prefix)
-        {
-            text << k_endLine << TextSpaceBefore{ 0.0f } << ColoredText{ InkGrade::Muted, L"in " };
-            text << folderLink(root, InkWell::textInk(InkGrade::Muted));
-        }
-        return text;
-    }
 
     class SettingsForm : public Panel
     {

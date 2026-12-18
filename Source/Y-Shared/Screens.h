@@ -1,24 +1,16 @@
 #pragma once
 
 #include <windows.h>
+import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.Core.System.UiTypes;
 import ClaFi.StdLib;
 
 namespace ClaFiScreensavers
 {
-    struct Screen
-    {
-        std::wstring id;
-        std::wstring number;
-        std::wstring model;
-        ClaFi::IntRect bounds;
-        bool primary{};
-        double refreshHz{};
-        bool operator==(const Screen&) const = default;
-    };
+    using Screen = ClaFi::PlatformImplementation::Windows::DisplayInfo;
+    using Screens = ClaFi::PlatformImplementation::Windows::Displays;
+    using ClaFi::PlatformImplementation::Windows::connectedDisplays;
 
-    using Screens = std::vector<Screen>;
-    Screens connectedScreens();
     const Screen* playbackScreen(const Screens&, std::wstring_view selected);
 
     // Both the settings dialog and full-screen playback follow Windows display broadcasts.
