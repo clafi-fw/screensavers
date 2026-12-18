@@ -5,7 +5,8 @@
 #include "Screens.h"
 
 import ClaFi.Core.System.Utils;
-import ClaFi.PathArt.Controls.SceneOptions;
+import ClaFi.PathArt.Scene;
+import ClaFi.PathArt.Themes;
 import ClaFi.Dom.Formats.ClaFi;
 import ClaFi.Core.Dom_StdSerializers;
 
@@ -78,7 +79,7 @@ namespace ClaFiScreensavers
         return {
             Dom::Dt::Section{ L"Scene",
                 Dom::Dt::Value{ L"Theme", std::wstring{ PathArt::Themes::allThemes.front().name } },
-                Dom::Dt::Value{ L"Particles", std::wstring{ PathArt::Controls::k_weatherEffectNames.front() } },
+                Dom::Dt::Value{ L"Particles", std::wstring{ PathArt::k_weatherEffectNames.front() } },
                 Dom::Dt::Value{ L"Lightning", std::wstring{ L"Theme default" } }
             },
             Dom::Dt::Section{ L"View", std::move(saver.viewSchema) },
@@ -159,19 +160,10 @@ namespace ClaFiScreensavers
         auto& appearance = app.config().childSection(L"Scene");
         if (scene->offersThemes())
         {
-            const auto& themes = PathArt::Themes::allThemes;
-            const auto found = std::ranges::find(themes, (appearance / L"Theme").get<std::wstring>(), &PathArt::SceneTheme::name);
-            if (found != themes.end())
-                theme = found - themes.begin();
-
-            const auto& names = PathArt::Controls::k_weatherEffectNames;
-            const auto effect = std::ranges::find(names, (appearance / L"Particles").get<std::wstring>());
-            if (effect != names.end())
-                weather.effect = static_cast<PathArt::WeatherEffect>(effect - names.begin());
-
-            const std::wstring lightning = (appearance / L"Lightning").get<std::wstring>();
-            if (lightning == L"On" || lightning == L"Off")
-                weather.lightning = lightning == L"On";
+            if (const auto found = PathArt::Themes::themeNamed((appearance / L"Theme").get<std::wstring>()))
+                theme = *found;
+            weather.readNames((appearance / L"Particles").get<std::wstring>(),
+                (appearance / L"Lightning").get<std::wstring>());
 
             scene->wearTheme(theme);
             scene->setWeather(weather);
@@ -190,8 +182,8 @@ namespace ClaFiScreensavers
         {
             Dom::Section& appearance = m_app.config().childSection(L"Scene");
             (appearance / L"Theme").set(std::wstring{ PathArt::Themes::allThemes[theme].name });
-            (appearance / L"Particles").set(std::wstring{ PathArt::Controls::k_weatherEffectNames[static_cast<std::size_t>(weather.effect)] });
-            (appearance / L"Lightning").set(std::wstring{ !weather.lightning ? L"Theme default" : *weather.lightning ? L"On" : L"Off" });
+            (appearance / L"Particles").set(std::wstring{ PathArt::weatherEffectName(weather.effect) });
+            (appearance / L"Lightning").set(std::wstring{ PathArt::lightningName(weather.lightning, L"Theme default") });
         }
         m_app.config().saveOrThrow();
     }

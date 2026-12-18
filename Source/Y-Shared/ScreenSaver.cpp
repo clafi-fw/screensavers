@@ -11,6 +11,7 @@
 import ClaFi.Platform.Windows;
 import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.Controls.Panel;
+import ClaFi.Core.Graphics.Canvas;
 import ClaFi.Core.Foundation;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.UpdateCheck;
@@ -102,7 +103,7 @@ namespace
             std::max(1, MulDiv(area.height(), scale, 100)) };
         if (!scaled)
             scaled = std::make_unique<Graphics::Canvas>(std::make_unique<Graphics::Cpu::CpuBackend>(size));
-        else if (scaled->width() != size.x || scaled->height() != size.y)
+        else if (scaled->size() != size)
             scaled->resize(size);
         if (const auto* bitmap = drawFrame(scene, *scaled, size, seconds))
         {
@@ -298,11 +299,10 @@ namespace
             const int scale = gpu || m_parent ? 100 : appContext().renderScalePercent();
             if (scale == 100)
             {
+                std::optional<Graphics::ScopedCanvasClip> clip;
                 if (m_parent)
-                    canvas.pushClip(bounds);
+                    clip.emplace(canvas, bounds);
                 drawScene(*m_settings.scene, canvas, bounds, seconds);
-                if (m_parent)
-                    canvas.popClip();
                 return;
             }
 

@@ -131,7 +131,7 @@ namespace ClaFiScreensavers
         const IntSize size = area.dimensions().toInt();
         if (size.x <= 0 || size.y <= 0)
             return;
-        if (size.x != m_canvas.width() || size.y != m_canvas.height())
+        if (size != m_canvas.size())
             m_canvas.resize(size);
         if (!m_tick.active())
         {
@@ -290,7 +290,7 @@ namespace ClaFiScreensavers
         void addChoice(std::wstring text, std::wstring id, std::wstring dimensions = {})
         {
             auto& button = m_choices.add<ScreenChoice>(Text{std::move(text)}, Text{std::move(dimensions)});
-            button.onGetState([this, id](GetStateEvent& e) { e.state.selected = m_settings.selectedScreen == id; });
+            button.bindChoiceState([this, id]() { return m_settings.selectedScreen == id; });
             button.onClick([this, id](ClickEvent&) { select(id); });
         }
         void select(const std::wstring& id)
