@@ -221,7 +221,7 @@ namespace ClaFiScreensavers
                 FloatRect tile{layout.left + (r.left - desktop.left) * scale, layout.top + (r.top - desktop.top) * scale,
                     layout.left + (r.right - desktop.left) * scale, layout.top + (r.bottom - desktop.top) * scale};
                 m_tiles.push_back(tile);
-                tile.inflate(-std::min(event.scale(2), std::min(tile.width(), tile.height()) * 0.1f));
+                tile.inflate(-std::min(event.scale(2), tile.shortSide() * 0.1f));
                 const bool lit = m_settings.selectedScreen.empty() || screen.id == m_settings.selectedScreen;
                 event.canvas().fillRectangle(tile, lit ? colors.selectionRgb() : colors.surfaceRgb());
                 event.canvas().drawRectangle(tile, lit ? colors.indicatorRgb() : colors.textRgb(InkGrade::Strong),

@@ -81,7 +81,7 @@ namespace
             return option == L'c' ? std::optional{ Launch{ Mode::Settings } } : std::nullopt;
         if (command.front() == L':')
             command.remove_prefix(1);
-        else if (command.front() != L' ' && command.front() != L'\t')
+        else if (!isHorizontalBlank(command.front()))
             return {};
         trimLeft(command);
         const std::optional<UINT_PTR> value = parseNumber<UINT_PTR>(command);
