@@ -17,6 +17,7 @@ import ClaFi.Core.Context.UpdateCheck;
 import ClaFi.Core.DomEngine_Document;
 import ClaFi.Core.System.Animation;
 import ClaFi.Core.System.Events;
+import ClaFi.Core.System.UiTypes;
 import ClaFi.Core.System.Utils;
 import ClaFi.Core.TextEngine;
 import ClaFi.Core.TextEngine.Text;
@@ -480,8 +481,9 @@ namespace
             HRESULT hr = DwmRegisterThumbnail(output->window, input.sceneWindow, &output->mirror);
             if (SUCCEEDED(hr))
             {
-                const auto fit = FloatRect{0, 0, static_cast<float>(r.width()), static_cast<float>(r.height())}
-                    .fitRect(static_cast<float>(mirror->bounds.width()), static_cast<float>(mirror->bounds.height())).roundedOut();
+                const FloatRect area = FloatRect::FromDimensions({}, r.dimensions().toFloat());
+                const FloatSize size = mirror->bounds.dimensions().toFloat();
+                const IntRect fit = area.fitRect(size.x, size.y).roundedOut();
                 DWM_THUMBNAIL_PROPERTIES props{};
                 props.dwFlags = DWM_TNP_RECTDESTINATION | DWM_TNP_VISIBLE | DWM_TNP_SOURCECLIENTAREAONLY;
                 props.rcDestination = {fit.left, fit.top, fit.right, fit.bottom};
