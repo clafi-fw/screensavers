@@ -112,7 +112,7 @@ namespace ClaFiScreensavers
         {
             const auto size = FloatRect{0, 0, 360, 144}.fitRect(
                 static_cast<float>(screen->bounds.width()), static_cast<float>(screen->bounds.height())).dimensions();
-            setFixedSize(FixedSize{size.x, size.y});
+            setFixedSize(FixedSize{ size });
         }
         else
             pauseAnimation();
@@ -129,7 +129,7 @@ namespace ClaFiScreensavers
             event.canvas().fillRectangle(area, Color{0, 0, 0});
             return;
         }
-        const IntSize size{ static_cast<int>(area.width()), static_cast<int>(area.height()) };
+        const IntSize size = area.dimensions().toInt();
         if (size.x <= 0 || size.y <= 0)
             return;
         if (size.x != m_canvas.width() || size.y != m_canvas.height())
@@ -184,7 +184,7 @@ namespace ClaFiScreensavers
             onClick([this, select = std::move(select)](ClickEvent& event) {
                 const auto point = event.clickPos();
                 for (std::size_t i = 0; i < m_tiles.size() && i < m_screens.size(); ++i)
-                    if (m_tiles[i].contains(point.x, point.y))
+                    if (m_tiles[i].contains(point))
                     {
                         select(m_screens[i].id);
                         return;
