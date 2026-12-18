@@ -152,17 +152,18 @@ namespace ClaFiScreensavers
 
     void ScenePreview::showFullscreen(Control& owner)
     {
-        m_showingFullscreen = true;
-        pauseAnimation();
-        try
         {
-            previewPlayback(owner, m_settings);
+            const ScopedPushPop<bool> fullscreen{ m_showingFullscreen, true };
+            pauseAnimation();
+            try
+            {
+                previewPlayback(owner, m_settings);
+            }
+            catch (const std::exception& error)
+            {
+                showSettingsError(owner, L"Screen Saver Preview", Text{ fromUtf8(error.what()) });
+            }
         }
-        catch (const std::exception& error)
-        {
-            showSettingsError(owner, L"Screen Saver Preview", Text{ fromUtf8(error.what()) });
-        }
-        m_showingFullscreen = false;
         invalidate();
     }
 
