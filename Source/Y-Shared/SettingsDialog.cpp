@@ -142,7 +142,7 @@ namespace ClaFiScreensavers
             }
             m_tick.start();
         }
-        showScene(*m_settings.scene, area, IntRect{ 0, 0, size.x, size.y }.toFloat());
+        showScene(*m_settings.scene, area, IntRect::FromDimensions({}, size).toFloat());
         advanceView();
         const std::chrono::duration<double> elapsed = Clock::now() - m_start;
         if (const auto* bitmap = drawFrame(*m_settings.scene, m_canvas, size, m_startingSeconds + elapsed.count()))

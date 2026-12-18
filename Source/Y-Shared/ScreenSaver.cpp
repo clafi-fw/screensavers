@@ -84,19 +84,10 @@ namespace
         else if (command.front() != L' ' && command.front() != L'\t')
             return {};
         trimLeft(command);
-        if (command.empty())
+        const std::optional<UINT_PTR> value = parseNumber<UINT_PTR>(command);
+        if (!value)
             return {};
-        UINT_PTR value{};
-        for (const wchar_t ch : command)
-        {
-            if (ch < L'0' || ch > L'9')
-                return {};
-            const unsigned digit = ch - L'0';
-            if (value > (std::numeric_limits<UINT_PTR>::max() - digit) / 10)
-                return {};
-            value = value * 10 + digit;
-        }
-        const HWND parent = reinterpret_cast<HWND>(value);
+        const HWND parent = reinterpret_cast<HWND>(*value);
         if (!IsWindow(parent) && (parent || option == L'p'))
             return {};
         return Launch{ option == L'p' ? Mode::Preview : Mode::Settings, parent };
