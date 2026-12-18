@@ -204,14 +204,11 @@ namespace ClaFiScreensavers
             m_tiles.clear();
             if (m_screens.empty())
                 return;
-            auto desktop = m_screens.front().bounds;
-            for (const auto& screen : m_screens)
-            {
-                desktop.left = std::min(desktop.left, screen.bounds.left);
-                desktop.top = std::min(desktop.top, screen.bounds.top);
-                desktop.right = std::max(desktop.right, screen.bounds.right);
-                desktop.bottom = std::max(desktop.bottom, screen.bounds.bottom);
-            }
+            IntRect desktop{};
+            for (const Screen& screen : m_screens)
+                desktop.unionWith(screen.bounds);
+            if (desktop.empty())
+                return;
             auto area = event.controlBounds();
             area.inflate(-event.scale(4));
             if (area.empty())
@@ -424,7 +421,7 @@ namespace ClaFiScreensavers
         info.add<LabelWithTextLayout>(settingsFolderText(appContext()), WordWrap::Yes);
 
         StackPanel& footer = createBottomBar<StackPanel>(Orientation::Horizontal,
-            Elements::ToolBar, Radius{ 0.0f }, Padding{ 12, 8 }, Spacing{ 8 });
+            Elements::ToolBar, Radius{ 0.0f }, k_dialogBarPadding, Spacing{ 8 });
         auto& play = footer.add<Button>(L"Preview", HorizontalTextAnchor::Center);
         play.setFixedWidth(76);
         play.onClick([this, &play, &preview](ClickEvent&) {
