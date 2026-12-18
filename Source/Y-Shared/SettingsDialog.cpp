@@ -55,9 +55,8 @@ namespace ClaFiScreensavers
     static void showSettingsError(Control& owner, const std::wstring_view title, const Text& message)
     {
         MessageDialog dialog{ owner, title, message, MessageIcon::Error };
-        dialog.add(DialogAnswer::Ok);
         dialog.setPlacement(FormPlacement::Center, owner.form().geometry());
-        dialog.execute();
+        dialog.executeOk();
     }
 
     class PreviewHint : public LabelWithTextLayout
