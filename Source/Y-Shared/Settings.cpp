@@ -4,6 +4,7 @@
 #include "Settings.h"
 #include "Screens.h"
 
+import ClaFi.Core.System.Utils;
 import ClaFi.PathArt.Controls.SceneOptions;
 import ClaFi.Dom.Formats.ClaFi;
 import ClaFi.Core.Dom_StdSerializers;
@@ -221,18 +222,11 @@ namespace ClaFiScreensavers
         const auto folder = m_app.context().configFolder();
         const auto path = folder / L"Playback.cfg";
         const auto temporary = folder / std::format(L"Playback.{}.tmp", GetCurrentProcessId());
-        try
-        {
-            std::filesystem::create_directories(folder);
-            Dom::FileFormat::ClaFi{}.saveSectionToFileOrThrow(record, temporary);
-            std::filesystem::rename(temporary, path);
-        }
-        catch (const std::system_error&)
-        {
-            std::error_code ignored;
-            std::filesystem::remove(temporary, ignored);
-            throw;
-        }
+        std::filesystem::create_directories(folder);
+        replaceFile(path, temporary, [&](const std::filesystem::path& output) {
+            Dom::FileFormat::ClaFi{}.saveSectionToFileOrThrow(record, output);
+            return true;
+        });
     }
 
     void Settings::setPlaybackDisplay(const Screen* screen)
