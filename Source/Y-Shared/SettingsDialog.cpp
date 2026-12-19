@@ -290,8 +290,11 @@ namespace ClaFiScreensavers
         void addChoice(std::wstring text, std::wstring id, std::wstring dimensions = {})
         {
             auto& button = m_choices.add<ScreenChoice>(Text{std::move(text)}, Text{std::move(dimensions)});
-            button.bindChoiceState([this, id]() { return m_settings.selectedScreen == id; });
-            button.onClick([this, id](ClickEvent&) { select(id); });
+            button.bindChoice([this, id]() {
+                return m_settings.selectedScreen == id;
+            }, [this, id]() {
+                select(id);
+            });
         }
         void select(const std::wstring& id)
         {
