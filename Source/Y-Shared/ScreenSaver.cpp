@@ -25,6 +25,7 @@ import ClaFi.Core.TextEngine.Text;
 import ClaFi.Core.TextEngine.Types;
 import ClaFiApps.StarterTheme;
 import ClaFiApps.GraphicsDetection;
+import ClaFiApps.PlaybackClock;
 
 namespace ClaFiScreensavers
 {
@@ -135,7 +136,7 @@ namespace
 
         ~Playback() override
         {
-            stopFrameTimer();
+            m_frameTimer.close();
             if (m_window)
             {
                 if (m_parent)
@@ -160,15 +161,11 @@ namespace
             if (m_parent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
                 throw std::system_error(GetLastError(), std::system_category(), "Could not start the preview size timer");
             m_deadline = Clock::now();
-            m_timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION,
-                TIMER_MODIFY_STATE | SYNCHRONIZE);
-            if (!m_timer && GetLastError() == ERROR_INVALID_PARAMETER)
-                m_timer = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_MODIFY_STATE | SYNCHRONIZE);
-            if (!m_timer)
-                throw std::system_error(GetLastError(), std::system_category(), "Could not create the frame timer");
-            m_frameWait = CreateThreadpoolWait(frameReady, this, nullptr);
-            if (!m_frameWait || !scheduleFrame())
-                throw std::system_error(GetLastError(), std::system_category(), "Could not start the frame timer");
+            using Retry = ClaFiApps::WindowsFrameTimer::Retry;
+            if (const auto error = m_frameTimer.open(form(), Retry::OnUnsupportedResolution))
+                throw std::system_error(error, "Could not create the frame timer");
+            if (const auto error = scheduleFrame())
+                throw std::system_error(error, "Could not start the frame timer");
             nextFrame();
             if (m_updates)
             {
@@ -181,41 +178,13 @@ namespace
         static constexpr UINT_PTR k_previewSizeTimer = 1;
         using TimerTicks = std::chrono::duration<LONGLONG, std::ratio<1, 10'000'000>>;
 
-        static void CALLBACK frameReady(PTP_CALLBACK_INSTANCE, void* data, PTP_WAIT, TP_WAIT_RESULT)
-        {
-            auto& playback = *static_cast<Playback*>(data);
-            playback.m_frameDue.store(true);
-            ::InvalidateRect(playback.m_window, nullptr, FALSE);
-        }
-
-        void stopFrameTimer()
-        {
-            if (m_frameWait)
-            {
-                SetThreadpoolWait(m_frameWait, nullptr, nullptr);
-                WaitForThreadpoolWaitCallbacks(m_frameWait, TRUE);
-                CloseThreadpoolWait(m_frameWait);
-                m_frameWait = nullptr;
-            }
-            if (m_timer)
-            {
-                CloseHandle(m_timer);
-                m_timer = nullptr;
-            }
-        }
-
-        bool scheduleFrame()
+        [[nodiscard]] std::error_code scheduleFrame()
         {
             const auto now = Clock::now();
             m_deadline += m_interval;
             if (m_deadline <= now)
                 m_deadline = now + m_interval;
-            LARGE_INTEGER due{};
-            due.QuadPart = -std::chrono::ceil<TimerTicks>(m_deadline - now).count();
-            if (!SetWaitableTimer(m_timer, &due, 0, nullptr, nullptr, FALSE))
-                return false;
-            SetThreadpoolWait(m_frameWait, m_timer, nullptr);
-            return true;
+            return m_frameTimer.arm(m_deadline - now);
         }
 
         static LRESULT CALLBACK frameMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
@@ -226,7 +195,7 @@ namespace
             {
                 // A preview host in another process can destroy this window while
                 // GetMessage is waiting. Wake the form loop so it sees the closed handle.
-                playback.stopFrameTimer();
+                playback.m_frameTimer.close();
                 RemoveWindowSubclass(window, frameMessage, 1);
                 playback.m_window = nullptr;
                 PostThreadMessageW(GetCurrentThreadId(), WM_NULL, 0, 0);
@@ -236,11 +205,11 @@ namespace
                 playback.fitPreview();
                 return 0;
             }
-            if (message == WM_PAINT && playback.m_frameDue.exchange(false))
+            if (message == WM_PAINT && playback.m_frameTimer.takeFrame())
             {
                 playback.nextFrame();
                 const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
-                if (!playback.scheduleFrame())
+                if (playback.m_window && playback.scheduleFrame())
                     PostMessageW(window, WM_CLOSE, 0, 0);
                 return result;
             }
@@ -287,7 +256,7 @@ namespace
                     return;
                 bounds = bounds.fitRect(static_cast<float>(m_screenSize.x), static_cast<float>(m_screenSize.y));
             }
-            const double seconds = m_startingSeconds + std::chrono::duration<double>(Clock::now() - m_start).count();
+            const double seconds = m_time.seconds();
             const bool gpu = canvas.backend()->type() != Graphics::BackendType::Cpu;
             if (gpu && !canvas.backend()->getNativeRenderTarget())
             {
@@ -346,12 +315,9 @@ namespace
         IntSize m_previewSize{};
         IntSize m_screenSize{};
         std::unique_ptr<Graphics::Canvas> m_scaled;
-        const double m_startingSeconds{ m_settings.scene->playbackSeconds() };
-        Clock::time_point m_start{ Clock::now() };
-        HANDLE m_timer{};
-        PTP_WAIT m_frameWait{};
+        const PlaybackTime m_time{ m_settings.scene->playbackSeconds() };
+        ClaFiApps::WindowsFrameTimer m_frameTimer;
         HWND m_window{};
-        std::atomic_bool m_frameDue{};
         TimerTicks m_interval{};
         Clock::time_point m_deadline{};
     };
@@ -554,8 +520,9 @@ namespace
             if (!screens.empty())
             {
                 const IntRect& bounds = sceneScreen ? sceneScreen->bounds : screens.front().bounds;
-                const POINT center{ std::midpoint(bounds.left, bounds.right), std::midpoint(bounds.top, bounds.bottom) };
-                if (MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) != MonitorFromPoint(center, MONITOR_DEFAULTTONEAREST)
+                const IntPoint center = ClaFiApps::playbackDisplayCenter(bounds);
+                if (MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST)
+                    != MonitorFromPoint({ center.x, center.y }, MONITOR_DEFAULTTONEAREST)
                     && !SetWindowPos(window, nullptr, center.x, center.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE))
                     throw std::system_error(GetLastError(), std::system_category(), "Could not move the screen saver to its display");
             }
@@ -590,11 +557,7 @@ namespace ClaFiScreensavers
             const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(test.window()).handle();
             input.sceneWindow = window;
             GetCursorPos(&input.origin);
-            const IntRect bounds = screen->bounds;
-            if (!SetWindowPos(window, nullptr, std::midpoint(bounds.left, bounds.right),
-                std::midpoint(bounds.top, bounds.bottom), 1, 1, SWP_NOZORDER | SWP_NOACTIVATE))
-                throw std::system_error(GetLastError(), std::system_category(), "Could not select the playback display");
-            test.setFullscreen(true);
+            ClaFiApps::enterCalibrationFullscreen(test, screen->bounds);
             for (const Screen& other : screens)
             {
                 if (&other != screen)

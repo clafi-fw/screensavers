@@ -47,7 +47,6 @@ namespace ClaFiScreensavers
     using namespace ClaFi;
     using namespace ClaFi::Controls;
     using namespace ClaFi::PathArt::Controls;
-    using Clock = std::chrono::steady_clock;
 
     void previewPlayback(Control& owner, Settings&);
     void detectPlaybackGraphics(Control& owner, Settings&);
@@ -83,10 +82,9 @@ namespace ClaFiScreensavers
         Settings& m_settings;
         Graphics::Canvas m_canvas{ std::make_unique<Graphics::Cpu::CpuBackend>(IntSize{1, 1}) };
         bool m_connected{};
-        double m_startingSeconds{ m_settings.scene->playbackSeconds() };
-        Clock::time_point m_start{ Clock::now() };
+        PlaybackTime m_time{ m_settings.scene->playbackSeconds() };
     public:
-        PathArt::SceneTime time() const { return m_settings.scene->timeAt(m_startingSeconds + std::chrono::duration<double>(Clock::now() - m_start).count()); }
+        PathArt::SceneTime time() const { return m_settings.scene->timeAt(m_time.seconds()); }
     private:
         ClaFiApps::PlaybackClock m_tick;
         bool m_showingFullscreen{};
@@ -136,16 +134,12 @@ namespace ClaFiScreensavers
         if (!m_tick.active())
         {
             if (m_settings.scene->offersPlaybackResume())
-            {
-                m_startingSeconds = m_settings.scene->playbackSeconds();
-                m_start = Clock::now();
-            }
+                m_time = PlaybackTime{ m_settings.scene->playbackSeconds() };
             m_tick.start();
         }
         showScene(*m_settings.scene, area, FloatRect::FromSize(size.toFloat()));
         advanceView();
-        const std::chrono::duration<double> elapsed = Clock::now() - m_start;
-        if (const auto* bitmap = drawFrame(*m_settings.scene, m_canvas, size, m_startingSeconds + elapsed.count()))
+        if (const auto* bitmap = drawFrame(*m_settings.scene, m_canvas, size, m_time.seconds()))
             event.canvas().drawBitmap(*bitmap, area.topLeft());
     }
 
