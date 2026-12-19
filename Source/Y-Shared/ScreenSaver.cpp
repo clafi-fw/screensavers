@@ -292,10 +292,8 @@ namespace
         {
             if (!m_screenSize.x || m_notice.empty())
                 return;
-            auto area = event.controlBounds();
-            const float margin = event.scale(12);
+            FloatRect area = event.controlBounds().inflated(-event.scale(12));
             const float padding = event.scale(4);
-            area.inflate(-margin);
             if (area.shortSide() <= 2 * padding)
                 return;
             const auto size = textEngine().measureText(event.formContext(), m_notice,

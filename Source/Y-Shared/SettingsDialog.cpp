@@ -202,8 +202,7 @@ namespace ClaFiScreensavers
                 desktop.unionWith(screen.bounds);
             if (desktop.empty())
                 return;
-            auto area = event.controlBounds();
-            area.inflate(-event.scale(4));
+            const FloatRect area = event.controlBounds().inflated(-event.scale(4));
             if (area.empty())
                 return;
             const auto layout = area.fitRect(static_cast<float>(desktop.width()), static_cast<float>(desktop.height()));
@@ -211,9 +210,10 @@ namespace ClaFiScreensavers
             auto& colors = event.controlContext();
             for (const auto& screen : m_screens)
             {
-                const auto& r = screen.bounds;
-                FloatRect tile{layout.left + (r.left - desktop.left) * scale, layout.top + (r.top - desktop.top) * scale,
-                    layout.left + (r.right - desktop.left) * scale, layout.top + (r.bottom - desktop.top) * scale};
+                const IntRect& bounds = screen.bounds;
+                FloatRect tile = FloatRect::FromCorners(
+                    layout.topLeft() + (bounds.topLeft() - desktop.topLeft()).toFloat() * scale,
+                    layout.topLeft() + (bounds.bottomRight() - desktop.topLeft()).toFloat() * scale);
                 m_tiles.push_back(tile);
                 tile.inflate(-std::min(event.scale(2), tile.shortSide() * 0.1f));
                 const bool lit = m_settings.selectedScreen.empty() || screen.id == m_settings.selectedScreen;
