@@ -100,8 +100,10 @@ namespace
         double seconds, int scale, std::unique_ptr<Graphics::Canvas>& scaled)
     {
         const IntRect area = bounds.roundedOut();
-        const IntSize size{ std::max(1, MulDiv(area.width(), scale, 100)),
-            std::max(1, MulDiv(area.height(), scale, 100)) };
+        const IntSize size = IntSize{ 1 }.componentMax({
+            MulDiv(area.width(), scale, 100),
+            MulDiv(area.height(), scale, 100)
+        });
         if (!scaled)
             scaled = std::make_unique<Graphics::Canvas>(std::make_unique<Graphics::Cpu::CpuBackend>(size));
         else if (scaled->size() != size)
@@ -297,7 +299,7 @@ namespace
             if (area.shortSide() <= 2 * padding)
                 return;
             const auto size = textEngine().measureText(event.formContext(), m_notice,
-                MaxSize{area.width() - 2 * padding, area.height() - 2 * padding});
+                MaxSize{ area.dimensions() - FloatPoint{ 2 * padding } });
             area.left = area.right - size.x - 2 * padding;
             area.top = area.bottom - size.y - 2 * padding;
             event.canvas().fillRectangle(area, Color{0, 0, 0, 140});
