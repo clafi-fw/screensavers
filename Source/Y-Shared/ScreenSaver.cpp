@@ -10,6 +10,7 @@
 
 import ClaFi.Platform.Windows;
 import ClaFi.Platform.Windows.FormWindow;
+import ClaFi.Platform.Windows.Window;
 import ClaFi.Controls.Panel;
 import ClaFi.Core.Graphics.Canvas;
 import ClaFi.Core.Foundation;
@@ -464,6 +465,17 @@ namespace
         outputs.push_back(std::move(output));
     }
 
+    void enterPlaybackFullscreen(FormBase& form, const IntRect& bounds)
+    {
+        const HMONITOR monitor = MonitorFromRect(reinterpret_cast<const RECT*>(&bounds),
+            MONITOR_DEFAULTTONULL);
+        auto& window = static_cast<PlatformImplementation::Windows::Window&>(form.window());
+        if (const std::error_code error = window.enterFullscreenOn(monitor))
+        {
+            throw std::system_error(error, "Could not enter fullscreen on the playback display");
+        }
+    }
+
     int runPlayback(AppContext& context, Settings& settings, HWND parent, Control* owner = nullptr,
         UpdateCheck* updates = nullptr)
     {
@@ -527,16 +539,16 @@ namespace
             if (!screens.empty())
             {
                 const IntRect& bounds = sceneScreen ? sceneScreen->bounds : screens.front().bounds;
-                const IntPoint center = ClaFiApps::playbackDisplayCenter(bounds);
-                if (MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST)
-                    != MonitorFromPoint({ center.x, center.y }, MONITOR_DEFAULTTONEAREST)
-                    && !SetWindowPos(window, nullptr, center.x, center.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE))
-                    throw std::system_error(lastWindowsError(),
-                        "Could not move the screen saver to its display");
+                enterPlaybackFullscreen(form, bounds);
             }
-            form.setFullscreen(true);
-            if (!form.isFullscreen())
-                throw std::runtime_error("Could not switch the screen saver to full screen.");
+            else
+            {
+                form.setFullscreen(true);
+                if (!form.isFullscreen())
+                {
+                    throw std::runtime_error("Could not switch the screen saver to full screen.");
+                }
+            }
             if (!SetWindowSubclass(window, saverInput, 1, reinterpret_cast<DWORD_PTR>(&input)))
                 throw std::runtime_error("Could not enable full-screen input.");
             placeOutputs(screens, sceneScreen);
@@ -565,7 +577,7 @@ namespace ClaFiScreensavers
             const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(test.window()).handle();
             input.sceneWindow = window;
             GetCursorPos(&input.origin);
-            ClaFiApps::enterCalibrationFullscreen(test, screen->bounds);
+            enterPlaybackFullscreen(test, screen->bounds);
             for (const Screen& other : screens)
             {
                 if (&other != screen)
