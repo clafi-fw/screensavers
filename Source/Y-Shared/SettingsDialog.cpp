@@ -109,7 +109,7 @@ namespace ClaFiScreensavers
         m_connected = screen != nullptr;
         if (screen)
         {
-            const auto size = FloatRect{0, 0, 360, 144}.fitRect(
+            const FloatSize size = FloatRect::FromSize({ 360, 144 }).fitRect(
                 static_cast<float>(screen->bounds.width()), static_cast<float>(screen->bounds.height())).dimensions();
             setFixedSize(FixedSize{ size });
         }
@@ -436,7 +436,7 @@ namespace ClaFiScreensavers
         ok.onClick(this, &SettingsForm::accept);
         auto& cancel = footer.add<Button>(L"Cancel", HorizontalTextAnchor::Center);
         cancel.setFixedWidth(76);
-        cancel.onClick([this](ClickEvent&) { form().close(); });
+        cancel.onClick(&params.form, &FormBase::close);
         firstTab->select();
     }
 
