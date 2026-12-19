@@ -424,19 +424,19 @@ namespace ClaFiScreensavers
 
         StackPanel& footer = createBottomBar<StackPanel>(Orientation::Horizontal,
             Elements::ToolBar, Radius{ 0.0f }, k_dialogBarPadding, Spacing{ 8 });
-        auto& play = footer.add<Button>(L"Preview", HorizontalTextAnchor::Center);
-        play.setFixedWidth(76);
+        const auto addButton = [&footer](std::wstring_view caption) -> Button& {
+            Button& button = footer.add<Button>(caption, HorizontalTextAnchor::Center);
+            button.setFixedWidth(76);
+            return button;
+        };
+        Button& play = addButton(L"Preview");
         play.onClick([this, &play, &preview](ClickEvent&) {
             m_options->restorePreview();
             preview.showFullscreen(play);
         });
         footer.add<FlexSpacer>();
-        auto& ok = footer.add<Button>(L"OK", HorizontalTextAnchor::Center);
-        ok.setFixedWidth(76);
-        ok.onClick(this, &SettingsForm::accept);
-        auto& cancel = footer.add<Button>(L"Cancel", HorizontalTextAnchor::Center);
-        cancel.setFixedWidth(76);
-        cancel.onClick(&params.form, &FormBase::close);
+        addButton(L"OK").onClick(this, &SettingsForm::accept);
+        addButton(L"Cancel").onClick(&params.form, &FormBase::close);
         firstTab->select();
     }
 

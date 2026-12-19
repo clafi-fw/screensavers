@@ -116,8 +116,8 @@ namespace
                     columns[x] = (clip.left + x - area.left) * size.x / area.width();
                 for (int y = clip.top; y < clip.bottom; ++y)
                 {
-                    const auto* source = bitmap->data() + bitmap->stride() * ((y - area.top) * size.y / area.height());
-                    auto* row = view.scanLineAbs(static_cast<float>(clip.left), static_cast<float>(y));
+                    const Color* source = bitmap->pixel(0, (y - area.top) * size.y / area.height());
+                    auto* row = view.scanLineAbs({ clip.left, y });
                     for (const int column : columns)
                         *row++ = source[column];
                 }
