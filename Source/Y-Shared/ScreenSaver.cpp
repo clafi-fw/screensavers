@@ -295,7 +295,7 @@ namespace
             const float margin = event.scale(12);
             const float padding = event.scale(4);
             area.inflate(-margin);
-            if (area.width() <= 2 * padding || area.height() <= 2 * padding)
+            if (area.shortSide() <= 2 * padding)
                 return;
             const auto size = textEngine().measureText(event.formContext(), m_notice,
                 MaxSize{area.width() - 2 * padding, area.height() - 2 * padding});
