@@ -482,7 +482,8 @@ namespace
         PlaybackInput input{};
         Form<Playback> form{ context, parent ? WindowRole::Menu : WindowRole::Dialog,
             owner, settings, parent, updates };
-        const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(form.window()).handle();
+        auto& formWindow = static_cast<PlatformImplementation::Windows::FormWindow&>(form.window());
+        const HWND window = formWindow.handle();
         input.sceneWindow = window;
         GetCursorPos(&input.origin);
         if (parent)
@@ -525,7 +526,11 @@ namespace
                 placeOutputs(connected, sceneScreen);
             screens = std::move(connected);
         };
-        ScreenWatcher watch{window, refresh};
+        const ScopedEventConnection displayChange = formWindow.onDisplayChange(
+            [&](PlatformImplementation::Windows::DisplayChangeEvent& event) {
+                if (event.configurationChanged)
+                    refresh();
+            });
         // Showing and entering fullscreen can both paint synchronously.
         refresh();
         form.show();

@@ -320,7 +320,7 @@ namespace ClaFiScreensavers
         void accept();
         Settings& m_settings;
         SceneOptions* m_options{};
-        std::optional<ScreenWatcher> m_screenWatcher;
+        ScopedEventConnection m_displayChange;
         ScopedEventConnection m_detectionConnection;
         bool m_detecting{};
     };
@@ -395,8 +395,12 @@ namespace ClaFiScreensavers
             });
         addPage(L"Graphics").add<GraphicsSettings>();
         auto& screens = addPage(L"Screens").add<ScreenSettings>(settings, preview);
-        m_screenWatcher.emplace(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),
-            [&screens] { screens.refresh(); });
+        auto& window = static_cast<PlatformImplementation::Windows::FormWindow&>(form().window());
+        m_displayChange = window.onDisplayChange(
+            [&screens](PlatformImplementation::Windows::DisplayChangeEvent& event) {
+                if (event.configurationChanged)
+                    screens.refresh();
+            });
         tabs.strip().onCurrentItemChange([this, firstTab, &preview](CurrentItemChangeEvent& event) {
             if (event.previousItem == firstTab)
             {
