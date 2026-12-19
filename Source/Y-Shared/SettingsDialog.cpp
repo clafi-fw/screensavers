@@ -344,8 +344,8 @@ namespace ClaFiScreensavers
         tabs.pageControl().setBorder(Thickness::None);
         Tab* firstTab{};
         const auto addTab = [&tabs, &firstTab](const wchar_t* name) -> ScrollBox& {
-            auto& scroll = tabs.pageControl().add<ScrollBox>(ScrollBars::Auto);
-            Tab& tab = tabs.strip().addTab(Text{ name }, Padding{ 14, 6 }, Page{ scroll });
+            auto [scroll, tab] = tabs.addPage<ScrollBox>(
+                BodyProps{ ScrollBars::Auto }, Text{ name }, Padding{ 14, 6 });
             if (!firstTab)
                 firstTab = &tab;
             return scroll;
@@ -392,7 +392,7 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
-        m_detectionConnection = appContext().events().connect<DetectGraphicsSettingsEvent>(
+        m_detectionConnection = appContext().events().connect(
             [this](DetectGraphicsSettingsEvent& request) {
                 if (m_detecting)
                     return;
@@ -433,7 +433,7 @@ namespace ClaFiScreensavers
         footer.add<FlexSpacer>();
         auto& ok = footer.add<Button>(L"OK", HorizontalTextAnchor::Center);
         ok.setFixedWidth(76);
-        ok.onClick([this](ClickEvent&) { accept(); });
+        ok.onClick(this, &SettingsForm::accept);
         auto& cancel = footer.add<Button>(L"Cancel", HorizontalTextAnchor::Center);
         cancel.setFixedWidth(76);
         cancel.onClick([this](ClickEvent&) { form().close(); });

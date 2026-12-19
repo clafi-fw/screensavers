@@ -173,9 +173,7 @@ namespace
             if (m_updates)
             {
                 refreshUpdateNotice();
-                m_updateConnection = m_updates->onChange([this](UpdateCheckEvent&) {
-                    refreshUpdateNotice();
-                });
+                m_updateConnection = m_updates->onChange(this, &Playback::refreshUpdateNotice);
             }
         }
 
