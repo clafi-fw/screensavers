@@ -96,9 +96,15 @@ namespace
         return Launch{ option == L'p' ? Mode::Preview : Mode::Settings, parent };
     }
 
-    void drawScaledFrame(PathArt::Scene& scene, Graphics::Canvas& canvas, const FloatRect& bounds,
+    void drawPlaybackFrame(PathArt::Scene& scene, Graphics::Canvas& canvas, const FloatRect& bounds,
         double seconds, int scale, std::unique_ptr<Graphics::Canvas>& scaled)
     {
+        if (scale == 100)
+        {
+            drawScene(scene, canvas, bounds, seconds);
+            return;
+        }
+
         const IntRect area = bounds.roundedOut();
         const IntSize size = IntSize{ 1 }.componentMax({
             MulDiv(area.width(), scale, 100),
@@ -267,16 +273,10 @@ namespace
                 return;
             }
             const int scale = gpu || m_parent ? 100 : appContext().renderScalePercent();
-            if (scale == 100)
-            {
-                std::optional<Graphics::ScopedCanvasClip> clip;
-                if (m_parent)
-                    clip.emplace(canvas, bounds);
-                drawScene(*m_settings.scene, canvas, bounds, seconds);
-                return;
-            }
-
-            drawScaledFrame(*m_settings.scene, canvas, bounds, seconds, scale, m_scaled);
+            std::optional<Graphics::ScopedCanvasClip> clip;
+            if (m_parent)
+                clip.emplace(canvas, bounds);
+            drawPlaybackFrame(*m_settings.scene, canvas, bounds, seconds, scale, m_scaled);
         }
 
         void refreshUpdateNotice()
@@ -574,10 +574,7 @@ namespace ClaFiScreensavers
         };
         ClaFiApps::detectGraphicsSettings(owner, *settings.scene, [&](PathArt::Scene& scene, Graphics::Canvas& canvas, const FloatRect& bounds,
             int scale, double seconds) {
-            if (scale == 100)
-                drawScene(scene, canvas, bounds, seconds);
-            else
-                drawScaledFrame(scene, canvas, bounds, seconds, scale, scaled);
+            drawPlaybackFrame(scene, canvas, bounds, seconds, scale, scaled);
         }, place, [&outputs] { outputs.clear(); }, [&outputs] {
             for (const auto& output : outputs)
                 ShowWindow(output->window, SW_SHOWNOACTIVATE);

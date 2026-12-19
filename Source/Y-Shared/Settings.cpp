@@ -153,8 +153,7 @@ namespace ClaFiScreensavers
             automatic.set(false);
         }
         auto& views = app.config().childSection(L"View");
-        if (views.child(scene->name()))
-            scene->restorePlayback(views.childSection(scene->name()));
+        scene->restorePlaybackFrom(views);
         if (scene->offersPlaybackResume() && scene->resumePlayback())
             restorePlaybackTime();
         auto& appearance = app.config().childSection(L"Scene");
@@ -175,8 +174,7 @@ namespace ClaFiScreensavers
         auto& screens = m_app.config().childSection(L"Screens");
         (screens / L"ShowOn").set(selectedScreen);
         auto& views = m_app.config().childSection(L"View");
-        if (views.child(scene->name()))
-            scene->storePlayback(views.childSection(scene->name()));
+        scene->storePlaybackIn(views);
 
         if (scene->offersThemes())
         {
@@ -214,7 +212,6 @@ namespace ClaFiScreensavers
         const auto folder = m_app.context().configFolder();
         const auto path = folder / L"Playback.cfg";
         const auto temporary = folder / std::format(L"Playback.{}.tmp", GetCurrentProcessId());
-        std::filesystem::create_directories(folder);
         replaceFile(path, temporary, [&](const std::filesystem::path& output) {
             Dom::FileFormat::ClaFi{}.saveSectionToFileOrThrow(record, output);
             return true;
