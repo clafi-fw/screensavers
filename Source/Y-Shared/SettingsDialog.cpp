@@ -392,13 +392,13 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
-        m_detectionConnection = ScopedEventConnection{ appContext().events().connect<DetectGraphicsSettingsEvent>(
+        m_detectionConnection = appContext().events().connect<DetectGraphicsSettingsEvent>(
             [this](DetectGraphicsSettingsEvent& request) {
                 if (m_detecting)
                     return;
                 const ScopedPushPop<bool> detecting{ m_detecting, true };
                 detectPlaybackGraphics(request.sender(), m_settings);
-            }) };
+            });
         addPage(L"Graphics").add<GraphicsSettings>();
         auto& screens = addPage(L"Screens").add<ScreenSettings>(settings, preview);
         m_screenWatcher.emplace(static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle(),

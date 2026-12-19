@@ -173,9 +173,9 @@ namespace
             if (m_updates)
             {
                 refreshUpdateNotice();
-                m_updateConnection = ScopedEventConnection{ m_updates->onChange([this](UpdateCheckEvent&) {
+                m_updateConnection = m_updates->onChange([this](UpdateCheckEvent&) {
                     refreshUpdateNotice();
-                }) };
+                });
             }
         }
 
