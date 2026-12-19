@@ -59,10 +59,13 @@ namespace ClaFiScreensavers
 
         std::optional<std::wstring> readSettings(const std::wstring& key)
         {
+            constexpr std::size_t k_maxSettingsBytes = 1024 * 1024;
             DWORD bytes{};
             if (RegGetValueW(HKEY_CURRENT_USER, key.c_str(), L"Settings", RRF_RT_REG_SZ,
-                nullptr, nullptr, &bytes) != ERROR_SUCCESS || bytes < sizeof(wchar_t) || bytes > 1024 * 1024)
+                nullptr, nullptr, &bytes) != ERROR_SUCCESS || !inRange(bytes, sizeof(wchar_t), k_maxSettingsBytes))
+            {
                 return {};
+            }
 
             std::wstring data(bytes / sizeof(wchar_t) + 1, L'\0');
             if (RegGetValueW(HKEY_CURRENT_USER, key.c_str(), L"Settings", RRF_RT_REG_SZ,
