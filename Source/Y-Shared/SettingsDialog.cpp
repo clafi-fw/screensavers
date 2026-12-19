@@ -142,7 +142,7 @@ namespace ClaFiScreensavers
             }
             m_tick.start();
         }
-        showScene(*m_settings.scene, area, IntRect::FromDimensions({}, size).toFloat());
+        showScene(*m_settings.scene, area, FloatRect::FromSize(size.toFloat()));
         advanceView();
         const std::chrono::duration<double> elapsed = Clock::now() - m_start;
         if (const auto* bitmap = drawFrame(*m_settings.scene, m_canvas, size, m_startingSeconds + elapsed.count()))
@@ -261,7 +261,7 @@ namespace ClaFiScreensavers
         void refresh()
         {
             Screens screens = connectedDisplays();
-            if (screens == m_screens && !m_choices.controls().empty())
+            if (screens == m_screens && m_choices.hasControls())
                 return;
             m_screens = std::move(screens);
             m_map.topologyChanged();

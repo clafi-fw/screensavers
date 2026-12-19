@@ -14,7 +14,7 @@ namespace ClaFiScreensavers
     Graphics::Bitmap* drawFrame(PathArt::Scene& scene, Graphics::Canvas& canvas,
         const IntSize size, const double seconds)
     {
-        const IntRect frame = IntRect::FromDimensions({}, size);
+        const IntRect frame = IntRect::FromSize(size);
         canvas.beginPaint(nullptr, frame);
         drawScene(scene, canvas, frame.toFloat(), seconds);
         Graphics::Bitmap* bitmap{};

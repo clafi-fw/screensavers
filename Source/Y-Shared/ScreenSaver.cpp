@@ -108,7 +108,7 @@ namespace
         if (const auto* bitmap = drawFrame(scene, *scaled, size, seconds))
         {
             canvas.stagingDraw(bounds, [&](const Graphics::PixelView view, const Graphics::Matrix3x2&) {
-                const IntRect clip = IntRect::intersection(area, view.clippedBounds().roundedOut());
+                const IntRect clip = IntRect::intersection(area, view.clippedPixels());
                 if (clip.empty())
                     return;
                 std::vector<int> columns(clip.width());
@@ -481,7 +481,7 @@ namespace
             HRESULT hr = DwmRegisterThumbnail(output->window, input.sceneWindow, &output->mirror);
             if (SUCCEEDED(hr))
             {
-                const FloatRect area = FloatRect::FromDimensions({}, r.dimensions().toFloat());
+                const FloatRect area = FloatRect::FromSize(r.dimensions().toFloat());
                 const FloatSize size = mirror->bounds.dimensions().toFloat();
                 const IntRect fit = area.fitRect(size.x, size.y).roundedOut();
                 DWM_THUMBNAIL_PROPERTIES props{};
