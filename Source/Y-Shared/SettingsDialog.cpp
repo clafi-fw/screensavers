@@ -127,7 +127,7 @@ namespace ClaFiScreensavers
             return;
         }
         const IntSize size = area.dimensions().toInt();
-        if (size.x <= 0 || size.y <= 0)
+        if (!hasArea(size))
             return;
         if (size != m_canvas.size())
             m_canvas.resize(size);

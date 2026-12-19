@@ -159,7 +159,8 @@ namespace
             if (!SetWindowSubclass(m_window, frameMessage, 1, reinterpret_cast<DWORD_PTR>(this)))
                 throw std::runtime_error("Could not start screen saver playback.");
             if (m_parent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
-                throw std::system_error(GetLastError(), std::system_category(), "Could not start the preview size timer");
+                throw std::system_error(lastWindowsError(),
+                    "Could not start the preview size timer");
             m_deadline = Clock::now();
             using Retry = ClaFiApps::WindowsFrameTimer::Retry;
             if (const auto error = m_frameTimer.open(form(), Retry::OnUnsupportedResolution))
@@ -437,7 +438,7 @@ namespace
             MAKEINTATOM(windowClass), L"", WS_POPUP, r.left, r.top, r.width(), r.height(),
             input.sceneWindow, nullptr, GetModuleHandleW(nullptr), nullptr);
         if (!output->window)
-            throw std::system_error(GetLastError(), std::system_category(), "Could not create a screen saver window");
+            throw std::system_error(lastWindowsError(), "Could not create a screen saver window");
         if (!SetWindowSubclass(output->window, OutputWindow::windowProc, 1, reinterpret_cast<DWORD_PTR>(output.get())))
             throw std::runtime_error("Could not enable screen saver input.");
         if (mirror)
@@ -476,8 +477,13 @@ namespace
         {
             SetWindowLongPtrW(window, GWL_STYLE, WS_CHILD | WS_DISABLED | WS_CLIPSIBLINGS);
             SetLastError(ERROR_SUCCESS);
-            if (!SetParent(window, parent) && GetLastError() != ERROR_SUCCESS)
-                throw std::system_error(GetLastError(), std::system_category(), "Could not attach the screen saver preview");
+            if (!SetParent(window, parent))
+            {
+                if (const std::error_code error = lastWindowsError())
+                {
+                    throw std::system_error(error, "Could not attach the screen saver preview");
+                }
+            }
         }
         Screens screens;
         std::vector<std::unique_ptr<OutputWindow>> outputs;
@@ -488,7 +494,8 @@ namespace
                 const auto& r = host.bounds;
                 input.screenBounds = {r.left, r.top, r.right, r.bottom};
                 if (!SetWindowPos(window, HWND_TOPMOST, r.left, r.top, r.width(), r.height(), SWP_NOACTIVATE | SWP_NOOWNERZORDER))
-                    throw std::system_error(GetLastError(), std::system_category(), "Could not position the screen saver");
+                    throw std::system_error(lastWindowsError(),
+                        "Could not position the screen saver");
                 std::vector<std::unique_ptr<OutputWindow>> next;
                 for (const auto& screen : connected)
                     if (&screen != &host)
@@ -524,7 +531,8 @@ namespace
                 if (MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST)
                     != MonitorFromPoint({ center.x, center.y }, MONITOR_DEFAULTTONEAREST)
                     && !SetWindowPos(window, nullptr, center.x, center.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE))
-                    throw std::system_error(GetLastError(), std::system_category(), "Could not move the screen saver to its display");
+                    throw std::system_error(lastWindowsError(),
+                        "Could not move the screen saver to its display");
             }
             form.setFullscreen(true);
             if (!form.isFullscreen())

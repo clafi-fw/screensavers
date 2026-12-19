@@ -7,6 +7,8 @@
 #include <initguid.h>
 #include <ntddvdeo.h>
 
+import ClaFi.Core.System.Utils;
+
 namespace ClaFiScreensavers
 {
     namespace
@@ -30,7 +32,8 @@ namespace ClaFiScreensavers
             m_broadcastWindow = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE, L"STATIC", nullptr,
                 WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
             if (!m_broadcastWindow)
-                throw std::system_error(GetLastError(), std::system_category(), "Could not create the display observer");
+                throw std::system_error(ClaFi::lastWindowsError(),
+                    "Could not create the display observer");
             m_window = m_broadcastWindow;
         }
         if (!SetWindowSubclass(m_window, windowMessage, reinterpret_cast<UINT_PTR>(this), reinterpret_cast<DWORD_PTR>(this)))

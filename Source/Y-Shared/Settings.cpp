@@ -23,13 +23,13 @@ namespace ClaFiScreensavers
                 const std::wstring name = std::format(L"Local\\ClaFi Screensavers Playback {}", scene);
                 handle = CreateMutexW(nullptr, FALSE, name.c_str());
                 if (!handle)
-                    throw std::system_error(GetLastError(), std::system_category(), "Could not open playback lock");
+                    throw std::system_error(lastWindowsError(), "Could not open playback lock");
                 const DWORD result = WaitForSingleObject(handle, INFINITE);
                 if (result == WAIT_FAILED)
                 {
-                    const DWORD error = GetLastError();
+                    const std::error_code error = lastWindowsError();
                     CloseHandle(handle);
-                    throw std::system_error(error, std::system_category(), "Could not lock playback position");
+                    throw std::system_error(error, "Could not lock playback position");
                 }
             }
 
