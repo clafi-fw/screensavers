@@ -74,7 +74,7 @@ namespace
             return Launch{ Mode::Settings };
         if (command.size() < 2 || (command.front() != L'/' && command.front() != L'-'))
             return {};
-        const auto option = std::towlower(command[1]);
+        const auto option = lowerUnit(command[1]);
         if (option == L's' && command.size() == 2)
             return Launch{ Mode::Playback };
         if (option != L'p' && option != L'c')
