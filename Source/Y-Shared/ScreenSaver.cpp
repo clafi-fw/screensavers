@@ -465,6 +465,17 @@ namespace
         outputs.push_back(std::move(output));
     }
 
+    void addOtherOutputs(std::vector<std::unique_ptr<OutputWindow>>& outputs, PlaybackInput& input,
+        const Screens& screens, const Screen& host, const Settings& settings)
+    {
+        const Screen* mirror = settings.selectedScreen.empty() ? &host : nullptr;
+        for (const Screen& other : screens)
+        {
+            if (&other != &host)
+                addOutput(outputs, input, other, mirror);
+        }
+    }
+
     void enterPlaybackFullscreen(FormBase& form, const IntRect& bounds)
     {
         const HMONITOR monitor = MonitorFromRect(reinterpret_cast<const RECT*>(&bounds),
@@ -510,9 +521,7 @@ namespace
                     throw std::system_error(lastWindowsError(),
                         "Could not position the screen saver");
                 std::vector<std::unique_ptr<OutputWindow>> next;
-                for (const auto& screen : connected)
-                    if (&screen != &host)
-                        addOutput(next, input, screen, settings.selectedScreen.empty() ? sceneScreen : nullptr);
+                addOtherOutputs(next, input, connected, host, settings);
                 outputs.swap(next);
             }
             else
@@ -583,11 +592,7 @@ namespace ClaFiScreensavers
             input.sceneWindow = window;
             GetCursorPos(&input.origin);
             enterPlaybackFullscreen(test, screen->bounds);
-            for (const Screen& other : screens)
-            {
-                if (&other != screen)
-                    addOutput(outputs, input, other, settings.selectedScreen.empty() ? screen : nullptr);
-            }
+            addOtherOutputs(outputs, input, screens, *screen, settings);
         };
         ClaFiApps::detectGraphicsSettings(owner, *settings.scene, [&](PathArt::Scene& scene, Graphics::Canvas& canvas, const FloatRect& bounds,
             int scale, double seconds) {
