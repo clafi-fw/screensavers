@@ -13,6 +13,7 @@ import ClaFi.Platform.Windows.FormWindow;
 import ClaFi.Platform.Windows.Window;
 import ClaFi.Controls.Panel;
 import ClaFi.Core.Graphics.Canvas;
+import ClaFi.Core.Graphics.Types;
 import ClaFi.Core.Foundation;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.UpdateCheck;
@@ -107,10 +108,8 @@ namespace
         }
 
         const IntRect area = bounds.roundedOut();
-        const IntSize size = IntSize{ 1 }.componentMax({
-            MulDiv(area.width(), scale, 100),
-            MulDiv(area.height(), scale, 100)
-        });
+        const float share = static_cast<float>(scale) / 100.0f;
+        const IntSize size = Graphics::roundedRenderSize(area.dimensions().toFloat() * share);
         if (!scaled)
             scaled = std::make_unique<Graphics::Canvas>(std::make_unique<Graphics::Cpu::CpuBackend>(size));
         else if (scaled->size() != size)
