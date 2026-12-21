@@ -321,8 +321,8 @@ namespace ClaFiScreensavers
         Settings& m_settings;
         SceneOptions* m_options{};
         ScopedEventConnection m_displayChange;
-        ScopedEventConnection m_detectionConnection;
-        bool m_detecting{};
+        ScopedEventConnection m_graphicsDetectionConnection;
+        bool m_detectingGraphics{};
     };
 
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
@@ -391,11 +391,11 @@ namespace ClaFiScreensavers
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
-        m_detectionConnection = appContext().events().connect(
+        m_graphicsDetectionConnection = appContext().events().connect(
             [this](DetectGraphicsSettingsEvent& request) {
-                if (m_detecting)
+                if (m_detectingGraphics)
                     return;
-                const ScopedPushPop<bool> detecting{ m_detecting, true };
+                const ScopedPushPop<bool> detectingGraphics{ m_detectingGraphics, true };
                 detectPlaybackGraphics(request.sender(), m_settings);
             });
         addPage(L"Graphics").add<GraphicsSettings>();

@@ -331,18 +331,19 @@ namespace
     struct PlaybackInput
     {
         HWND sceneWindow;
-        POINT origin;
+        POINT initialCursorPos;
         RECT screenBounds{};
-        bool measuring{};
+        bool detectingGraphics{};
     };
 
-    LRESULT CALLBACK saverInput(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
-        UINT_PTR, DWORD_PTR data)
+    LRESULT CALLBACK playbackInputSubclassProc(HWND window, UINT message, WPARAM wParam,
+        LPARAM lParam, UINT_PTR, DWORD_PTR data)
     {
         const auto& input = *reinterpret_cast<const PlaybackInput*>(data);
         // A mouse move cancels normal saver playback. A benchmark output can receive a
         // mouse move as soon as it appears under the pointer.
-        if (input.measuring && (message == WM_MOUSEMOVE || message == WM_MOUSEWHEEL || message == WM_MOUSEHWHEEL))
+        if (input.detectingGraphics
+            && (message == WM_MOUSEMOVE || message == WM_MOUSEWHEEL || message == WM_MOUSEHWHEEL))
             return DefSubclassProc(window, message, wParam, lParam);
         switch (message)
         {
@@ -372,7 +373,7 @@ namespace
         {
             POINT point{ GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
             ClientToScreen(window, &point);
-            if (point.x == input.origin.x && point.y == input.origin.y)
+            if (point.x == input.initialCursorPos.x && point.y == input.initialCursorPos.y)
                 break;
         }
             [[fallthrough]];
@@ -420,7 +421,8 @@ namespace
             // already belong to another window when the measurement returns.
             if (message == WM_NCDESTROY)
                 output.window = nullptr;
-            return saverInput(window, message, wParam, lParam, id, reinterpret_cast<DWORD_PTR>(&output.input));
+            return playbackInputSubclassProc(window, message, wParam, lParam, id,
+                reinterpret_cast<DWORD_PTR>(&output.input));
         }
     };
 
@@ -464,7 +466,7 @@ namespace
             if (FAILED(hr))
                 throw std::system_error(hr, std::system_category(), "Could not mirror the screen saver");
         }
-        if (!input.measuring)
+        if (!input.detectingGraphics)
             ShowWindow(output->window, SW_SHOWNOACTIVATE);
         outputs.push_back(std::move(output));
     }
@@ -500,7 +502,7 @@ namespace
         auto& formWindow = static_cast<PlatformImplementation::Windows::FormWindow&>(form.window());
         const HWND window = formWindow.handle();
         input.sceneWindow = window;
-        GetCursorPos(&input.origin);
+        GetCursorPos(&input.initialCursorPos);
         if (parent)
         {
             SetWindowLongPtrW(window, GWL_STYLE, WS_CHILD | WS_DISABLED | WS_CLIPSIBLINGS);
@@ -567,7 +569,8 @@ namespace
                     throw std::runtime_error("Could not switch the screen saver to full screen.");
                 }
             }
-            if (!SetWindowSubclass(window, saverInput, 1, reinterpret_cast<DWORD_PTR>(&input)))
+            if (!SetWindowSubclass(window, playbackInputSubclassProc, 1,
+                reinterpret_cast<DWORD_PTR>(&input)))
                 throw std::runtime_error("Could not enable full-screen input.");
             placeOutputs(screens, sceneScreen);
             SetForegroundWindow(window);
@@ -584,7 +587,7 @@ namespace ClaFiScreensavers
 {
     void detectPlaybackGraphics(ClaFi::Control& owner, Settings& settings)
     {
-        PlaybackInput input{ .measuring = true };
+        PlaybackInput input{ .detectingGraphics = true };
         std::vector<std::unique_ptr<OutputWindow>> outputs;
         std::unique_ptr<Graphics::Canvas> scaled;
         const auto place = [&](FormBase& test) {
@@ -594,7 +597,7 @@ namespace ClaFiScreensavers
                 throw std::runtime_error("The selected playback display is disconnected.");
             const HWND window = static_cast<PlatformImplementation::Windows::FormWindow&>(test.window()).handle();
             input.sceneWindow = window;
-            GetCursorPos(&input.origin);
+            GetCursorPos(&input.initialCursorPos);
             enterPlaybackFullscreen(test, screen->bounds);
             addOtherOutputs(outputs, input, screens, *screen, settings);
         };
