@@ -81,20 +81,23 @@ namespace ClaFiScreensavers
     private:
         Settings& m_settings;
         Graphics::Canvas m_canvas{ std::make_unique<Graphics::Cpu::CpuBackend>(IntSize{1, 1}) };
-        bool m_connected{};
-        PlaybackTime m_time{ m_settings.scene->playbackSeconds() };
+        bool m_screenConnected{};
+        PlaybackTime m_playbackTime{ m_settings.scene->playbackSeconds() };
     public:
-        PathArt::SceneTime time() const { return m_settings.scene->timeAt(m_time.seconds()); }
+        PathArt::SceneTime sceneTime() const
+        {
+            return m_settings.scene->timeAt(m_playbackTime.seconds());
+        }
     private:
-        ClaFiApps::PlaybackClock m_tick;
+        ClaFiApps::PlaybackClock m_playbackClock;
         bool m_showingFullscreen{};
     };
 
     ScenePreview::ScenePreview(const CreateParams& params, Settings& settings)
         : SceneViewPanel{ params, ClickTarget::Self }, m_settings{ settings },
-          m_tick{ params.form, [this] {
+          m_playbackClock{ params.form, [this] {
               if (form().isMinimized() || form().rectOfControl(this, true).empty())
-                  m_tick.stop();
+                  m_playbackClock.stop();
               else
                   invalidate();
           }, ClaFiApps::PlaybackDisplay::SelectedByHost }
@@ -104,7 +107,7 @@ namespace ClaFiScreensavers
 
     void ScenePreview::setScreen(const Screen* screen)
     {
-        m_connected = screen != nullptr;
+        m_screenConnected = screen != nullptr;
         if (screen)
         {
             const FloatSize size = FloatRect::FromSize({ 360, 144 }).fitRect(
@@ -121,7 +124,7 @@ namespace ClaFiScreensavers
         if (m_showingFullscreen)
             return;
         const FloatRect area = event.controlBounds();
-        if (!m_connected)
+        if (!m_screenConnected)
         {
             event.canvas().fillRectangle(area, Color{0, 0, 0});
             return;
@@ -131,15 +134,15 @@ namespace ClaFiScreensavers
             return;
         if (size != m_canvas.size())
             m_canvas.resize(size);
-        if (!m_tick.active())
+        if (!m_playbackClock.active())
         {
             if (m_settings.scene->offersPlaybackResume())
-                m_time = PlaybackTime{ m_settings.scene->playbackSeconds() };
-            m_tick.start();
+                m_playbackTime = PlaybackTime{ m_settings.scene->playbackSeconds() };
+            m_playbackClock.start();
         }
         showScene(*m_settings.scene, area, FloatRect::FromSize(size.toFloat()));
         advanceView();
-        if (const auto* bitmap = drawFrame(*m_settings.scene, m_canvas, size, m_time.seconds()))
+        if (const auto* bitmap = drawFrame(*m_settings.scene, m_canvas, size, m_playbackTime.seconds()))
             event.canvas().drawBitmap(*bitmap, area.topLeft());
     }
 
@@ -162,7 +165,7 @@ namespace ClaFiScreensavers
 
     void ScenePreview::pauseAnimation()
     {
-        m_tick.stop();
+        m_playbackClock.stop();
         clearScene();
     }
 
@@ -389,7 +392,7 @@ namespace ClaFiScreensavers
                 settings.scene->setSwitch(switchIndex, !settings.scene->isSwitchOn(switchIndex));
             },
             .viewChanged = [&preview] { preview.invalidate(); },
-            .time = [&preview] { return preview.time(); }
+            .time = [&preview] { return preview.sceneTime(); }
         });
         m_graphicsDetectionConnection = appContext().events().connect(
             [this](DetectGraphicsSettingsEvent& request) {
