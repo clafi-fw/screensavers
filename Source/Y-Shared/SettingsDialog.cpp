@@ -250,12 +250,14 @@ namespace ClaFiScreensavers
     public:
         ScreenSettings(const CreateParams& params, Settings& settings, ScenePreview& preview)
             : StackPanel{params, Orientation::Vertical, Spacing{4}}, m_settings{settings}, m_preview{preview},
-              m_map{add<ScreenMap>(m_screens, settings, [this](const std::wstring& id) { select(id); })},
-              m_choices{addDisplayChoices()}
+              m_map{add<ScreenMap>(m_screens, settings, [this](const std::wstring& id) {
+                  selectDisplay(id);
+              })},
+              m_choices{createDisplayChoicePanel()}
         {
-            refresh();
+            refreshDisplayChoices();
         }
-        void refresh()
+        void refreshDisplayChoices()
         {
             Screens screens = connectedDisplays();
             if (screens == m_screens && m_choices.hasControls())
@@ -263,37 +265,38 @@ namespace ClaFiScreensavers
             m_screens = std::move(screens);
             m_map.topologyChanged();
             m_choices.clearControls();
-            addChoice(L"Mirror", {});
+            addDisplayChoice(L"Mirror", {});
             for (std::size_t index = 0; index < m_screens.size(); ++index)
             {
                 const Screen& screen = m_screens[index];
                 std::wstring label = std::to_wstring(index + 1);
                 if (!screen.model.empty())
                     label += L" \u2014 " + screen.model;
-                addChoice(std::format(L"Show on display {}{}", label, screen.primary ? L" \u2014 primary" : L""),
+                addDisplayChoice(std::format(L"Show on display {}{}", label,
+                    screen.primary ? L" \u2014 primary" : L""),
                     screen.id, std::format(L"({} \u00d7 {})", screen.bounds.width(), screen.bounds.height()));
             }
             if (!m_settings.selectedScreen.empty() && !playbackScreen(m_screens, m_settings.selectedScreen))
-                addChoice(L"Show on disconnected display", m_settings.selectedScreen);
+                addDisplayChoice(L"Show on disconnected display", m_settings.selectedScreen);
             updateSelection();
         }
     private:
-        StackPanel& addDisplayChoices()
+        StackPanel& createDisplayChoicePanel()
         {
             add<Divider>();
             return add<StackPanel>(Orientation::Vertical, Spacing{ 4 });
         }
 
-        void addChoice(std::wstring text, std::wstring id, std::wstring dimensions = {})
+        void addDisplayChoice(std::wstring text, std::wstring id, std::wstring dimensions = {})
         {
             auto& button = m_choices.add<ScreenChoice>(Text{std::move(text)}, Text{std::move(dimensions)});
             button.bindChoice([this, id]() {
                 return m_settings.selectedScreen == id;
             }, [this, id]() {
-                select(id);
+                selectDisplay(id);
             });
         }
-        void select(const std::wstring& id)
+        void selectDisplay(const std::wstring& id)
         {
             m_settings.selectedScreen = id;
             updateSelection();
@@ -407,7 +410,7 @@ namespace ClaFiScreensavers
         m_displayChange = window.onDisplayChange(
             [&screens](PlatformImplementation::Windows::DisplayChangeEvent& event) {
                 if (event.configurationChanged)
-                    screens.refresh();
+                    screens.refreshDisplayChoices();
             });
         tabs.tabStrip().onCurrentItemChange([this, firstTab, &preview](CurrentItemChangeEvent& event) {
             if (event.previousItem == firstTab)
