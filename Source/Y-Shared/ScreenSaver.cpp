@@ -138,7 +138,8 @@ namespace
     {
     public:
         Playback(const CreateParams& params, Settings& settings, HWND previewParent, UpdateCheck* updates = nullptr)
-            : Panel{ params }, m_settings{ settings }, m_parent{ previewParent }, m_updates{ updates }
+            : Panel{ params }, m_settings{ settings }, m_previewParent{ previewParent },
+              m_updates{ updates }
         {
         }
 
@@ -147,9 +148,9 @@ namespace
             m_frameTimer.close();
             if (m_window)
             {
-                if (m_parent)
+                if (m_previewParent)
                     KillTimer(m_window, k_previewSizeTimer);
-                RemoveWindowSubclass(m_window, frameMessage, 1);
+                RemoveWindowSubclass(m_window, windowSubclassProc, 1);
             }
         }
 
@@ -164,9 +165,10 @@ namespace
         void start()
         {
             m_window = handle();
-            if (!SetWindowSubclass(m_window, frameMessage, 1, reinterpret_cast<DWORD_PTR>(this)))
+            if (!SetWindowSubclass(m_window, windowSubclassProc, 1,
+                reinterpret_cast<DWORD_PTR>(this)))
                 throw std::runtime_error("Could not start screen saver playback.");
-            if (m_parent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
+            if (m_previewParent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
                 throw std::system_error(lastWindowsError(),
                     "Could not start the preview size timer");
             m_deadline = Clock::now();
@@ -197,8 +199,8 @@ namespace
             return m_frameTimer.arm(m_deadline - now);
         }
 
-        static LRESULT CALLBACK frameMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam,
-            UINT_PTR, DWORD_PTR data)
+        static LRESULT CALLBACK windowSubclassProc(HWND window, UINT message, WPARAM wParam,
+            LPARAM lParam, UINT_PTR, DWORD_PTR data)
         {
             auto& playback = *reinterpret_cast<Playback*>(data);
             if (message == WM_DESTROY)
@@ -206,13 +208,13 @@ namespace
                 // A preview host in another process can destroy this window while
                 // GetMessage is waiting. Wake the form loop so it sees the closed handle.
                 playback.m_frameTimer.close();
-                RemoveWindowSubclass(window, frameMessage, 1);
+                RemoveWindowSubclass(window, windowSubclassProc, 1);
                 playback.m_window = nullptr;
                 PostThreadMessageW(GetCurrentThreadId(), WM_NULL, 0, 0);
             }
-            if (message == WM_TIMER && wParam == k_previewSizeTimer && playback.m_parent)
+            if (message == WM_TIMER && wParam == k_previewSizeTimer && playback.m_previewParent)
             {
-                playback.fitPreview();
+                playback.resizeToPreviewParent();
                 return 0;
             }
             if (message == WM_PAINT && playback.m_frameTimer.consumeFrameSignal())
@@ -231,10 +233,10 @@ namespace
             return static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle();
         }
 
-        void fitPreview()
+        void resizeToPreviewParent()
         {
             RECT bounds{};
-            if (GetParent(handle()) != m_parent || !GetClientRect(m_parent, &bounds))
+            if (GetParent(handle()) != m_previewParent || !GetClientRect(m_previewParent, &bounds))
             {
                 PostMessageW(handle(), WM_CLOSE, 0, 0);
                 return;
@@ -247,8 +249,8 @@ namespace
 
         void nextFrame()
         {
-            if (m_parent)
-                fitPreview();
+            if (m_previewParent)
+                resizeToPreviewParent();
             if (m_screenSize.x)
                 invalidate();
         }
@@ -259,7 +261,7 @@ namespace
             auto bounds = event.controlBounds();
             if (bounds.empty())
                 return;
-            if (!m_screenSize.x || m_parent)
+            if (!m_screenSize.x || m_previewParent)
             {
                 canvas.fillRectangle(bounds, Color{0, 0, 0});
                 if (!m_screenSize.x)
@@ -273,9 +275,9 @@ namespace
                 appContext().backendChoice()->set(BackendChoice::Cpu);
                 return;
             }
-            const int scale = gpu || m_parent ? 100 : appContext().renderScalePercent();
+            const int scale = gpu || m_previewParent ? 100 : appContext().renderScalePercent();
             std::optional<Graphics::ScopedCanvasClip> clip;
-            if (m_parent)
+            if (m_previewParent)
                 clip.emplace(canvas, bounds);
             drawPlaybackFrame(*m_settings.scene, canvas, bounds, seconds, scale, m_scaled);
         }
@@ -310,7 +312,7 @@ namespace
         }
 
         Settings& m_settings;
-        HWND m_parent;
+        HWND m_previewParent;
         UpdateCheck* m_updates;
         Text m_notice;
         ScopedEventConnection m_updateConnection;
