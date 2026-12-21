@@ -170,8 +170,9 @@ namespace
                 throw std::system_error(lastWindowsError(),
                     "Could not start the preview size timer");
             m_deadline = Clock::now();
-            using Retry = ClaFiApps::WindowsFrameTimer::Retry;
-            if (const auto error = m_frameTimer.open(form(), Retry::OnUnsupportedResolution))
+            using FallbackPolicy = ClaFiApps::WindowsFrameTimer::FallbackPolicy;
+            const auto policy = FallbackPolicy::OnUnsupportedResolution;
+            if (const auto error = m_frameTimer.open(form(), policy))
                 throw std::system_error(error, "Could not create the frame timer");
             if (const auto error = scheduleFrame())
                 throw std::system_error(error, "Could not start the frame timer");
@@ -214,7 +215,7 @@ namespace
                 playback.fitPreview();
                 return 0;
             }
-            if (message == WM_PAINT && playback.m_frameTimer.takeFrame())
+            if (message == WM_PAINT && playback.m_frameTimer.consumeFrameSignal())
             {
                 playback.nextFrame();
                 const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
