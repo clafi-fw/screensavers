@@ -165,11 +165,11 @@ namespace
 
         void start()
         {
-            m_window = handle();
+            m_window = windowHandle();
             if (!SetWindowSubclass(m_window, windowSubclassProc, 1,
                 reinterpret_cast<DWORD_PTR>(this)))
                 throw std::runtime_error("Could not start screen saver playback.");
-            if (m_previewParent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
+            if (m_previewParent && !SetTimer(windowHandle(), k_previewSizeTimer, 250, nullptr))
                 throw std::system_error(lastWindowsError(),
                     "Could not start the preview size timer");
             m_nextFrameDeadline = Clock::now();
@@ -179,7 +179,7 @@ namespace
                 throw std::system_error(error, "Could not create the frame timer");
             if (const auto error = scheduleFrame())
                 throw std::system_error(error, "Could not start the frame timer");
-            nextFrame();
+            requestFramePaint();
             if (m_updates)
             {
                 refreshUpdateNotice();
@@ -220,7 +220,7 @@ namespace
             }
             if (message == WM_PAINT && playback.m_frameTimer.consumeFrameSignal())
             {
-                playback.nextFrame();
+                playback.requestFramePaint();
                 const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
                 if (playback.m_window && playback.scheduleFrame())
                     PostMessageW(window, WM_CLOSE, 0, 0);
@@ -229,7 +229,7 @@ namespace
             return DefSubclassProc(window, message, wParam, lParam);
         }
 
-        HWND handle() const
+        HWND windowHandle() const
         {
             return static_cast<PlatformImplementation::Windows::FormWindow&>(form().window()).handle();
         }
@@ -237,18 +237,18 @@ namespace
         void resizeToPreviewParent()
         {
             RECT bounds{};
-            if (GetParent(handle()) != m_previewParent || !GetClientRect(m_previewParent, &bounds))
+            if (GetParent(windowHandle()) != m_previewParent || !GetClientRect(m_previewParent, &bounds))
             {
-                PostMessageW(handle(), WM_CLOSE, 0, 0);
+                PostMessageW(windowHandle(), WM_CLOSE, 0, 0);
                 return;
             }
             const IntSize size{ bounds.right, bounds.bottom };
             if (size != m_previewSize
-                && SetWindowPos(handle(), nullptr, 0, 0, size.x, size.y, SWP_NOZORDER | SWP_NOACTIVATE))
+                && SetWindowPos(windowHandle(), nullptr, 0, 0, size.x, size.y, SWP_NOZORDER | SWP_NOACTIVATE))
                 m_previewSize = size;
         }
 
-        void nextFrame()
+        void requestFramePaint()
         {
             if (m_previewParent)
                 resizeToPreviewParent();
@@ -471,8 +471,8 @@ namespace
         outputs.push_back(std::move(output));
     }
 
-    void addOtherOutputs(std::vector<std::unique_ptr<OutputWindow>>& outputs, PlaybackInput& input,
-        const Screens& screens, const Screen& host, const Settings& settings)
+    void addWindowsForOtherDisplays(std::vector<std::unique_ptr<OutputWindow>>& outputs,
+        PlaybackInput& input, const Screens& screens, const Screen& host, const Settings& settings)
     {
         const Screen* mirror = settings.selectedScreen.empty() ? &host : nullptr;
         for (const Screen& other : screens)
@@ -527,7 +527,7 @@ namespace
                     throw std::system_error(lastWindowsError(),
                         "Could not position the screen saver");
                 std::vector<std::unique_ptr<OutputWindow>> next;
-                addOtherOutputs(next, input, connected, host, settings);
+                addWindowsForOtherDisplays(next, input, connected, host, settings);
                 outputs.swap(next);
             }
             else
@@ -599,7 +599,7 @@ namespace ClaFiScreensavers
             input.sceneWindow = window;
             GetCursorPos(&input.initialCursorPos);
             enterPlaybackFullscreen(test, screen->bounds);
-            addOtherOutputs(outputs, input, screens, *screen, settings);
+            addWindowsForOtherDisplays(outputs, input, screens, *screen, settings);
         };
         ClaFiApps::detectGraphicsSettings(owner, *settings.scene, [&](PathArt::Scene& scene, Graphics::Canvas& canvas, const FloatRect& bounds,
             int scale, double seconds) {
