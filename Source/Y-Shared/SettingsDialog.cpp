@@ -333,7 +333,7 @@ namespace ClaFiScreensavers
         const Text title{ settings.scene->name(), L" settings" };
         form().setWindowTitle(title.plainText());
         createTopBar<DialogTitle>(title, TitleButtons::Close);
-        TabbedBox& tabs = createBody<TabbedBox>(TabsOrientation::HorizontalTop);
+        TabbedBox& tabs = createBody<TabbedBox>(TabPlacement::Top);
         tabs.pageControl().setRadius(0.0f);
         tabs.pageControl().setBorder(Thickness::None);
         Tab* firstTab{};
@@ -367,7 +367,7 @@ namespace ClaFiScreensavers
             scenePage.add<Divider>();
         }
         m_options = &scenePage.add<SceneOptions>(*settings.scene, SceneOptionBindings{
-            .theme = settings.theme, .weather = settings.weather,
+            .selectedThemeIndex = settings.theme, .weather = settings.weather,
             .setTheme = [&settings](std::size_t index, SceneOptionEdit edit) {
                 if (edit == SceneOptionEdit::Pick)
                     settings.theme = index;
@@ -381,8 +381,13 @@ namespace ClaFiScreensavers
             .setLook = [&settings](std::size_t index, SceneOptionEdit) {
                 settings.scene->setLook(static_cast<PathArt::SceneLook>(index));
             },
-            .choose = [&settings](std::size_t choice, std::size_t option) { settings.scene->chooseOption(choice, option); },
-            .toggle = [&settings](std::size_t index) { settings.scene->setSwitch(index, !settings.scene->isSwitchOn(index)); },
+            .chooseOption = [&settings](const std::size_t choiceIndex,
+                const std::size_t optionIndex) {
+                settings.scene->chooseOption(choiceIndex, optionIndex);
+            },
+            .toggleSwitch = [&settings](const std::size_t switchIndex) {
+                settings.scene->setSwitch(switchIndex, !settings.scene->isSwitchOn(switchIndex));
+            },
             .viewChanged = [&preview] { preview.invalidate(); },
             .time = [&preview] { return preview.time(); }
         });
@@ -401,11 +406,11 @@ namespace ClaFiScreensavers
                 if (event.configurationChanged)
                     screens.refresh();
             });
-        tabs.strip().onCurrentItemChange([this, firstTab, &preview](CurrentItemChangeEvent& event) {
+        tabs.tabStrip().onCurrentItemChange([this, firstTab, &preview](CurrentItemChangeEvent& event) {
             if (event.previousItem == firstTab)
             {
                 preview.pauseAnimation();
-                m_options->restorePreview();
+                m_options->restoreSelectedOptions();
             }
         });
 
@@ -429,7 +434,7 @@ namespace ClaFiScreensavers
         };
         Button& play = addButton(L"Preview");
         play.onClick([this, &play, &preview](ClickEvent&) {
-            m_options->restorePreview();
+            m_options->restoreSelectedOptions();
             preview.showFullscreen(play);
         });
         footer.add<FlexSpacer>();
@@ -440,7 +445,7 @@ namespace ClaFiScreensavers
 
     void SettingsForm::accept()
     {
-        m_options->restorePreview();
+        m_options->restoreSelectedOptions();
         try
         {
             m_settings.save();
