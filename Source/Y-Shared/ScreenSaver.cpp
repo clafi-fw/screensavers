@@ -157,7 +157,8 @@ namespace
         void setScreen(const Screen* screen)
         {
             m_settings.setPlaybackDisplay(screen);
-            m_interval = TimerTicks{ static_cast<LONGLONG>(std::ceil(10'000'000.0 / appContext().playbackFrameRate())) };
+            m_frameInterval = TimerTicks{ static_cast<LONGLONG>(
+                std::ceil(10'000'000.0 / appContext().playbackFrameRate())) };
             m_screenSize = screen ? screen->bounds.dimensions() : IntSize{};
             invalidate();
         }
@@ -171,7 +172,7 @@ namespace
             if (m_previewParent && !SetTimer(handle(), k_previewSizeTimer, 250, nullptr))
                 throw std::system_error(lastWindowsError(),
                     "Could not start the preview size timer");
-            m_deadline = Clock::now();
+            m_nextFrameDeadline = Clock::now();
             using FallbackPolicy = ClaFiApps::WindowsFrameTimer::FallbackPolicy;
             const auto policy = FallbackPolicy::OnUnsupportedResolution;
             if (const auto error = m_frameTimer.open(form(), policy))
@@ -193,10 +194,10 @@ namespace
         [[nodiscard]] std::error_code scheduleFrame()
         {
             const auto now = Clock::now();
-            m_deadline += m_interval;
-            if (m_deadline <= now)
-                m_deadline = now + m_interval;
-            return m_frameTimer.arm(m_deadline - now);
+            m_nextFrameDeadline += m_frameInterval;
+            if (m_nextFrameDeadline <= now)
+                m_nextFrameDeadline = now + m_frameInterval;
+            return m_frameTimer.arm(m_nextFrameDeadline - now);
         }
 
         static LRESULT CALLBACK windowSubclassProc(HWND window, UINT message, WPARAM wParam,
@@ -285,36 +286,37 @@ namespace
         void refreshUpdateNotice()
         {
             if (!m_updates->newerVersion().empty())
-                m_notice = Text{ StyledText{ TextStyles::Body, ColoredText{ Color{255, 255, 255},
-                    m_settings.scene->name(), L" ", m_updates->newerVersion(),
-                    L" is available.\nLink in Settings \u2192 Information." } } };
+                m_updateNotice = Text{ StyledText{ TextStyles::Body,
+                    ColoredText{ Color{255, 255, 255},
+                        m_settings.scene->name(), L" ", m_updates->newerVersion(),
+                        L" is available.\nLink in Settings \u2192 Information." } } };
             else if (m_updates->state() == UpdateState::Latest)
-                m_notice = {};
+                m_updateNotice = {};
             invalidate();
         }
 
         void paintOverlay(PaintEvent& event) override
         {
-            if (!m_screenSize.x || m_notice.empty())
+            if (!m_screenSize.x || m_updateNotice.empty())
                 return;
             FloatRect area = event.controlBounds().inflated(-event.scale(12));
             const float padding = event.scale(4);
             if (area.shortSide() <= 2 * padding)
                 return;
-            const auto size = textEngine().measureText(event.formContext(), m_notice,
+            const auto size = textEngine().measureText(event.formContext(), m_updateNotice,
                 MaxSize{ area.dimensions() - FloatPoint{ 2 * padding } });
             area.left = area.right - size.x - 2 * padding;
             area.top = area.bottom - size.y - 2 * padding;
             event.canvas().fillRectangle(area, Color{0, 0, 0, 140});
             area.inflate(-padding);
-            textEngine().drawText(event.controlContext(), area, m_notice,
+            textEngine().drawText(event.controlContext(), area, m_updateNotice,
                 {VerticalTextAnchor::Top, HorizontalTextAnchor::Left});
         }
 
         Settings& m_settings;
         HWND m_previewParent;
         UpdateCheck* m_updates;
-        Text m_notice;
+        Text m_updateNotice;
         ScopedEventConnection m_updateConnection;
         IntSize m_previewSize{};
         IntSize m_screenSize{};
@@ -322,8 +324,8 @@ namespace
         const PlaybackTime m_time{ m_settings.scene->playbackSeconds() };
         ClaFiApps::WindowsFrameTimer m_frameTimer;
         HWND m_window{};
-        TimerTicks m_interval{};
-        Clock::time_point m_deadline{};
+        TimerTicks m_frameInterval{};
+        Clock::time_point m_nextFrameDeadline{};
     };
 
     struct PlaybackInput
