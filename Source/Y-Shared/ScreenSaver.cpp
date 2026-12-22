@@ -134,16 +134,17 @@ namespace
         }
     }
 
-    class Playback : public Controls::Panel
+    class ScenePanel : public Controls::Panel
     {
     public:
-        Playback(const CreateParams& params, Settings& settings, HWND previewParent, UpdateCheck* updates = nullptr)
+        ScenePanel(const CreateParams& params, Settings& settings, HWND previewParent,
+            UpdateCheck* updates = nullptr)
             : Panel{ params }, m_settings{ settings }, m_previewParent{ previewParent },
               m_updates{ updates }
         {
         }
 
-        ~Playback() override
+        ~ScenePanel() override
         {
             m_frameTimer.close();
             if (m_window)
@@ -183,7 +184,7 @@ namespace
             if (m_updates)
             {
                 refreshUpdateNotice();
-                m_updateConnection = m_updates->onChange(this, &Playback::refreshUpdateNotice);
+                m_updateConnection = m_updates->onChange(this, &ScenePanel::refreshUpdateNotice);
             }
         }
 
@@ -203,26 +204,26 @@ namespace
         static LRESULT CALLBACK windowSubclassProc(HWND window, UINT message, WPARAM wParam,
             LPARAM lParam, UINT_PTR, DWORD_PTR data)
         {
-            auto& playback = *reinterpret_cast<Playback*>(data);
+            auto& scenePanel = *reinterpret_cast<ScenePanel*>(data);
             if (message == WM_DESTROY)
             {
                 // A preview host in another process can destroy this window while
                 // GetMessage is waiting. Wake the form loop so it sees the closed handle.
-                playback.m_frameTimer.close();
+                scenePanel.m_frameTimer.close();
                 RemoveWindowSubclass(window, windowSubclassProc, 1);
-                playback.m_window = nullptr;
+                scenePanel.m_window = nullptr;
                 PostThreadMessageW(GetCurrentThreadId(), WM_NULL, 0, 0);
             }
-            if (message == WM_TIMER && wParam == k_previewSizeTimer && playback.m_previewParent)
+            if (message == WM_TIMER && wParam == k_previewSizeTimer && scenePanel.m_previewParent)
             {
-                playback.resizeToPreviewParent();
+                scenePanel.resizeToPreviewParent();
                 return 0;
             }
-            if (message == WM_PAINT && playback.m_frameTimer.consumeFrameSignal())
+            if (message == WM_PAINT && scenePanel.m_frameTimer.consumeFrameSignal())
             {
-                playback.requestFramePaint();
+                scenePanel.requestFramePaint();
                 const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
-                if (playback.m_window && playback.scheduleFrame())
+                if (scenePanel.m_window && scenePanel.scheduleFrame())
                     PostMessageW(window, WM_CLOSE, 0, 0);
                 return result;
             }
@@ -497,7 +498,7 @@ namespace
         UpdateCheck* updates = nullptr)
     {
         PlaybackInput input{};
-        Form<Playback> form{ context, parent ? WindowRole::Menu : WindowRole::Dialog,
+        Form<ScenePanel> form{ context, parent ? WindowRole::Menu : WindowRole::Dialog,
             owner, settings, parent, updates };
         auto& formWindow = static_cast<PlatformImplementation::Windows::FormWindow&>(form.window());
         const HWND window = formWindow.handle();
