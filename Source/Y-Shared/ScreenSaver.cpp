@@ -173,12 +173,12 @@ namespace
             if (m_previewParent && !SetTimer(windowHandle(), k_previewSizeTimer, 250, nullptr))
                 throw std::system_error(lastWindowsError(),
                     "Could not start the preview size timer");
-            m_nextFrameDeadline = Clock::now();
+            m_nextFrameTime = Clock::now();
             using FallbackPolicy = ClaFiApps::WindowsFrameTimer::FallbackPolicy;
             const auto policy = FallbackPolicy::OnUnsupportedResolution;
             if (const auto error = m_frameTimer.open(form(), policy))
                 throw std::system_error(error, "Could not create the frame timer");
-            if (const auto error = requestFramePaintLater())
+            if (const auto error = scheduleFrame())
                 throw std::system_error(error, "Could not start the frame timer");
             requestFramePaint();
             if (m_updates)
@@ -192,13 +192,13 @@ namespace
         static constexpr UINT_PTR k_previewSizeTimer = 1;
         using TimerTicks = std::chrono::duration<LONGLONG, std::ratio<1, 10'000'000>>;
 
-        [[nodiscard]] std::error_code requestFramePaintLater()
+        [[nodiscard]] std::error_code scheduleFrame()
         {
             const auto now = Clock::now();
-            m_nextFrameDeadline += m_frameInterval;
-            if (m_nextFrameDeadline <= now)
-                m_nextFrameDeadline = now + m_frameInterval;
-            return m_frameTimer.arm(m_nextFrameDeadline - now);
+            m_nextFrameTime += m_frameInterval;
+            if (m_nextFrameTime <= now)
+                m_nextFrameTime = now + m_frameInterval;
+            return m_frameTimer.arm(m_nextFrameTime - now);
         }
 
         static LRESULT CALLBACK windowSubclassProc(HWND window, UINT message, WPARAM wParam,
@@ -223,7 +223,7 @@ namespace
             {
                 scenePanel.requestFramePaint();
                 const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
-                if (scenePanel.m_window && scenePanel.requestFramePaintLater())
+                if (scenePanel.m_window && scenePanel.scheduleFrame())
                     PostMessageW(window, WM_CLOSE, 0, 0);
                 return result;
             }
@@ -326,7 +326,7 @@ namespace
         ClaFiApps::WindowsFrameTimer m_frameTimer;
         HWND m_window{};
         TimerTicks m_frameInterval{};
-        Clock::time_point m_nextFrameDeadline{};
+        Clock::time_point m_nextFrameTime{};
     };
 
     struct PlaybackInput
