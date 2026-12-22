@@ -178,7 +178,7 @@ namespace
             const auto policy = FallbackPolicy::OnUnsupportedResolution;
             if (const auto error = m_frameTimer.open(form(), policy))
                 throw std::system_error(error, "Could not create the frame timer");
-            if (const auto error = scheduleFrame())
+            if (const auto error = requestFramePaintLater())
                 throw std::system_error(error, "Could not start the frame timer");
             requestFramePaint();
             if (m_updates)
@@ -192,7 +192,7 @@ namespace
         static constexpr UINT_PTR k_previewSizeTimer = 1;
         using TimerTicks = std::chrono::duration<LONGLONG, std::ratio<1, 10'000'000>>;
 
-        [[nodiscard]] std::error_code scheduleFrame()
+        [[nodiscard]] std::error_code requestFramePaintLater()
         {
             const auto now = Clock::now();
             m_nextFrameDeadline += m_frameInterval;
@@ -223,7 +223,7 @@ namespace
             {
                 scenePanel.requestFramePaint();
                 const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
-                if (scenePanel.m_window && scenePanel.scheduleFrame())
+                if (scenePanel.m_window && scenePanel.requestFramePaintLater())
                     PostMessageW(window, WM_CLOSE, 0, 0);
                 return result;
             }
