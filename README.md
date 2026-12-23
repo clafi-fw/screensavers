@@ -8,7 +8,7 @@ Twelve animated 64-bit Windows screensavers built with [ClaFi](https://github.co
 
 ## Preview & Benchmark with MillScene
 
-Check out all 12 scenes in one place using **[MillScene](https://screensavers.clafi.dev/)** (Windows/Linux), which features live theme/camera switching and a performance overlay tracking resolution, backend (`CPU`/`GPU`), frame times, and live FPS.
+**[MillScene](https://screensavers.clafi.dev/)** runs all 12 scenes on Windows and Linux. You can switch themes during playback. The performance overlay shows the resolution, graphics backend, frame times, and FPS.
 
 ---
 
