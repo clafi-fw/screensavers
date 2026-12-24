@@ -361,9 +361,12 @@ namespace ClaFiScreensavers
 
     static float settingsHeight(const PathArt::Scene& scene)
     {
-        const bool hasThemeGrid = scene.offersThemes()
-            && std::ranges::none_of(scene.choices(), &PathArt::SceneChoice::selectsTheme);
-        return hasThemeGrid ? 620.0f : 496.0f;
+        if (!scene.offersThemes())
+        {
+            return 496.0f;
+        }
+        const bool compact = std::ranges::any_of(scene.choices(), &PathArt::SceneChoice::selectsTheme);
+        return compact ? 536.0f : 620.0f;
     }
 
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
