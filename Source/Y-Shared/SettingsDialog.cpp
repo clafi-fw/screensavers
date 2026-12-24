@@ -35,6 +35,7 @@ import ClaFi.Core.AppTheme_Elements;
 import ClaFi.Core.AppTheme_Theme;
 import ClaFi.Core.Context.FormContext;
 import ClaFi.Core.Context.AppContext;
+import ClaFi.Core.Context.UpdateCheck;
 import ClaFi.Core.TextEngine.Text;
 import ClaFi.Core.TextEngine.Types;
 import ClaFi.Core.AppTheme_Metrics;
@@ -323,9 +324,36 @@ namespace ClaFiScreensavers
     protected:
         void nestedKeyDown(KeyDownEvent&) override;
     private:
+        struct Preferences
+        {
+            std::size_t theme{};
+            PathArt::SceneWeather weather{};
+            BackendChoice backend{};
+            int renderScale{};
+            double frameLimit{};
+            bool resumesPlayback{};
+            bool checksAutomatically{};
+
+            bool operator==(const Preferences&) const = default;
+        };
+    private:
+        [[nodiscard]] Preferences preferences();
+        void readSceneView();
+        void rememberSettings();
+        void updateApply();
+        bool apply();
         void accept();
+    private:
         Settings& m_settings;
         SceneOptions* m_options{};
+        Button* m_applyButton{};
+        Preferences m_savedPreferences{};
+        std::wstring m_savedScreen{};
+        PathArt::SceneLook m_selectedLook{ m_settings.scene->look() };
+        Dom::Section m_currentView{ appContext().config().childSection(L"View") };
+        Dom::Section m_savedView{};
+        bool m_hasUnsavedChanges{};
+        ScopedEventConnection m_formPainted;
         ScopedEventConnection m_displayChange;
         ScopedEventConnection m_graphicsDetectionConnection;
         bool m_detectingGraphics{};
@@ -391,8 +419,12 @@ namespace ClaFiScreensavers
                     settings.weather = weather;
                 settings.scene->setWeather(weather);
             },
-            .setLook = [&settings](std::size_t index, SceneOptionEdit) {
+            .setLook = [this, &settings](std::size_t index, SceneOptionEdit edit) {
                 settings.scene->setLook(static_cast<PathArt::SceneLook>(index));
+                if (edit == SceneOptionEdit::Pick)
+                {
+                    m_selectedLook = settings.scene->look();
+                }
             },
             .chooseOption = [&settings](const std::size_t choiceIndex,
                 const std::size_t optionIndex) {
@@ -453,23 +485,114 @@ namespace ClaFiScreensavers
         footer.add<FlexSpacer>();
         addButton(L"OK").onClick(this, &SettingsForm::accept);
         addButton(L"Cancel").onClick(&params.form, &FormBase::close);
+        m_applyButton = &addButton(L"Apply");
+        m_applyButton->bindEnabled([this] {
+            return m_hasUnsavedChanges;
+        });
+        m_applyButton->onClick(this, &SettingsForm::apply);
         firstTab->select();
+        rememberSettings();
+        m_formPainted = appContext().events().connect([this](FormPaintedEvent& event) {
+            if (&event.sender() == &form())
+            {
+                updateApply();
+            }
+        });
     }
 
-    void SettingsForm::accept()
+    SettingsForm::Preferences SettingsForm::preferences()
+    {
+        AppContext& context = appContext();
+        return {
+            .theme = m_settings.theme,
+            .weather = m_settings.weather,
+            .backend = context.backendChoice() ? context.backendChoice()->get() : BackendChoice::Cpu,
+            .renderScale = context.renderScale()->get(),
+            .frameLimit = context.frameLimit()->get(),
+            .resumesPlayback = m_settings.scene->resumePlayback(),
+            .checksAutomatically = context.updateCheck().automaticChecksEnabled()
+        };
+    }
+
+    void SettingsForm::readSceneView()
+    {
+        const PathArt::Scene& scene = *m_settings.scene;
+        if (scene.look() != m_selectedLook || !m_currentView.child(scene.name()))
+        {
+            return;
+        }
+        Dom::Section& view = m_currentView.childSection(scene.name());
+        if (!scene.offersView())
+        {
+            scene.storeView(view);
+            return;
+        }
+        scene.storePlayback(view);
+        if (scene.offersPlaybackResume())
+        {
+            // The preview advances the playback clock without editing a preference.
+            (view / L"PlaybackSeconds").set(0.0);
+        }
+        if (view.child(L"Camera"))
+        {
+            Dom::Section& camera = view.childSection(L"Camera");
+            if (camera.valueOr<bool>(L"FollowWalker"))
+            {
+                // High Wire pans automatically while the camera follows the walker.
+                (camera / L"ZoomPanX").set(0.0f);
+                (camera / L"ZoomPanY").set(0.0f);
+            }
+        }
+    }
+
+    void SettingsForm::rememberSettings()
+    {
+        m_savedPreferences = preferences();
+        m_savedScreen = m_settings.selectedScreen;
+        readSceneView();
+        m_savedView = m_currentView;
+        m_hasUnsavedChanges = false;
+        m_applyButton->invalidateState();
+    }
+
+    void SettingsForm::updateApply()
+    {
+        bool hasChanges = preferences() != m_savedPreferences || m_settings.selectedScreen != m_savedScreen;
+        if (!hasChanges)
+        {
+            readSceneView();
+            hasChanges = !Dom::sameValue(m_currentView, m_savedView);
+        }
+        if (m_hasUnsavedChanges != hasChanges)
+        {
+            m_hasUnsavedChanges = hasChanges;
+            m_applyButton->invalidateState();
+        }
+    }
+
+    bool SettingsForm::apply()
     {
         m_options->restoreSelectedOptions();
         try
         {
             m_settings.save();
+            rememberSettings();
+            return true;
         }
         catch (const std::system_error& error)
         {
             showSettingsError(*this, L"Screen Saver Settings",
                 Text{ L"Could not save the screen saver settings.\n", errorDescription(error.code()) });
-            return;
+            return false;
         }
-        form().close();
+    }
+
+    void SettingsForm::accept()
+    {
+        if (apply())
+        {
+            form().close();
+        }
     }
 
     void SettingsForm::nestedKeyDown(KeyDownEvent& event)
