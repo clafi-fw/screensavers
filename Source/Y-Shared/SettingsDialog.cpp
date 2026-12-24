@@ -331,8 +331,15 @@ namespace ClaFiScreensavers
         bool m_detectingGraphics{};
     };
 
+    static float settingsHeight(const PathArt::Scene& scene)
+    {
+        const bool hasThemeGrid = scene.offersThemes()
+            && std::ranges::none_of(scene.choices(), &PathArt::SceneChoice::selectsTheme);
+        return hasThemeGrid ? 620.0f : 496.0f;
+    }
+
     SettingsForm::SettingsForm(const CreateParams& params, Settings& settings)
-        : Panel{ params, Elements::Dialog, PreferredSize{ 510, settings.scene->offersThemes() ? 620.0f : 496.0f },
+        : Panel{ params, Elements::Dialog, PreferredSize{ 510, settingsHeight(*settings.scene) },
               MinSize{ 408, 275 } },
           m_settings{ settings }
     {
