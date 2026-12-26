@@ -436,7 +436,10 @@ namespace ClaFiScreensavers
             .toggleSwitch = [&settings](const std::size_t switchIndex) {
                 settings.scene->setSwitch(switchIndex, !settings.scene->isSwitchOn(switchIndex));
             },
-            .viewChanged = [&preview] { preview.invalidate(); },
+            .viewChanged = [&preview] {
+                preview.clearScene();
+                preview.invalidate();
+            },
             .time = [&preview] { return preview.sceneTime(); }
         });
         m_graphicsDetectionConnection = appContext().events().connect(
@@ -535,16 +538,6 @@ namespace ClaFiScreensavers
         {
             // The preview advances the playback clock without editing a preference.
             (view / L"PlaybackSeconds").set(0.0);
-        }
-        if (view.child(L"Camera"))
-        {
-            Dom::Section& camera = view.childSection(L"Camera");
-            if (camera.valueOr<bool>(L"FollowWalker"))
-            {
-                // High Wire pans automatically while the camera follows the walker.
-                (camera / L"ZoomPanX").set(0.0f);
-                (camera / L"ZoomPanY").set(0.0f);
-            }
         }
     }
 
