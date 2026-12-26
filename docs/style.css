@@ -1,19 +1,38 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --paper: #f7f5ef;
   --ink: #17253b;
+  --lead: #414e5c;
   --muted: #565e64;
   --rule: #cecfc5;
   --link: #8d3525;
+  --focus: #3475a9;
+  --selected: #e2e4df;
+  --button-text: white;
+  --button-hover: #29405d;
   font: 100%/1.55 "Inter", "Segoe UI", sans-serif;
   color: var(--ink);
   background: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111823;
+    --ink: #f4f1e9;
+    --lead: #cbd4df;
+    --muted: #aebaca;
+    --rule: #606d80;
+    --link: #ffa68c;
+    --focus: #83c7ff;
+    --selected: #2b394b;
+    --button-text: var(--paper);
+    --button-hover: #d0deef;
+  }
 }
 * { box-sizing: border-box; }
 body { max-width: 1540px; margin: auto; padding: 0 clamp(20px, 5vw, 88px); }
 a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .2em; }
 a:hover { color: var(--link); }
-a:focus-visible { outline: 3px solid #3475a9; outline-offset: 4px; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 .masthead, nav, figcaption, footer, .actions { display: flex; align-items: center; }
 .masthead, figcaption, footer, .actions { justify-content: space-between; }
 .masthead { padding: 21px 0; border-bottom: 1px solid var(--ink); gap: 14px; flex-wrap: wrap; }
@@ -23,14 +42,14 @@ a:focus-visible { outline: 3px solid #3475a9; outline-offset: 4px; }
 nav { flex-wrap: wrap; gap: .6rem clamp(14px, 2.4vw, 40px); font-size: .94rem; font-weight: 550; }
 .language-picker:not([hidden]) { display: inline-flex; gap: .45rem; align-items: center; }
 .language-picker select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: .25rem .4rem; }
-.language-picker select:focus-visible { outline: 3px solid #3475a9; outline-offset: 3px; }
+.language-picker select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .feature { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); gap: clamp(28px, 4vw, 72px); align-items: center; margin: clamp(34px, 5vw, 72px) 0; }
 .platform { margin: 0 0 16px; font-size: .77rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 650; color: var(--link); }
 h1, h2, h3 { font-family: "Baskervville", Georgia, serif; font-weight: 500; }
 h1 { margin: 0; font-size: clamp(3.55rem, 5.85vw, 6.1rem); line-height: .96; letter-spacing: -.064em; }
-.lead { max-width: 35ch; margin: 24px 0; font-size: clamp(1.05rem, 1.36vw, 1.3rem); color: #414e5c; }
-.browse { display: inline-flex; gap: 20px; align-items: center; background: var(--ink); padding: 11px 18px; border-radius: 3px; color: white; font-weight: 550; text-decoration: none; }
-.browse:hover { background: #29405d; color: white; }
+.lead { max-width: 35ch; margin: 24px 0; font-size: clamp(1.05rem, 1.36vw, 1.3rem); color: var(--lead); }
+.browse { display: inline-flex; gap: 20px; align-items: center; background: var(--ink); padding: 11px 18px; border-radius: 3px; color: var(--button-text); font-weight: 550; text-decoration: none; }
+.browse:hover { background: var(--button-hover); color: var(--button-text); }
 .file-size { color: var(--muted); font-size: .83rem; font-weight: 400; }
 .browse .file-size { color: inherit; }
 .actions .file-size { margin-right: auto; white-space: nowrap; }
@@ -41,7 +60,7 @@ h1 { margin: 0; font-size: clamp(3.55rem, 5.85vw, 6.1rem); line-height: .96; let
 @supports selector(:has(input:checked)) {
   .theme-picker { display: flex; gap: 4px; padding: 0; margin: 0; border: 0; }
   .theme-picker label { display: inline-flex; gap: 4px; align-items: center; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
-  .theme-picker label:has(:checked) { background: #e2e4df; color: var(--ink); }
+  .theme-picker label:has(:checked) { background: var(--selected); color: var(--ink); }
   .theme-picker input { margin: 0; accent-color: var(--ink); }
   .featured-scene:has([value="sunset"]:checked) .night-view { display: none; }
   .featured-scene:has([value="sunset"]:checked) .sunset-view { display: block; }
