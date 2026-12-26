@@ -102,9 +102,8 @@ def publish():
     for scene, release, _ in selected:
         scene_version = release["tag_name"][len(scene.prefix):]
         notes.append(f"- [{scene.name} {scene_version}]({release['html_url']})")
-    body = ("Download the Windows x64 ZIP and extract it where you want to keep your screensavers. "
-            "All the `.scr` files are together in the **ClaFi Screensavers** folder.\n\n"
-            f"[Browse the screenshot gallery]({GALLERY}) · [Try all the scenes in MillScene]({DEMO})\n\n"
+    body = ("The Windows x64 ZIP contains all the `.scr` files in the **ClaFi Screensavers** folder.\n\n"
+            f"[Screensaver gallery]({GALLERY}) · [MillScene preview application]({DEMO})\n\n"
             "## Included screensavers\n\n" + "\n".join(notes) + "\n\n" + marker)
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / PACK_FILE

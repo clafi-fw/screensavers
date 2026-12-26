@@ -53,8 +53,8 @@ class Scene:
 
     @property
     def release_notes(self):
-        return (f"{self.description}\n\n"
-                f"[View the screenshot and collection](https://clafi-fw.github.io/screensavers/#{self.slug})")
+        return (f"The Windows x64 ZIP contains `{self.name}.scr` and the ClaFi license.\n\n"
+                f"[{self.name} in the gallery](https://clafi-fw.github.io/screensavers/#{self.slug})")
 
 
 def read_version(path):
