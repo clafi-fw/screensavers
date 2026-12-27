@@ -183,34 +183,78 @@
           </div>
         </div>
 
-        <div class="spread reverse">
+        <div class="spread reverse" id="depth">
           <div class="copy">
             <h3>How the street gets its depth</h3>
             <p>As the view sways, the nearest windows slide farther across the picture than the distant towers. That difference makes the street look deep.</p>
             <p>High Wire keeps eight pictures of the scenery ready to use. Five hold buildings at different distances. The other three hold the sky, the walls beside the bridge and details on the pavement.</p>
             <p>High Wire draws most of the road surface once and saves it on the skyline layer. The asphalt extends a little past each curb so no gaps appear as the camera sways. Only the curbs and markings need to follow the road’s exact perspective.</p>
-            <p>The five views here show how those pictures fit together with moving traffic, pedestrians and Grace.</p>
+            <p>Each step shows the same instant. We’ve split some of the saved pictures into parts so you can see how the buildings, traffic and people fit together.</p>
           </div>
-          <div class="sequence" data-gallery role="group" aria-label="Stages of the city drawing">
+          <div class="sequence" data-gallery data-steps role="group" aria-label="Stages of the city drawing">
+            <figure data-choice="Night sky">
+              <a href="images/city-sky.webp"><img src="images/city-sky.webp" width="1440" height="810" loading="lazy" alt="The moon, stars and thin clouds above a straight lower edge."></a>
+              <figcaption>The sky ends just below the horizon. The road and buildings will cover the rest of the picture.</figcaption>
+            </figure>
             <figure data-choice="Skyline">
-              <a href="images/city-1.webp"><img src="images/city-1.webp" width="1440" height="810" loading="lazy" alt="A road curves toward groups of distant buildings under the moon. The space on either side of the road is empty."></a>
-              <figcaption>High Wire skips distant roofs that nearer buildings always hide. The next layers fill the empty spaces beside the road with sidewalks and shops.</figcaption>
+              <a href="images/city-skyline.webp"><img src="images/city-skyline.webp" width="1440" height="810" loading="lazy" alt="Groups of distant rooftops and cranes with open spaces between them."></a>
+              <figcaption>The gaps between the towers are deliberate. High Wire skips distant roofs that the nearer buildings always hide.</figcaption>
+            </figure>
+            <figure data-choice="Asphalt">
+              <a href="images/city-1.webp"><img src="images/city-1.webp" width="1440" height="810" loading="lazy" alt="A dark strip of asphalt curves toward the distant buildings."></a>
+              <figcaption>The asphalt shares a layer with the skyline. Its edges extend under the sidewalks to leave room for the camera to move.</figcaption>
+            </figure>
+            <figure data-choice="Road markings">
+              <a href="images/city-markings.webp"><img src="images/city-markings.webp" width="1440" height="810" loading="lazy" alt="White lane dividers and a striped crossing on either side of a double yellow line."></a>
+              <figcaption>The white dashes are all the same length along the road. They look shorter and closer together toward the tunnel.</figcaption>
+            </figure>
+            <figure data-choice="Curbs">
+              <a href="images/city-curbs.webp"><img src="images/city-curbs.webp" width="1440" height="810" loading="lazy" alt="Sidewalks border the avenue. The left curb turns into a side street."></a>
+              <figcaption>The curbs cover the edges of the asphalt. At the bottom left, the curb turns the corner into the side street.</figcaption>
             </figure>
             <figure data-choice="Road">
-              <a href="images/city-2.webp"><img src="images/city-2.webp" width="1440" height="810" loading="lazy" alt="The empty road with light on the sidewalks and white stripes across the asphalt."></a>
-              <figcaption>The stripes, cones and pools of light are in place. The shops that cast the light are still missing.</figcaption>
+              <a href="images/city-2.webp"><img src="images/city-2.webp" width="1440" height="810" loading="lazy" alt="Three workers stand beside traffic cones on the lower left. Pools of light line the empty avenue."></a>
+              <figcaption>The road crew appears beside the cones. Pink light already falls across the left curb, even though the shop that casts it is missing.</figcaption>
+            </figure>
+            <figure data-choice="Far traffic">
+              <a href="images/city-queue.webp"><img src="images/city-queue.webp" width="1440" height="810" loading="lazy" alt="Three lanes of vehicles face the crossing, with the opposite lanes empty."></a>
+              <figcaption>Cars, buses and motorcycles queue behind the stop line. High Wire draws these vehicles before the bridge so the bridge can hide the far end of the queue.</figcaption>
+            </figure>
+            <figure data-choice="Railway bridge">
+              <a href="images/city-bridge.webp"><img src="images/city-bridge.webp" width="1440" height="810" loading="lazy" alt="The railway bridge and the first rows of windows surround the far end of the road."></a>
+              <figcaption>The bridge now covers the tunnel entrance. The first rows of shops hide the outer edges of the sidewalks.</figcaption>
             </figure>
             <figure data-choice="Far blocks">
-              <a href="images/city-3.webp"><img src="images/city-3.webp" width="1440" height="810" loading="lazy" alt="Distant buildings on both sides, with the near ends of the sidewalks still exposed."></a>
-              <figcaption>Traffic passes under the railway bridge. The first rows of shops hide parts of the sidewalks.</figcaption>
+              <a href="images/city-3.webp"><img src="images/city-3.webp" width="1440" height="810" loading="lazy" alt="Rows of shops extend down both sides of the avenue to the crossing."></a>
+              <figcaption>The shops now reach the crossing. High Wire draws the pedestrians on each stretch of sidewalk just after the shops behind them.</figcaption>
+            </figure>
+            <figure data-choice="Side street">
+              <a href="images/city-side-street.webp"><img src="images/city-side-street.webp" width="1440" height="810" loading="lazy" alt="The ice cream shop faces the road crew across the side street."></a>
+              <figcaption>The ice cream shop fills the corner above the road crew. Its pink windows line up with the light on the pavement.</figcaption>
+            </figure>
+            <figure data-choice="Crossing">
+              <a href="images/city-crossing.webp"><img src="images/city-crossing.webp" width="1440" height="810" loading="lazy" alt="A crowd meets at the center line under the traffic signals."></a>
+              <figcaption>The signal poles stand among the pedestrians. High Wire draws the people behind the poles first, then the poles, then the people in front.</figcaption>
+            </figure>
+            <figure data-choice="Near traffic">
+              <a href="images/city-near-traffic.webp"><img src="images/city-near-traffic.webp" width="1440" height="810" loading="lazy" alt="Red taillights face the viewer. Pedestrians walk past the ice cream shop on the left."></a>
+              <figcaption>Taillights mark the queue on the near side of the crossing. Look at the pedestrian at the left edge of the ice cream shop.</figcaption>
             </figure>
             <figure data-choice="Near blocks">
-              <a href="images/city-4.webp"><img src="images/city-4.webp" width="1440" height="810" loading="lazy" alt="The near buildings, traffic lights, cars and pedestrians fill the avenue."></a>
-              <figcaption>The nearest rows of windows frame the street. The corner building hides part of the side street.</figcaption>
+              <a href="images/city-near-blocks.webp"><img src="images/city-near-blocks.webp" width="1440" height="810" loading="lazy" alt="Buildings frame the foreground and a streetlamp stands beside the right curb."></a>
+              <figcaption>The nearest building hides that pedestrian and part of the window. Across the road, you can see the right streetlamp all the way down to the curb.</figcaption>
             </figure>
-            <figure data-choice="Wire" data-start>
-              <a href="images/city-5.webp"><img src="images/city-5.webp" width="1440" height="810" loading="lazy" alt="Grace on the wire above the finished avenue."></a>
-              <figcaption>Grace and the wire go in front of the rooftops. The camera can now follow her across the street.</figcaption>
+            <figure data-choice="The bus">
+              <a href="images/city-4.webp"><img src="images/city-4.webp" width="1440" height="810" loading="lazy" alt="A green bus covers the foot of the nearest streetlamp on the right."></a>
+              <figcaption>The green bus now hides the base of the streetlamp. That’s why High Wire draws the nearest vehicles after the lamps.</figcaption>
+            </figure>
+            <figure data-choice="Wire">
+              <a href="images/city-wire.webp"><img src="images/city-wire.webp" width="1440" height="810" loading="lazy" alt="A wire stretches between the rooftops and dips to the left of the moon."></a>
+              <figcaption>The wire already dips where Grace puts her weight. Its curve depends on the positions of her feet.</figcaption>
+            </figure>
+            <figure data-choice="Grace">
+              <a href="images/city-5.webp"><img src="images/city-5.webp" width="1440" height="810" loading="lazy" alt="Grace balances on the wire to the left of the moon, above the finished avenue."></a>
+              <figcaption>Grace’s feet meet the wire at the dip. As the camera follows her, the wire and Grace move together against the rooftops.</figcaption>
             </figure>
           </div>
         </div>
@@ -219,37 +263,50 @@
           <h3>How long is the avenue?</h3>
           <p>The streetlamps stand at equal intervals. The lights over the crossing take the place of one pair. Using the distance between lamps as a ruler, we get just over seven intervals from the near end of the road to the tunnel, and about eleven and a half for the full route.</p>
           <figure class="route">
-            <div aria-hidden="true"><span>Crossing</span><span>Tunnel</span><span>Far end</span></div>
-            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Overhead view of the road. The crossing is 15 percent of the way along the route. The tunnel starts about 63 percent of the way along.">
-              <defs>
-                <radialGradient id="pool">
-                  <stop stop-color="#ffce91" stop-opacity=".36"/>
-                  <stop offset="1" stop-color="#ffce91" stop-opacity="0"/>
-                </radialGradient>
-                <g id="lamp">
-                  <ellipse rx="39" ry="42" fill="url(#pool)"/>
-                  <circle r="4" fill="#ffe2ad"/>
+            <div class="route-map" role="img" aria-label="The near end is on the left. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way.">
+              <div class="landmarks"><span>Side street</span><span>Tunnel</span><span>Far end</span></div>
+              <span class="zone exit">Exit</span>
+              <span class="zone entry">Entry</span>
+              <span class="zone entry">Entry</span>
+              <span class="zone exit">Exit</span>
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <path id="direction" d="M0 0l14-5v3.5h29v3H14V5z"/>
+                  <radialGradient id="pool">
+                    <stop stop-color="#ffce91" stop-opacity=".36"/>
+                    <stop offset="1" stop-color="#ffce91" stop-opacity="0"/>
+                  </radialGradient>
+                  <g id="lamp">
+                    <ellipse rx="39" ry="42" fill="url(#pool)"/>
+                    <circle r="4" fill="#ffe2ad"/>
+                  </g>
+                  <g id="row">
+                    <use href="#lamp" x="70.5"/>
+                    <use href="#lamp" x="244.5"/>
+                    <use href="#lamp" x="331.5"/>
+                    <use href="#lamp" x="418.5"/>
+                    <use href="#lamp" x="505.5"/>
+                    <use href="#lamp" x="592.5"/>
+                  </g>
+                </defs>
+                <path stroke="#8190a6" stroke-dasharray="15 15" stroke-width="1.5" d="M0 22h1000M0 36h1000M0 64h1000M0 78h1000"/>
+                <path stroke="#ffc679" stroke-width="1.5" d="M0 48h1000M0 52h1000"/>
+                <use href="#row" y="8"/>
+                <use href="#row" y="92"/>
+                <path stroke="#eaf4ff" stroke-width="22" stroke-dasharray="5 3" d="M150 8v85"/>
+                <path stroke="#80efcf" stroke-width="5" d="M157.5 0v8M157.5 92v8"/>
+                <path fill="#080f21" opacity=".8" d="M632.5 0H1000v100H632.5z"/>
+                <path stroke="#838ea3" stroke-width="5" d="M632.5 0v100"/>
+                <g fill="#eaf4ff">
+                  <use href="#direction" x="352" y="29"/>
+                  <use href="#direction" transform="translate(395 71) rotate(180)"/>
+                  <use href="#direction" x="792" y="29"/>
+                  <use href="#direction" transform="translate(835 71) rotate(180)"/>
                 </g>
-                <g id="row">
-                  <use href="#lamp" x="70.5"/>
-                  <use href="#lamp" x="244.5"/>
-                  <use href="#lamp" x="331.5"/>
-                  <use href="#lamp" x="418.5"/>
-                  <use href="#lamp" x="505.5"/>
-                  <use href="#lamp" x="592.5"/>
-                </g>
-              </defs>
-              <path fill="#19243b" d="M0 0h1000v100H0z"/>
-              <path stroke="#8190a6" stroke-dasharray="15 15" stroke-width="1.5" d="M0 22h1000M0 36h1000M0 64h1000M0 78h1000"/>
-              <path stroke="#ffc679" stroke-width="1.5" d="M0 48h1000M0 52h1000"/>
-              <use href="#row" y="8"/>
-              <use href="#row" y="92"/>
-              <path stroke="#eaf4ff" stroke-width="22" stroke-dasharray="5 3" d="M150 8v85"/>
-              <path stroke="#80efcf" stroke-width="5" d="M157.5 0v8M157.5 92v8"/>
-              <path fill="#080f21" opacity=".8" d="M632.5 0H1000v100H632.5z"/>
-              <path stroke="#838ea3" stroke-width="5" d="M632.5 0v100"/>
-            </svg>
-            <figcaption>The avenue from above, straightened out. Cars keep moving beyond the tunnel entrance, even when the bridge hides them.</figcaption>
+              </svg>
+              <div class="crossing-label">Crossing</div>
+            </div>
+            <figcaption>High Wire adds each vehicle at one end of the avenue and removes it at the other. Traffic keeps moving inside the tunnel. The road crew works on the side street near the first lamp.</figcaption>
           </figure>
         </div>
       </section>

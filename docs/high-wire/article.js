@@ -1,8 +1,44 @@
 (() => {
+  function addSteps(sequence, controls, panels) {
+    controls.innerHTML = `
+      <span class="step-count" role="status"></span>
+      <select aria-label="Drawing stage"></select>
+      <button type="button" aria-label="Previous stage">←</button>
+      <button type="button" aria-label="Next stage">→</button>`;
+    const count = controls.querySelector(".step-count");
+    const menu = controls.querySelector("select");
+    const [back, forward] = controls.querySelectorAll("button");
+    for (const panel of panels)
+      menu.add(new Option(panel.dataset.choice));
+
+    function show(i) {
+      const step = (i + panels.length) % panels.length;
+      menu.selectedIndex = step;
+      count.textContent = (step + 1) + " / " + panels.length;
+      controls.style.setProperty("--progress", (step + 1) / panels.length * 100 + "%");
+      panels.forEach((item, index) => item.hidden = index !== step);
+    }
+    menu.addEventListener("change", () => show(menu.selectedIndex));
+    back.addEventListener("click", () => show(menu.selectedIndex - 1));
+    forward.addEventListener("click", () => show(menu.selectedIndex + 1));
+    controls.addEventListener("keydown", event => {
+      if (event.target === menu || !["ArrowLeft", "ArrowRight"].includes(event.key))
+        return;
+      event.preventDefault();
+      show(menu.selectedIndex + (event.key === "ArrowLeft" ? -1 : 1));
+    });
+    sequence.prepend(controls);
+    show(0);
+  }
+
   for (const sequence of document.querySelectorAll(".sequence")) {
     const panels = [...sequence.querySelectorAll("[data-choice]")];
     const controls = document.createElement("div");
     controls.className = "choices";
+    if (sequence.hasAttribute("data-steps")) {
+      addSteps(sequence, controls, panels);
+      continue;
+    }
     function select(panel) {
       panels.forEach((item, index) => {
         item.hidden = item !== panel;
@@ -17,7 +53,7 @@
       controls.append(button);
     }
     sequence.prepend(controls);
-    select(sequence.querySelector("[data-start]") || panels[0]);
+    select(panels[0]);
   }
 
   const viewer = document.querySelector("dialog");
@@ -63,7 +99,7 @@
     const figure = link.closest("figure");
     const heading = figure?.dataset.choice || (figure && link.textContent.trim());
     const label = figure?.querySelector(".description") || figure?.querySelector("figcaption") || link;
-    caption.textContent = label.innerText.trim().replace(/\s*\n+\s*/g, " · ");
+    caption.textContent = (label.innerText || label.textContent).trim().replace(/\s*\n+\s*/g, " · ");
     if (heading) {
       const title = document.createElement("strong");
       title.textContent = heading;
@@ -150,6 +186,12 @@
   viewer.addEventListener("close", () => {
     if (viewer.open)
       return;
+    const menu = items[index]?.closest("[data-steps]")?.querySelector("select");
+    if (menu && menu.selectedIndex !== index) {
+      menu.selectedIndex = index;
+      menu.dispatchEvent(new Event("change"));
+      items[index].focus({ preventScroll: true });
+    }
     stage.querySelector("video")?.pause();
     stage.replaceChildren();
     setZoom(false);
