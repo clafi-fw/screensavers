@@ -95,6 +95,12 @@ def publish():
         return
 
     major, minor, patch = version(previous["tag_name"], PACK_PREFIX) if previous else (0, 1, -1)
+    # A withdrawn pack may still have a tag pointing to the original build.
+    prefix = f"{PACK_PREFIX}{major}.{minor}."
+    refs = api(f"repos/{repo}/git/matching-refs/tags/{prefix}")
+    tags = {ref["ref"].removeprefix("refs/tags/") for ref in refs}
+    while f"{prefix}{patch + 1}" in tags:
+        patch += 1
     number = f"{major}.{minor}.{patch + 1}"
     tag = PACK_PREFIX + number
     title = f"ClaFi Screensavers {number}"
