@@ -341,6 +341,8 @@ namespace
         LPARAM lParam, UINT_PTR, DWORD_PTR data)
     {
         const auto& input = *reinterpret_cast<const PlaybackInput*>(data);
+        if (message == WM_SYSCOMMAND && (wParam & 0xFFF0) == SC_SCREENSAVE && !input.detectingGraphics)
+            return 0;
         // A mouse move cancels normal saver playback. A benchmark output can receive a
         // mouse move as soon as it appears under the pointer.
         if (input.detectingGraphics
