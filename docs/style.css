@@ -56,6 +56,7 @@ h1 { margin: 0; font-size: clamp(3.55rem, 5.85vw, 6.1rem); line-height: .96; let
 .demo-link .file-size { display: block; margin-top: .2rem; }
 .pack-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .featured-scene { margin: 0; }
+.featured-scene figcaption { flex-wrap: wrap; gap: 6px 12px; }
 .sunset-view, .theme-picker { display: none; }
 @supports selector(:has(input:checked)) {
   .theme-picker { display: flex; gap: 4px; padding: 0; margin: 0; border: 0; }
