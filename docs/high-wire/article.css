@@ -214,6 +214,19 @@ dd { font: 500 clamp(3rem, 5vw, 5rem)/1 Georgia, serif; letter-spacing: -.05em; 
 .people img { aspect-ratio: 1; }
 .archive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .archive img { aspect-ratio: 16/9; object-fit: contain; }
+.art-prompt { max-width: 74ch; margin-top: 1.5em; padding-left: 1em; border-left: 2px solid var(--link); }
+.art-prompt figcaption { margin: 0 0 .4em; font-weight: 600; }
+.art-prompt blockquote { margin: 0; text-wrap: pretty; }
+.artwork {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.35rem clamp(12px, 1.4vw, 22px);
+  margin-top: 1.5em;
+}
+.artwork figure { flex: 1; min-width: 0; }
+.artwork figure:nth-child(1) { flex-grow: .8; }
+.artwork figure:nth-child(2) { flex-grow: .6667; }
+.artwork figcaption { text-wrap: pretty; }
 time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; }
 .choices {
   position: sticky;
@@ -308,6 +321,7 @@ dialog::backdrop { background: var(--night); }
   .copy, .columns { max-width: 66ch; }
   .archive { grid-template-columns: 1fr; max-width: 600px; }
   .archive img { aspect-ratio: auto; }
+  .artwork figure { min-width: 40%; }
   .lineup:not(.people) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -333,6 +347,7 @@ dialog::backdrop { background: var(--night); }
   nav { gap: .6em .8em; font-size: .85rem; }
   .get { font-size: .86rem; }
   .people, .lineup:not(.people) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .artwork figure { min-width: 100%; }
   .choices { gap: 0 1em; }
   .choices button { font-size: .86rem; }
   .route-map { font-size: .8rem; grid-template-columns: 3.5em minmax(0, 1fr) 3.5em; }
@@ -346,9 +361,12 @@ dialog::backdrop { background: var(--night); }
   .viewer-bar button { padding: 7px 10px; }
   footer { font-size: .85rem; }
 }
+@media (max-width: 430px) {
+  nav { display: grid; grid-template-columns: repeat(3, auto); gap: .25em .6em; font-size: .9rem; }
+  nav a { padding-block: .25em; }
+}
 @media (max-width: 375px) {
   .sidewalk span { box-shadow: none; }
-  nav { font-size: .77rem; gap: .55em; }
   .choices { gap: 0 .58em; }
   .choices button { font-size: .8rem; }
   .wordmark { font-size: 1.05rem; }
