@@ -456,6 +456,7 @@ dd { font: 500 clamp(2rem, 4.9vw, 4.5rem)/1 Georgia, serif; font-variant-numeric
 .vehicle-drawing th:first-child { text-align: left; padding-left: 0; }
 .vehicle-drawing td { white-space: nowrap; }
 .lineup { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lineup img { aspect-ratio: 4 / 3; }
 .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .people img { aspect-ratio: 1; }
 .archive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -497,11 +498,11 @@ time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; 
 }
 .choices button[aria-pressed="true"], .choices button:hover { color: var(--link); border-color: currentColor; }
 .choices ~ div h4 { display: none; }
-.sequence[data-gallery] { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sequence { display: grid; grid-template-columns: minmax(0, 1fr); }
 .sequence figure + figure { margin-top: 1em; }
-/* The tallest caption sets the row height so the picture stays put when switching tabs. */
-.sequence .choices ~ figure { grid-area: 2 / 1; margin-top: 0; }
-.choices ~ figure[hidden] { display: block; visibility: hidden; }
+/* All panels share one row so the tallest sets its height even when hidden. */
+.sequence .choices ~ [data-choice] { grid-area: 2 / 1; margin-top: 0; }
+.choices ~ [data-choice][hidden] { display: block; visibility: hidden; }
 [data-steps] { width: min(100%, 112svh); justify-self: center; }
 [data-steps] .choices { flex-wrap: nowrap; align-items: center; gap: 0; }
 [data-steps] .choices::after {
