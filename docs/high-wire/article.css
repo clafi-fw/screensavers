@@ -514,7 +514,7 @@ time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; 
 }
 .step-count { font-size: .88rem; font-variant-numeric: tabular-nums; color: var(--muted); }
 .step-name { color: var(--link); font-weight: 600; line-height: 1.25; }
-[data-steps] input {
+.step-slider {
   grid-column: 1 / -1;
   width: 100%;
   height: 40px;
@@ -522,7 +522,7 @@ time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; 
   accent-color: var(--link);
   cursor: pointer;
 }
-[data-steps] input:focus-visible { outline: 3px solid var(--focus); }
+.step-slider:focus-visible { outline: 3px solid var(--focus); }
 [data-steps] .choices button { min-height: 44px; font-size: 1.5rem; padding: 0; margin: 0; border: 0; }
 footer { gap: 1.2em; flex-wrap: wrap; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -538,6 +538,11 @@ dialog {
 dialog[open] { display: flex; flex-direction: column; }
 dialog::backdrop { background: var(--night); }
 .viewer-bar { display: flex; flex-shrink: 0; align-items: center; gap: 12px; padding: 12px 3vw; }
+.viewer-bar:has(.step-slider:not([hidden])) {
+  display: grid;
+  grid-template-columns: 3.75em minmax(0, 1fr) auto auto;
+}
+.viewer-bar .step-slider { grid-column: 2; height: 44px; color-scheme: dark; }
 /* Split spare height between the bars, keeping the caption next to the image. */
 dialog:has(.stage:not(.enlarged) img) .viewer-bar { flex-grow: 1; align-items: start; }
 .stage + .viewer-bar { margin-bottom: auto; }
@@ -622,6 +627,12 @@ dialog:has(.stage:not(.enlarged) img) .viewer-bar { flex-grow: 1; align-items: s
   .choices { gap: 0 1em; }
   .choices button { font-size: .86rem; }
   .viewer-bar { gap: 8px; }
+  .viewer-bar:has(.step-slider:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto 1fr;
+    row-gap: 0;
+  }
+  .viewer-bar .step-slider { grid-area: 2 / 1 / auto / -1; }
   .viewer-bar:has(.next:not([hidden])) { display: grid; grid-template: auto 1fr / 1fr 1fr; }
   .caption { grid-column: 1 / -1; grid-row: 1; font-size: .9rem; }
   .previous { justify-self: end; }

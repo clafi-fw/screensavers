@@ -13,7 +13,7 @@
       <span class="step-name"></span>
       <button type="button" aria-label="Previous stage" data-i18n-label="wire.steps.previous">←</button>
       <button type="button" aria-label="Next stage" data-i18n-label="wire.steps.next">→</button>
-      <input type="range" min="1" max="${panels.length}" value="1"
+      <input class="step-slider" type="range" min="1" max="${panels.length}" value="1"
         aria-label="Drawing stage" data-i18n-label="wire.steps.stage">`;
     const count = controls.querySelector(".step-count");
     const name = controls.querySelector(".step-name");
@@ -156,6 +156,7 @@
   const stage = viewer.querySelector(".stage");
   const caption = viewer.querySelector(".caption");
   const position = viewer.querySelector(".position");
+  const stageSlider = viewer.querySelector(".step-slider");
   const zoom = viewer.querySelector(".zoom");
   const previous = viewer.querySelector(".previous");
   const next = viewer.querySelector(".next");
@@ -242,17 +243,32 @@
         return;
     }
     pending = null;
+    if (viewer.open && i === index) {
+      // Replacing a preview with full detail must preserve zoom and scroll positions.
+      image.style.width = stage.firstElementChild.style.width;
+      stage.replaceChildren(image);
+    } else {
+      displayImage(i, image);
+    }
+    preloadNeighbors();
+  }
+
+  function displayImage(i, image) {
     index = i;
     stage.replaceChildren(image);
     setZoom(false);
     zoom.hidden = false;
     previous.hidden = next.hidden = items.length < 2;
     position.textContent = (index + 1) + " / " + items.length;
+    if (!stageSlider.hidden) {
+      stageSlider.value = index + 1;
+      const name = items[index].closest("figure").dataset.choice;
+      stageSlider.setAttribute("aria-valuetext", position.textContent + " · " + name);
+    }
     const current = caption.children[index];
     for (const text of caption.children)
       text.hidden = text !== current;
     current.scrollTop = 0;
-    preloadNeighbors();
   }
 
   function toggleZoom(event) {
@@ -288,6 +304,8 @@
           return;
         event.preventDefault();
         items = links;
+        stageSlider.hidden = !group.hasAttribute("data-steps");
+        stageSlider.max = links.length;
         caption.replaceChildren(...links.map(pictureCaption));
         showImage(i);
         openViewer();
@@ -306,7 +324,7 @@
     movie.setAttribute("aria-label", link.dataset.videoTitle);
     items = [];
     stage.replaceChildren(movie);
-    previous.hidden = next.hidden = zoom.hidden = true;
+    stageSlider.hidden = previous.hidden = next.hidden = zoom.hidden = true;
     position.textContent = link.dataset.videoTitle;
     caption.textContent = "";
     openViewer();
@@ -326,8 +344,21 @@
   stage.addEventListener("click", toggleZoom);
   previous.addEventListener("click", () => stepImage(-1));
   next.addEventListener("click", () => stepImage(1));
+  // Scrub with loaded images and fetch full detail only for the chosen stage.
+  stageSlider.addEventListener("input", () => {
+    pending = null;
+    const i = stageSlider.valueAsNumber - 1;
+    const link = items[i];
+    const cached = pictures.get(link)?.image;
+    const preview = link.querySelector("img");
+    if (cached?.complete && cached.naturalWidth)
+      displayImage(i, cached);
+    else if (preview.complete && preview.naturalWidth)
+      displayImage(i, preview.cloneNode());
+  });
+  stageSlider.addEventListener("change", () => showImage(stageSlider.valueAsNumber - 1));
   viewer.addEventListener("keydown", event => {
-    if (items.length < 2 || stage.classList.contains("enlarged"))
+    if (event.target === stageSlider || items.length < 2 || stage.classList.contains("enlarged"))
       return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
@@ -338,7 +369,7 @@
   viewer.addEventListener("close", () => {
     if (viewer.open)
       return;
-    const slider = items[index]?.closest("[data-steps]")?.querySelector('input[type="range"]');
+    const slider = items[index]?.closest("[data-steps]")?.querySelector(".step-slider");
     if (slider && slider.valueAsNumber !== index + 1) {
       slider.value = index + 1;
       slider.dispatchEvent(new Event("input"));
