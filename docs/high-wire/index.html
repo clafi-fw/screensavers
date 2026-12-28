@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=c377268439">
+  <link rel="stylesheet" href="article.css?v=602daff757">
   <script src="../translations.js?v=13097dc36c" defer></script>
-  <script src="translations.js?v=56f78a9555" defer></script>
+  <script src="translations.js?v=3c01b34d50" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=ecfcde40b9" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -647,6 +647,34 @@
                 <a href="images/courier.webp"><img data-i18n-alt="wire.courier.alt" src="images/courier.webp" width="720" height="540" loading="lazy" alt="A motorcycle with a yellow delivery box behind the rider."><span data-i18n="wire.courier">Courier bike</span></a>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="columns vehicle-drawing">
+          <div>
+            <h3 data-i18n="wire.drawing.title">Drawing a vehicle</h3>
+            <p data-i18n="wire.drawing.paths">A path command starts an outline, adds a line or curve, or closes the outline. A drawing operation paints a shape or places an image. Several commands trace the windshield. One operation draws the reflection inside it. Each oval in a rider’s helmet takes one drawing operation and no path commands.</p>
+            <table>
+              <caption data-i18n="wire.drawing.measurement">The counts are per vehicle per frame, from front and rear views of all 14 models at full detail in the Night theme. They include drawing cached reflections but exclude the work of preparing them.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="wire.drawing.vehicle">Vehicle</th>
+                  <th scope="col" data-i18n="wire.drawing.operations">Drawing operations</th>
+                  <th scope="col" data-i18n="wire.drawing.commands">Path commands</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="wire.models.cars">Cars</th><td>29–44</td><td>175–201</td></tr>
+                <tr><th scope="row" data-i18n="wire.models.buses">Buses</th><td>31–37</td><td>233–460</td></tr>
+                <tr><th scope="row" data-i18n="wire.drawing.riders">Motorcycles with riders</th><td>48–57</td><td>24–64</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 data-i18n="wire.drawing.distance">Detail at a distance</h3>
+            <p data-i18n="wire.drawing.sedan">High Wire uses a car’s width on screen to decide how much detail to draw. At 64 pixels wide, the sedan takes 31 drawing operations and 191 path commands. Of those commands, 66 define the clipping paths that keep reflections within the glass and painted panels.</p>
+            <p data-i18n="wire.drawing.fade">As the car shrinks from 54 to 26 pixels wide, its mirrors and shadow fade out. Reflections in the windows fade out between 28 and 10 pixels.</p>
+            <p data-i18n="wire.drawing.small">At 10 pixels or less, High Wire fills the windows and wheels together in one solid color. At 8 pixels wide, a car takes 13–16 drawing operations, depending on the model.</p>
           </div>
         </div>
 

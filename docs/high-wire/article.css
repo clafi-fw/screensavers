@@ -431,6 +431,30 @@ dd { font: 500 clamp(2rem, 4.9vw, 4.5rem)/1 Georgia, serif; font-variant-numeric
 }
 .reflection { margin-top: 1.7em; }
 .glass { grid-template-columns: 3fr 8fr; }
+.vehicle-drawing { margin: var(--space) 0 0; }
+.vehicle-drawing p + p { margin-top: 1em; }
+.vehicle-drawing table {
+  width: 100%;
+  margin-top: 1.25em;
+  border-collapse: collapse;
+  font-size: clamp(.88rem, 1.18vw, 1.05rem);
+  line-height: 1.35;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vehicle-drawing caption {
+  caption-side: bottom;
+  padding-top: .75em;
+  text-align: left;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.vehicle-drawing tr { border-bottom: 1px solid var(--rule); }
+.vehicle-drawing :is(th, td) { padding: .7em 0 .7em .7em; }
+.vehicle-drawing th { color: var(--ink); font-weight: 600; hyphens: auto; }
+.vehicle-drawing th:first-child { text-align: left; padding-left: 0; }
+.vehicle-drawing td { white-space: nowrap; }
 .lineup { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .people img { aspect-ratio: 1; }
