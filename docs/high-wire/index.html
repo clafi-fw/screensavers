@@ -260,6 +260,25 @@
           </div>
         </div>
 
+        <div class="spread" id="detail">
+          <div class="copy">
+            <h3>How the city comes into focus</h3>
+            <p>To get the first frame on screen quickly, High Wire draws a low-resolution preview of each scenery layer. A quarter of the width and a quarter of the height mean just one sixteenth as many pixels. High Wire draws Grace, the pedestrians and the traffic separately, so they can move while the scenery comes into focus.</p>
+            <p>The computer’s main processor runs one or two background tasks called workers. Each worker redraws the visible part of a layer in high definition, with a margin around the edges. When the camera moves steadily, the worker draws a little farther ahead.</p>
+            <p>Each sharper piece replaces its part of the preview as soon as it’s ready. When the graphics card handles the job, it redraws one layer per frame.</p>
+          </div>
+          <div class="sequence" data-gallery role="group" aria-label="Scenery detail at the crossing">
+            <figure data-choice="First frame">
+              <a href="images/city-preview.webp"><img src="images/city-preview.webp" width="1600" height="900" loading="lazy" alt="Pedestrians and traffic lights have sharp outlines while the crossing stripes and buildings are blurred."></a>
+              <figcaption>The people are already in focus. The stripes beneath them are part of the low-resolution preview.</figcaption>
+            </figure>
+            <figure data-choice="Full detail">
+              <a href="images/city-detail.webp"><img src="images/city-detail.webp" width="1600" height="900" loading="lazy" alt="The same pedestrians on sharply defined stripes, with window frames and shop signs visible on both sides."></a>
+              <figcaption>The same instant with the scenery redrawn. The edges of the stripes, the shop signs and the window frames are now sharp.</figcaption>
+            </figure>
+          </div>
+        </div>
+
         <div class="collection-block">
           <h3>The avenue map</h3>
           <p>The near end of the avenue is on the left. One pair of streetlamps stands between the side street and the crossing. Five more pairs line the road between the crossing and the tunnel.</p>
@@ -471,9 +490,21 @@
 
       <section id="museum">
         <p class="kicker">Museum</p>
-        <h2>Three early views</h2>
-        <p class="intro-text">The same railway bridge appears in all three pictures. The view moves down from the wire to the street, where the first crowds gather.</p>
+        <h2>Early versions of High Wire</h2>
+        <p class="intro-text">The first three close-ups come from the very first version of High Wire. We rebuilt it and six later versions to show alongside the original screenshots. The dates refer to the versions shown.</p>
         <div class="archive" data-gallery>
+          <figure>
+            <a href="images/museum-first-walk.webp"><img src="images/museum-first-walk-thumb.webp" width="640" height="360" loading="lazy" alt="Grace in profile against the setting sun, with one foot lifted just above the wire."></a>
+            <figcaption><time datetime="2026-11-27">27 November 2026</time>As Grace lifts one foot, the lowest point of the wire shifts to the foot that carries her weight.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-first-turn.webp"><img src="images/museum-first-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace faces forward with both arms extended and her eyes closed."></a>
+            <figcaption><time datetime="2026-11-27">27 November 2026</time>Grace’s features appear as she turns toward us. Two short curves trace her eyelids.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-first-avenue.webp"><img src="images/museum-first-avenue-thumb.webp" width="640" height="360" loading="lazy" alt="Cars and buses on six lanes of traffic between rows of trees and tiny figures on the sidewalks."></a>
+            <figcaption><time datetime="2026-11-27">27 November 2026</time>Trees line the avenue. Each pedestrian is a short stroke with a dot for a head.</figcaption>
+          </figure>
           <figure>
             <a href="images/first-sunset.webp"><img src="images/first-sunset.webp" width="1920" height="1080" loading="lazy" alt="An early sunset view of Grace above pale rooftops and a straight road."></a>
             <figcaption><time datetime="2026-11-27">27 November 2026</time>The wire dips under Grace’s feet. Two towers frame the distant bridge.</figcaption>
@@ -485,6 +516,30 @@
           <figure>
             <a href="images/street-level.webp"><img src="images/street-level.webp" width="1280" height="720" loading="lazy" alt="A lower view with people crossing between two rows of lit storefronts."></a>
             <figcaption><time datetime="2026-11-29">29 November 2026</time>From a lower angle the people crossing the road stand out against the headlights.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-split.webp"><img src="images/museum-split-thumb.webp" width="640" height="360" loading="lazy" alt="A split screen with Grace above the rooftops in the top half and a crowd on the crossing below."></a>
+            <figcaption><time datetime="2026-11-29">29 November 2026</time>Two cameras show the same moment. The split screen puts Grace above the rooftops and the crowd on the crossing below.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-night.webp"><img src="images/museum-night-thumb.webp" width="640" height="360" loading="lazy" alt="Grace crosses a bright wire in front of the moon above rows of lit windows."></a>
+            <figcaption><time datetime="2026-12-01">1 December 2026</time>In the first version of the Night theme, a pale blue wire crosses the upper edge of the moon.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-turn.webp"><img src="images/museum-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace balances on one foot as she turns against an orange sky, with the sun to her left."></a>
+            <figcaption><time datetime="2026-12-03">3 December 2026</time>The new zoom control brings Grace’s turn into view. Two points of light mark her eyes.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-flat.webp"><img src="images/museum-flat-thumb.webp" width="640" height="360" loading="lazy" alt="A long, flat bus and a car approach side by side near a record shop."></a>
+            <figcaption><time datetime="2026-12-22">22 December 2026</time>All cars and buses are drawn as flat shapes. Their windshields and headlights lie in the same plane as their roofs.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-perspective.webp"><img src="images/museum-perspective-thumb.webp" width="640" height="360" loading="lazy" alt="The same bus with an upright windshield, a roof hatch and a row of side windows."></a>
+            <figcaption><time datetime="2026-12-22">22 December 2026</time>The same cars and buses at the same instant, now drawn in perspective. You can see the sides of the cars and the row of windows along the bus.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-snow.webp"><img src="images/museum-snow-thumb.webp" width="640" height="360" loading="lazy" alt="Snowflakes fall around Grace in a red dress above a pale blue avenue."></a>
+            <figcaption><time datetime="2026-12-24">24 December 2026</time>Snowfall is one of four new themes. Grace wears red against the pale sky.</figcaption>
           </figure>
         </div>
       </section>
