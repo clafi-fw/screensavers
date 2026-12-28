@@ -499,6 +499,8 @@ time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; 
 .choices button[aria-pressed="true"], .choices button:hover { color: var(--link); border-color: currentColor; }
 .choices ~ div h4 { display: none; }
 .sequence { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sequence figure img { aspect-ratio: 16 / 9; }
+.crossing .sequence img { aspect-ratio: 1; }
 .sequence figure + figure { margin-top: 1em; }
 /* All panels share one row so the tallest sets its height even when hidden. */
 .sequence .choices ~ [data-choice] { grid-area: 2 / 1; margin-top: 0; }
