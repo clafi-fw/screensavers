@@ -504,28 +504,26 @@ time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; 
 .sequence .choices ~ [data-choice] { grid-area: 2 / 1; margin-top: 0; }
 .choices ~ [data-choice][hidden] { display: block; visibility: hidden; }
 [data-steps] { width: min(100%, 112svh); justify-self: center; }
-[data-steps] .choices { flex-wrap: nowrap; align-items: center; gap: 0; }
-[data-steps] .choices::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  width: var(--progress);
-  height: 2px;
-  background: var(--link);
-}
-.step-count { font-size: .88rem; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 4em; }
-[data-steps] select {
-  min-width: 0;
-  min-height: 44px;
-  margin-right: auto;
-  background: var(--paper);
+[data-steps] .choices {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr) 44px 44px;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 0;
   border: 0;
-  color: var(--link);
-  font: inherit;
-  font-weight: 600;
+}
+.step-count { font-size: .88rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.step-name { color: var(--link); font-weight: 600; line-height: 1.25; }
+[data-steps] input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  accent-color: var(--link);
   cursor: pointer;
 }
-[data-steps] .choices button { min-width: 44px; min-height: 44px; font-size: 1.5rem; padding: 0; border: 0; }
+[data-steps] input:focus-visible { outline: 3px solid var(--focus); }
+[data-steps] .choices button { min-height: 44px; font-size: 1.5rem; padding: 0; margin: 0; border: 0; }
 footer { gap: 1.2em; flex-wrap: wrap; }
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
@@ -632,8 +630,8 @@ dialog:has(.stage:not(.enlarged) img) .viewer-bar { flex-grow: 1; align-items: s
   footer { font-size: .85rem; }
 }
 @media (max-width: 430px) {
-  [data-steps] .choices { display: grid; grid-template-columns: minmax(0, 1fr) 44px 44px; }
-  [data-steps] select { grid-area: 2 / 1; width: 100%; min-height: 36px; font-size: .86rem; }
+  [data-steps] .choices { grid-template-columns: minmax(0, 1fr) 44px 44px; }
+  .step-name { grid-area: 2 / 1; font-size: .86rem; }
   [data-steps] .choices button { grid-row: 1 / 3; }
 }
 @media (max-width: 375px) {

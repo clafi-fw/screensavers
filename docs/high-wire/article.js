@@ -10,36 +10,39 @@
   function addSteps(sequence, controls, panels) {
     controls.innerHTML = `
       <span class="step-count" role="status"></span>
-      <select aria-label="Drawing stage" data-i18n-label="wire.steps.stage"></select>
+      <span class="step-name"></span>
       <button type="button" aria-label="Previous stage" data-i18n-label="wire.steps.previous">←</button>
-      <button type="button" aria-label="Next stage" data-i18n-label="wire.steps.next">→</button>`;
+      <button type="button" aria-label="Next stage" data-i18n-label="wire.steps.next">→</button>
+      <input type="range" min="1" max="${panels.length}" value="1"
+        aria-label="Drawing stage" data-i18n-label="wire.steps.stage">`;
     const count = controls.querySelector(".step-count");
-    const menu = controls.querySelector("select");
+    const name = controls.querySelector(".step-name");
+    const slider = controls.querySelector("input");
     const [back, forward] = controls.querySelectorAll("button");
-    for (const panel of panels) {
-      const option = new Option(panel.dataset.choice);
-      option.dataset.i18n = panel.dataset.i18nChoice;
-      menu.add(option);
-    }
 
-    function show(i) {
-      const step = (i + panels.length) % panels.length;
-      menu.selectedIndex = step;
-      count.textContent = (step + 1) + " / " + panels.length;
-      controls.style.setProperty("--progress", (step + 1) / panels.length * 100 + "%");
-      panels.forEach((item, index) => item.hidden = index !== step);
+    function show() {
+      const step = slider.valueAsNumber;
+      count.textContent = step + " / " + panels.length;
+      name.textContent = panels[step - 1].dataset.choice;
+      slider.setAttribute("aria-valuetext", count.textContent + " · " + name.textContent);
+      panels.forEach((item, index) => item.hidden = index + 1 !== step);
     }
-    menu.addEventListener("change", () => show(menu.selectedIndex));
-    back.addEventListener("click", () => show(menu.selectedIndex - 1));
-    forward.addEventListener("click", () => show(menu.selectedIndex + 1));
+    function move(delta) {
+      slider.value = (slider.valueAsNumber - 1 + delta + panels.length) % panels.length + 1;
+      show();
+    }
+    slider.addEventListener("input", show);
+    document.addEventListener("gallerylanguagechange", show);
+    back.addEventListener("click", () => move(-1));
+    forward.addEventListener("click", () => move(1));
     controls.addEventListener("keydown", event => {
-      if (event.target === menu || !["ArrowLeft", "ArrowRight"].includes(event.key))
+      if (event.target === slider || !["ArrowLeft", "ArrowRight"].includes(event.key))
         return;
       event.preventDefault();
-      show(menu.selectedIndex + (event.key === "ArrowLeft" ? -1 : 1));
+      move(event.key === "ArrowLeft" ? -1 : 1);
     });
     sequence.prepend(controls);
-    show(0);
+    show();
   }
 
   for (const sequence of document.querySelectorAll(".sequence")) {
@@ -335,10 +338,10 @@
   viewer.addEventListener("close", () => {
     if (viewer.open)
       return;
-    const menu = items[index]?.closest("[data-steps]")?.querySelector("select");
-    if (menu && menu.selectedIndex !== index) {
-      menu.selectedIndex = index;
-      menu.dispatchEvent(new Event("change"));
+    const slider = items[index]?.closest("[data-steps]")?.querySelector('input[type="range"]');
+    if (slider && slider.valueAsNumber !== index + 1) {
+      slider.value = index + 1;
+      slider.dispatchEvent(new Event("input"));
       items[index].focus({ preventScroll: true });
     }
     pending = null;
