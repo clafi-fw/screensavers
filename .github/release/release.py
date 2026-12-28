@@ -22,7 +22,7 @@ THUMBNAIL_ALT = {
     "comet": "A bright comet leaves a golden trail above a dark mountain lake.",
     "earth": "City lights trace the night side of Earth below a satellite.",
     "ghost": "A white ghost floats above gravestones and a glowing pumpkin under a full moon.",
-    "high-wire": "The wire walker crosses a moonlit city avenue.",
+    "high-wire": "Grace walks along a wire above a moonlit avenue.",
     "jellyfish": "Pink and blue jellyfish float in shafts of light while a small blue one hovers by a spiral shell.",
     "lighthouse": "A red-and-white lighthouse shines from a rocky point above the moonlit sea.",
     "mill": "A windmill stands beside a pond, with a black-and-white cow across the water.",
