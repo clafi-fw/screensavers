@@ -156,7 +156,7 @@
   const stage = viewer.querySelector(".stage");
   const caption = viewer.querySelector(".caption");
   const position = viewer.querySelector(".position");
-  const stageSlider = viewer.querySelector(".step-slider");
+  const viewerSlider = viewer.querySelector(".step-slider");
   const zoom = viewer.querySelector(".zoom");
   const previous = viewer.querySelector(".previous");
   const next = viewer.querySelector(".next");
@@ -258,14 +258,13 @@
     stage.replaceChildren(image);
     setZoom(false);
     zoom.hidden = false;
-    previous.hidden = next.hidden = items.length < 2;
     position.textContent = (index + 1) + " / " + items.length;
-    if (!stageSlider.hidden) {
-      stageSlider.value = index + 1;
-      const name = items[index].closest("figure").dataset.choice;
-      stageSlider.setAttribute("aria-valuetext", position.textContent + " · " + name);
-    }
     const current = caption.children[index];
+    if (!viewerSlider.hidden) {
+      viewerSlider.value = index + 1;
+      const name = current.querySelector("strong")?.textContent || items[index].textContent.trim() || image.alt;
+      viewerSlider.setAttribute("aria-valuetext", position.textContent + " · " + name);
+    }
     for (const text of caption.children)
       text.hidden = text !== current;
     current.scrollTop = 0;
@@ -304,11 +303,16 @@
           return;
         event.preventDefault();
         items = links;
-        stageSlider.hidden = !group.hasAttribute("data-steps");
-        stageSlider.max = links.length;
+        viewerSlider.hidden = previous.hidden = next.hidden = links.length < 2;
+        viewerSlider.max = links.length;
+        viewerSlider.setAttribute("aria-label", group.querySelector(".step-slider")?.getAttribute("aria-label")
+          ?? screensaverTranslations[document.documentElement.lang]["wire.viewer.image"] ?? "Gallery image");
         caption.replaceChildren(...links.map(pictureCaption));
         showImage(i);
         openViewer();
+        // Offscreen thumbnails in long galleries are still needed while dragging.
+        for (const item of links)
+          item.querySelector("img").loading = "eager";
       });
     });
   }
@@ -324,7 +328,7 @@
     movie.setAttribute("aria-label", link.dataset.videoTitle);
     items = [];
     stage.replaceChildren(movie);
-    stageSlider.hidden = previous.hidden = next.hidden = zoom.hidden = true;
+    viewerSlider.hidden = previous.hidden = next.hidden = zoom.hidden = true;
     position.textContent = link.dataset.videoTitle;
     caption.textContent = "";
     openViewer();
@@ -344,10 +348,10 @@
   stage.addEventListener("click", toggleZoom);
   previous.addEventListener("click", () => stepImage(-1));
   next.addEventListener("click", () => stepImage(1));
-  // Scrub with loaded images and fetch full detail only for the chosen stage.
-  stageSlider.addEventListener("input", () => {
+  // Scrub with loaded images and fetch full detail only for the chosen picture.
+  viewerSlider.addEventListener("input", () => {
     pending = null;
-    const i = stageSlider.valueAsNumber - 1;
+    const i = viewerSlider.valueAsNumber - 1;
     const link = items[i];
     const cached = pictures.get(link)?.image;
     const preview = link.querySelector("img");
@@ -356,9 +360,9 @@
     else if (preview.complete && preview.naturalWidth)
       displayImage(i, preview.cloneNode());
   });
-  stageSlider.addEventListener("change", () => showImage(stageSlider.valueAsNumber - 1));
+  viewerSlider.addEventListener("change", () => showImage(viewerSlider.valueAsNumber - 1));
   viewer.addEventListener("keydown", event => {
-    if (event.target === stageSlider || items.length < 2 || stage.classList.contains("enlarged"))
+    if (event.target === viewerSlider || items.length < 2 || stage.classList.contains("enlarged"))
       return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
@@ -369,10 +373,16 @@
   viewer.addEventListener("close", () => {
     if (viewer.open)
       return;
-    const slider = items[index]?.closest("[data-steps]")?.querySelector(".step-slider");
-    if (slider && slider.valueAsNumber !== index + 1) {
-      slider.value = index + 1;
-      slider.dispatchEvent(new Event("input"));
+    const panel = items[index]?.closest("figure[data-choice]");
+    if (panel?.hidden) {
+      const controls = panel.parentElement.querySelector(".choices");
+      const slider = controls.querySelector(".step-slider");
+      if (slider) {
+        slider.value = index + 1;
+        slider.dispatchEvent(new Event("input"));
+      } else {
+        controls.children[index].click();
+      }
       items[index].focus({ preventScroll: true });
     }
     pending = null;
