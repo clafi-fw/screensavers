@@ -259,7 +259,7 @@
     if (stage.classList.contains("enlarged"))
       return setZoom(false);
     if (event.target !== image)
-      return setZoom(true);
+      return setZoom(true, .5, Number(items[index].dataset.zoomY ?? .5));
     const scale = Math.min(image.width / image.naturalWidth, image.height / image.naturalHeight);
     setZoom(true, .5 + (event.offsetX - image.width / 2) / (image.naturalWidth * scale),
       .5 + (event.offsetY - image.height / 2) / (image.naturalHeight * scale));
