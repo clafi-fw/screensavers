@@ -68,6 +68,84 @@
     select(panels[0]);
   }
 
+  function setupTraffic() {
+    const section = document.getElementById("traffic");
+    const movie = section.querySelector("video");
+    const links = [...section.querySelectorAll(".signal-times a")];
+    const starts = links.map(link => Number(link.hash.slice(3)));
+    const figure = section.querySelector("figure");
+    const map = section.querySelector(".traffic-map");
+    const paths = map.querySelectorAll("g path");
+    const counts = map.querySelectorAll("strong");
+    const fps = 24;
+    let lastFrame = -1;
+
+    function display(seconds) {
+      const frame = Math.min(60 * fps - 1, Math.floor(seconds * fps + .001));
+      if (frame === lastFrame)
+        return;
+      lastFrame = frame;
+      const active = starts.findLastIndex(time => Math.floor(time * fps) <= frame);
+      links.forEach((link, i) => {
+        if (i === active)
+          link.setAttribute("aria-current", "time");
+        else
+          link.removeAttribute("aria-current");
+      });
+
+      // The map and the film use the same recording. Each track stores only the
+      // frames needed to follow changes of speed and direction.
+      const marks = ["", ""];
+      const totals = [0, 0];
+      for (const track of highWireTraffic) {
+        if (frame < track[2] || frame > track[track.length - 3])
+          continue;
+        const [direction, type] = track;
+        let i = 2;
+        while (track[i + 3] < frame)
+          i += 3;
+        const t = (frame - track[i]) / (track[i + 3] - track[i]);
+        const x = track[i + 1] + t * (track[i + 4] - track[i + 1]);
+        const y = track[i + 2] + t * (track[i + 5] - track[i + 2]);
+        const length = type === "B" ? 16 : type === "C" ? 6 : 1;
+        marks[direction] += `M${x.toFixed(1)} ${y.toFixed(1)}h${length}`;
+        totals[direction]++;
+      }
+      paths.forEach((path, i) => {
+        path.setAttribute("d", marks[i]);
+        counts[i].textContent = totals[i];
+      });
+    }
+
+    links.forEach((link, i) => link.addEventListener("click", event => {
+      if (!followsLink(event))
+        return;
+      event.preventDefault();
+      const bounds = figure.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > innerHeight)
+        figure.scrollIntoView({ block: "nearest" });
+      movie.currentTime = starts[i];
+      movie.play().catch(() => {
+        if (movie.error)
+          map.hidden = true;
+      });
+    }));
+    display(0);
+    map.hidden = false;
+    if (movie.requestVideoFrameCallback) {
+      function update(now, frame) {
+        display(frame.mediaTime);
+        movie.requestVideoFrameCallback(update);
+      }
+      movie.requestVideoFrameCallback(update);
+    } else {
+      movie.addEventListener("timeupdate", () => display(movie.currentTime));
+    }
+  }
+
+  if (typeof highWireTraffic !== "undefined")
+    setupTraffic();
+
   const viewer = document.querySelector("dialog");
   if (!viewer.showModal)
     return;

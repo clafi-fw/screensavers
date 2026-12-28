@@ -9,10 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=c344e1411f">
+  <link rel="stylesheet" href="article.css?v=351e8b5a5f">
   <script src="../translations.js?v=2ff60fbcf5" defer></script>
-  <script src="translations.js?v=69788dc5c1" defer></script>
-  <script src="article.js?v=60b6e8b3fe" defer></script>
+  <script src="translations.js?v=b5c1e55fbc" defer></script>
+  <script src="traffic.js?v=c107928adb" defer></script>
+  <script src="article.js?v=c9a82e9b02" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
@@ -23,6 +24,7 @@
         <a data-i18n="wire.gallery" href="#gallery">Gallery</a>
         <a data-i18n="wire.how" href="#avenue">How it works</a>
         <a data-i18n="wire.people" href="#people">People</a>
+        <a data-i18n="wire.traffic" href="#traffic">Traffic control</a>
         <a data-i18n="wire.vehicles" href="#vehicles">Vehicles</a>
         <a data-i18n="wire.museum" href="#museum">Museum</a>
         <a data-i18n="wire.artwork" href="#artwork">Artwork</a>
@@ -170,17 +172,29 @@
     <article class="wrap">
       <section id="avenue">
         <p data-i18n="wire.how" class="kicker">How it works</p>
-        <h2 data-i18n="wire.counts.title">Pedestrian and vehicle counts</h2>
-        <p data-i18n="wire.counts.intro" class="intro-text">Each minute, 73 people cross the avenue. This picture shows the two groups meeting in the middle, 10½ seconds after the traffic light turns red. The counts include people behind buildings and vehicles inside the tunnel.</p>
+        <h2 data-i18n="wire.counts.title">The avenue in numbers</h2>
+        <p data-i18n="wire.counts.intro" class="intro-text">We recorded the lowest and highest pedestrian and vehicle counts over one 60‑second signal cycle. The totals include pedestrians behind buildings and vehicles in the tunnel.</p>
         <dl class="counts">
-          <div><dt data-i18n="wire.counts.walkers">Pedestrians</dt><dd>266</dd></div>
-          <div><dt data-i18n="wire.counts.crossing">Crossing now</dt><dd>66</dd></div>
-          <div><dt data-i18n="wire.vehicles">Vehicles</dt><dd>103</dd></div>
-          <div><dt data-i18n="wire.counts.lanes">Traffic lanes</dt><dd>6</dd></div>
+          <div><dt data-i18n="wire.counts.walkers">Pedestrians</dt><dd>230–295</dd></div>
+          <div><dt data-i18n="wire.counts.crossing">Crossing at once</dt><dd>0–68</dd></div>
+          <div><dt data-i18n="wire.counts.minute">People crossing per minute</dt><dd>73</dd></div>
+          <div><dt data-i18n="wire.vehicles">Vehicles</dt><dd>93–123</dd></div>
+          <div><dt data-i18n="wire.counts.buildings">Buildings along the avenue</dt><dd>15</dd></div>
+          <div><dt data-i18n="wire.counts.storeys">Storeys per building</dt><dd>7–13</dd></div>
+          <div><dt data-i18n="wire.counts.shops">Shops facing the avenue</dt><dd>15</dd></div>
+          <div><dt data-i18n="wire.counts.lamps">Streetlamps</dt><dd>12</dd></div>
+          <div><dt data-i18n="wire.counts.towers">Cell towers</dt><dd>2</dd></div>
+          <div><dt data-i18n="wire.counts.cats">Cats on the roofs</dt><dd>4</dd></div>
+          <div><dt data-i18n="wire.counts.birds">Perched birds</dt><dd>8</dd></div>
+          <div><dt data-i18n="wire.counts.eyes">Pairs of eyes in dormer windows</dt><dd>3</dd></div>
         </dl>
+        <div class="columns">
+          <p data-i18n="wire.counts.wire">The camera is about 9½ storeys above the street. Grace’s wire is anchored to the rooftops about 12 storeys up. When she reaches the middle, her weight pulls the wire down by about a third of a storey.</p>
+          <p data-i18n="wire.counts.details">Each shop is two storeys high. The ice cream shop has windows on both the avenue and the side street. Two of the birds perch on the west tower, two on chimneys and four on dormers.</p>
+        </div>
         <figure class="count-view" data-gallery>
           <a href="images/avenue-counts.webp"><img data-i18n-alt="wire.counts.alt" src="images/avenue-counts.webp" width="1920" height="1080" loading="lazy" alt="Two groups of pedestrians meet at the yellow line. Three lanes of headlights stretch back to the tunnel under the railway bridge."></a>
-          <figcaption data-i18n="wire.counts.caption">The 103 vehicles include 89 cars, 6 buses and 8 motorcycles.</figcaption>
+          <figcaption data-i18n="wire.counts.caption">The two groups meet 10½ seconds after the traffic lights turn red. Over the full minute, the counts range from 82 to 110 cars, 4 to 7 buses and 4 to 13 motorcycles.</figcaption>
         </figure>
 
         <div class="spread crossing">
@@ -303,72 +317,139 @@
 
         <div class="collection-block">
           <h3 data-i18n="wire.map.title">The avenue map</h3>
-          <p data-i18n="wire.map.intro">The near end of the avenue is on the left. One pair of streetlamps stands between the side street and the crossing. Five more pairs line the road between the crossing and the tunnel.</p>
-          <figure class="route">
-            <div data-i18n-label="wire.map.alt" class="route-map" role="img" aria-label="The near end is on the left. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way.">
-              <div class="sidewalk">
-                <span style="left: 10.36%"></span>
-                <span style="left: 18.18%"></span>
-                <span style="left: 27.52%"></span>
-                <span style="left: 37.63%"></span>
-                <span style="left: 48.24%"></span>
-                <span style="left: 58.50%"></span>
-              </div>
-              <div class="landmarks"><span data-i18n="wire.sideStreet">Side street</span><span data-i18n="wire.map.tunnel">Tunnel</span><span data-i18n="wire.map.far">Far end</span></div>
-              <span data-i18n="wire.map.exit" class="zone exit">Exit</span>
-              <span data-i18n="wire.map.entry" class="zone entry">Entry</span>
-              <span data-i18n="wire.map.entry" class="zone entry">Entry</span>
-              <span data-i18n="wire.map.exit" class="zone exit">Exit</span>
-              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <path id="direction" d="M0 0l14-5v3.5h29v3H14V5z"/>
-                  <radialGradient id="pool">
-                    <stop stop-color="#ffce91" stop-opacity=".36"/>
-                    <stop offset="1" stop-color="#ffce91" stop-opacity="0"/>
-                  </radialGradient>
-                  <g id="lamp">
-                    <ellipse rx="39" ry="42" fill="url(#pool)"/>
-                    <circle r="4" fill="#ffe2ad"/>
+          <p data-i18n="wire.map.intro">The camera looks toward the tunnel from the left. Grace’s wire spans the avenue between the nearest rooftops. The camera and wire positions are approximate. One pair of streetlamps stands between the side street and the crossing. Five more pairs line the road between the crossing and the tunnel.</p>
+          <div class="avenue-views">
+            <figure class="route">
+              <h4 data-i18n="wire.map.top">Top view</h4>
+              <div data-i18n-label="wire.map.alt" class="route-map" role="img" aria-label="The camera looks toward the tunnel from the left. Grace’s wire spans the avenue between the nearest rooftops. The camera and wire positions are approximate. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way.">
+                <div class="map-camera">
+                  <svg viewBox="0 0 42 26" aria-hidden="true">
+                    <g id="avenue-camera" fill="currentColor">
+                      <rect x="1" y="5" width="21" height="16" rx="3"/>
+                      <path d="M24 10l8-5v16l-8-5z"/>
+                      <path d="M35 6l6-4m-6 18 6 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="camera-label" data-i18n="wire.map.camera">Camera</div>
+                <div class="wire-label" data-i18n="wire.map.wire">Grace’s wire</div>
+                <div class="map-wire"></div>
+                <div class="sidewalk">
+                  <span style="left: 10.36%"></span>
+                  <span style="left: 18.18%"></span>
+                  <span style="left: 27.52%"></span>
+                  <span style="left: 37.63%"></span>
+                  <span style="left: 48.24%"></span>
+                  <span style="left: 58.50%"></span>
+                </div>
+                <div class="landmarks"><span data-i18n="wire.sideStreet">Side street</span><span data-i18n="wire.map.tunnel">Tunnel</span><span data-i18n="wire.map.far">Far end</span></div>
+                <span data-i18n="wire.map.exit" class="zone exit">Exit</span>
+                <span data-i18n="wire.map.entry" class="zone entry">Entry</span>
+                <span data-i18n="wire.map.entry" class="zone entry">Entry</span>
+                <span data-i18n="wire.map.exit" class="zone exit">Exit</span>
+                <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <path id="direction" d="M0 0l14-5v3.5h29v3H14V5z"/>
+                    <radialGradient id="pool">
+                      <stop stop-color="#ffce91" stop-opacity=".36"/>
+                      <stop offset="1" stop-color="#ffce91" stop-opacity="0"/>
+                    </radialGradient>
+                    <g id="lamp">
+                      <ellipse rx="39" ry="42" fill="url(#pool)"/>
+                      <circle r="4" fill="#ffe2ad"/>
+                    </g>
+                    <g id="row">
+                      <use href="#lamp" x="70.5"/>
+                      <use href="#lamp" x="244.5"/>
+                      <use href="#lamp" x="331.5"/>
+                      <use href="#lamp" x="418.5"/>
+                      <use href="#lamp" x="505.5"/>
+                      <use href="#lamp" x="592.5"/>
+                    </g>
+                  </defs>
+                  <path stroke="#8190a6" stroke-dasharray="15 15" stroke-width="1.5" d="M0 22h1000M0 36h1000M0 64h1000M0 78h1000"/>
+                  <path stroke="#ffc679" stroke-width="1.5" d="M0 48h1000M0 52h1000"/>
+                  <use href="#row" y="8"/>
+                  <use href="#row" y="92"/>
+                  <path stroke="#eaf4ff" stroke-width="22" stroke-dasharray="5 3" d="M150 8v85"/>
+                  <path stroke="#80efcf" stroke-width="5" d="M157.5 0v8M157.5 92v8"/>
+                  <path fill="#080f21" opacity=".8" d="M632.5 0H1000v100H632.5z"/>
+                  <path stroke="#838ea3" stroke-width="5" d="M632.5 0v100"/>
+                  <g fill="#eaf4ff">
+                    <use href="#direction" x="352" y="29"/>
+                    <use href="#direction" transform="translate(395 71) rotate(180)"/>
+                    <use href="#direction" x="792" y="29"/>
+                    <use href="#direction" transform="translate(835 71) rotate(180)"/>
                   </g>
-                  <g id="row">
-                    <use href="#lamp" x="70.5"/>
-                    <use href="#lamp" x="244.5"/>
-                    <use href="#lamp" x="331.5"/>
-                    <use href="#lamp" x="418.5"/>
-                    <use href="#lamp" x="505.5"/>
-                    <use href="#lamp" x="592.5"/>
-                  </g>
-                </defs>
-                <path stroke="#8190a6" stroke-dasharray="15 15" stroke-width="1.5" d="M0 22h1000M0 36h1000M0 64h1000M0 78h1000"/>
-                <path stroke="#ffc679" stroke-width="1.5" d="M0 48h1000M0 52h1000"/>
-                <use href="#row" y="8"/>
-                <use href="#row" y="92"/>
-                <path stroke="#eaf4ff" stroke-width="22" stroke-dasharray="5 3" d="M150 8v85"/>
-                <path stroke="#80efcf" stroke-width="5" d="M157.5 0v8M157.5 92v8"/>
-                <path fill="#080f21" opacity=".8" d="M632.5 0H1000v100H632.5z"/>
-                <path stroke="#838ea3" stroke-width="5" d="M632.5 0v100"/>
-                <g fill="#eaf4ff">
-                  <use href="#direction" x="352" y="29"/>
-                  <use href="#direction" transform="translate(395 71) rotate(180)"/>
-                  <use href="#direction" x="792" y="29"/>
-                  <use href="#direction" transform="translate(835 71) rotate(180)"/>
-                </g>
-              </svg>
-              <div class="sidewalk">
-                <span style="left: 2.11%"></span>
-                <span style="left: 6.32%"></span>
-                <span style="left: 11.91%"></span>
-                <span style="left: 20.39%"></span>
-                <span style="left: 29.58%"></span>
-                <span style="left: 38.35%"></span>
-                <span style="left: 48.40%"></span>
-                <span style="left: 58.22%"></span>
+                </svg>
+                <div class="sidewalk">
+                  <span style="left: 2.11%"></span>
+                  <span style="left: 6.32%"></span>
+                  <span style="left: 11.91%"></span>
+                  <span style="left: 20.39%"></span>
+                  <span style="left: 29.58%"></span>
+                  <span style="left: 38.35%"></span>
+                  <span style="left: 48.40%"></span>
+                  <span style="left: 58.22%"></span>
+                </div>
+                <div data-i18n="wire.crosswalk" class="crossing-label">Crossing</div>
+                <div data-i18n="wire.map.walkers" class="walker-key">Pedestrian entry and exit</div>
               </div>
-              <div data-i18n="wire.crosswalk" class="crossing-label">Crossing</div>
-              <div data-i18n="wire.map.walkers" class="walker-key">Pedestrian entry and exit</div>
+              <figcaption data-i18n="wire.map.caption">The diamonds along the avenue mark shop doors. On the side street by the road crew, walkers enter and leave the scene behind the corner building. High Wire adds each vehicle at one end of the avenue and removes it at the other. Traffic keeps moving inside the tunnel.</figcaption>
+            </figure>
+            <figure class="elevation">
+              <h4 data-i18n="wire.map.side">Side view</h4>
+              <div class="avenue-profile" role="img" data-i18n-label="wire.map.sideAlt" aria-label="The camera faces the tunnel at about 9½ storeys above the street. The wire is at the top of the nearest building, about 12 storeys up. The side street separates it from the building with the cell tower.">
+                <div class="map-camera">
+                  <svg viewBox="0 0 42 26" aria-hidden="true"><use href="#avenue-camera"/></svg>
+                </div>
+                <div class="profile-street">
+                  <svg viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <pattern id="profile-windows" width="36" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M5 3h9v4H5zm18 10h9v4h-9z" fill="#ffe2ad"/>
+                        <path d="M5 13h9v4H5z" fill="#566585"/>
+                        <path d="M23 3h9v4h-9z" fill="#9eaed1"/>
+                      </pattern>
+                      <!-- Seven buildings on the side-street side, with ten units per storey. -->
+                      <path id="profile-roofs" d="M0 120V20H22.5V120M72 120V30H144V120M144 120V10H226V120M226 120V30H333V120M333 120V50H423V120M423 120V20H551V120M551 120V10H619V120"/>
+                    </defs>
+                    <use href="#profile-roofs" fill="#223251"/>
+                    <use href="#profile-roofs" fill="url(#profile-windows)" stroke="#52617b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+                    <path fill="#121d35" d="M0 120H22.5V140H0zM72 120H619V140H72z"/>
+                    <path fill="#dfacbe" d="M3 124h16v13H3zM76 124h64v13H76zM427 124h120v13H427z"/>
+                    <path fill="#93bcbf" d="M148 124h74v13h-74zM555 124h60v13h-60z"/>
+                    <path fill="#e1af8f" d="M230 124h99v13h-99z"/>
+                    <path fill="#afbfdd" d="M337 124h82v13h-82z"/>
+                    <path stroke="#21344c" stroke-width="4" d="M92 124v13m31-13v13m45-13v13m37-13v13m53-13v13m43-13v13m61-13v13m32-13v13m71-13v13m44-13v13m62-13v13m28-13v13"/>
+                    <path stroke="#647799" stroke-width="2.5" fill="none" d="M74 30L86 4l12 26M82 12l12 9H78l12-9"/>
+                    <path fill="#ff907a" d="M82 2h8v4h-8z"/>
+                    <path d="M632.5 140V117H1000V140" fill="#0b1224"/>
+                    <path d="M632.5 140V117H1000" stroke="#838ea3" stroke-width="3" fill="none"/>
+                    <path d="M660 136h53m103 0h46m29 0h52" stroke="#394964" stroke-width="7"/>
+                    <path d="M660 135h6m150 0h6m69 0h6" stroke="#ffe2ad" stroke-width="3"/>
+                  </svg>
+                  <span class="profile-side" data-i18n="wire.sideStreet">Side street</span>
+                  <span class="profile-tunnel" data-i18n="wire.map.tunnel">Tunnel</span>
+                </div>
+                <div class="level-units" data-i18n="wire.map.units">Storeys</div>
+                <div class="level wire-level"><span data-i18n="wire.map.wire">Grace’s wire</span> <b>12</b></div>
+                <div class="level camera-level"><span data-i18n="wire.map.camera">Camera</span> <b>9½</b></div>
+                <div class="level street-level"><span data-i18n="wire.map.ground">Street level</span> <b>0</b></div>
+              </div>
+              <figcaption data-i18n="wire.map.sideCaption">The side view follows the upper sidewalk in the plan. The dashed line marks the horizon. In the widescreen view, it meets the nearest building about 2½ storeys below the wire.</figcaption>
+            </figure>
+          </div>
+          <div class="columns camera-notes">
+            <div>
+              <h4 data-i18n="wire.map.angle">Camera angle</h4>
+              <p data-i18n="wire.map.tilt">In the default 16:9 view, High Wire tilts the framing down about 7° from its original position. After zoom and tilt, the horizon sits 53% of the way down the frame. That puts the centre of the view about 1.2° above the horizon.</p>
             </div>
-            <figcaption data-i18n="wire.map.caption">The diamonds along the avenue mark shop doors. On the side street by the road crew, walkers enter and leave the scene behind the corner building. High Wire adds each vehicle at one end of the avenue and removes it at the other. Traffic keeps moving inside the tunnel.</figcaption>
-          </figure>
+            <div>
+              <h4 data-i18n="wire.map.focal">Equivalent focal length</h4>
+              <p data-i18n="wire.map.field">High Wire uses the frame width as the reference focal length for its 2D camera. At the default settings, the horizontal scale is 0.757. On a full-frame camera, that gives 36 mm × 0.757 ≈ 27 mm. The estimated field of view is 67° horizontally and 41° vertically.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -422,6 +503,81 @@
             <a href="images/crew.webp"><img data-i18n-alt="wire.crew.altDetail" src="images/crew.webp" alt="Two foremen with folded arms flank the jackhammer operator beside a roadwork sign." loading="lazy" width="1440" height="838"></a>
             <figcaption data-i18n="wire.crew.light">The turquoise light comes from a café hidden around the corner.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section id="traffic">
+        <p data-i18n="wire.traffic" class="kicker">Traffic control</p>
+        <h2 data-i18n="wire.flow.title">How High Wire keeps traffic moving</h2>
+        <p data-i18n="wire.flow.intro" class="intro-text">The crossing is near one end of the avenue. The short approach fills up first, while vehicles keep entering from the far end. When the light turns green in this clip, the map shows 85 vehicles heading toward the camera and 18 heading away.</p>
+        <div class="signal-cycle">
+          <figure>
+            <video data-i18n-label="wire.flow.video" src="traffic.mp4" poster="images/traffic.webp" width="1920" height="900" preload="none" controls muted playsinline aria-label="One full signal cycle at the crossing, with traffic moving in both directions."></video>
+            <figcaption class="traffic-map" hidden>
+              <div class="road-labels">
+                <span data-i18n="wire.crosswalk">Crossing</span>
+                <span data-i18n="wire.map.tunnel">Tunnel</span>
+              </div>
+              <svg data-i18n-label="wire.flow.map" role="img" aria-label="Vehicle positions on the six lanes. The upper three lanes lead out of the tunnel and the lower three lead into it." viewBox="0 0 1000 108" preserveAspectRatio="none">
+                <rect width="1000" height="108" fill="#19243b"/>
+                <rect x="632.5" width="367.5" height="108" fill="#0b1224"/>
+                <path d="M0 18h1000M0 36h1000M0 72h1000M0 90h1000" stroke="#667894" stroke-dasharray="14 12"/>
+                <path d="M0 52.5h1000M0 55.5h1000" stroke="#e9b776"/>
+                <path d="M150 0v108" stroke="#d4e0fa" stroke-width="18" stroke-dasharray="6 4" opacity=".58"/>
+                <path d="M632.5 0v108" stroke="#838ea3" stroke-width="3"/>
+                <g stroke-linecap="round" stroke-width="8">
+                  <path class="inbound"/>
+                  <path class="outbound"/>
+                </g>
+              </svg>
+              <div class="traffic-counts">
+                <span><b class="inbound" aria-hidden="true">←</b> <span data-i18n="wire.flow.from">From the tunnel</span> <strong></strong></span>
+                <span><strong></strong> <span data-i18n="wire.flow.toward">Toward the tunnel</span> <b class="outbound" aria-hidden="true">→</b></span>
+              </div>
+            </figcaption>
+          </figure>
+          <ol class="signal-times">
+            <li>
+              <a href="traffic.mp4#t=0" aria-describedby="signal-0"><span data-i18n="wire.flow.play">Play from</span> 0:00</a>
+              <span id="signal-0" data-i18n="wire.flow.red">The traffic lights turn red in both directions.</span>
+            </li>
+            <li>
+              <a href="traffic.mp4#t=1" aria-describedby="signal-1"><span data-i18n="wire.flow.play">Play from</span> 0:01</a>
+              <span id="signal-1" data-i18n="wire.flow.walk">The walk signals turn green. Two people are already crossing.</span>
+            </li>
+            <li>
+              <a href="traffic.mp4#t=10" aria-describedby="signal-2"><span data-i18n="wire.flow.play">Play from</span> 0:10</a>
+              <span id="signal-2" data-i18n="wire.flow.hurry">The green figure speeds up. Walkers pick up the pace 0.4 to 2.8 seconds later.</span>
+            </li>
+            <li>
+              <a href="traffic.mp4#t=19" aria-describedby="signal-3"><span data-i18n="wire.flow.play">Play from</span> 0:19</a>
+              <span id="signal-3" data-i18n="wire.flow.clear">The walk signals turn red. The traffic lights stay red for at least 2 more seconds.</span>
+            </li>
+            <li>
+              <a href="traffic.mp4#t=22.2" aria-describedby="signal-4"><span data-i18n="wire.flow.play">Play from</span> 0:22.2</a>
+              <span id="signal-4" data-i18n="wire.flow.green">The last pedestrian has cleared the road. Traffic gets the green light.</span>
+            </li>
+            <li>
+              <a href="traffic.mp4#t=31" aria-describedby="signal-5"><span data-i18n="wire.flow.play">Play from</span> 0:31</a>
+              <span id="signal-5" data-i18n="wire.flow.change">A car in the middle lane signals on the crossing and moves left ahead of the blue bus.</span>
+            </li>
+            <li>
+              <a href="traffic.mp4#t=56" aria-describedby="signal-6"><span data-i18n="wire.flow.play">Play from</span> 0:56</a>
+              <span id="signal-6" data-i18n="wire.flow.amber">The lights turn amber for the last 4 seconds of the cycle.</span>
+            </li>
+          </ol>
+        </div>
+        <div class="columns flow-notes">
+          <div>
+            <h3 data-i18n="wire.flow.entry">How vehicles enter</h3>
+            <p data-i18n="wire.flow.timer">Each lane has its own timer. After a car or bus enters, High Wire picks a delay between 0.1 and 2.4 seconds. Short delays are more common, so vehicles arrive in groups. The timer runs only while there’s room for the next vehicle.</p>
+            <p data-i18n="wire.flow.queue">Follow the middle lane out of the tunnel. A car enters at 11.8 seconds. The queue backs up to the entrance, and the next car enters at 36.6 seconds. The light has been green for over 14 seconds by then.</p>
+          </div>
+          <div>
+            <h3 data-i18n="wire.flow.gaps">How gaps close</h3>
+            <p data-i18n="wire.flow.brake">On amber, High Wire checks each lane from front to back. The first car or bus with enough room to brake stops at the line. When the queue starts moving, each driver takes 0.25 to 0.45 seconds to follow the vehicle ahead.</p>
+            <p data-i18n="wire.flow.catch">When a car changes lanes, High Wire raises the target speed of the driver behind it by up to 30% for 3 seconds. It allows room to brake and brings the target back to cruising speed over the final second.</p>
+          </div>
         </div>
       </section>
 
