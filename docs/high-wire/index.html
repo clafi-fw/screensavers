@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=351e8b5a5f">
+  <link rel="stylesheet" href="article.css?v=f315be7288">
   <script src="../translations.js?v=2ff60fbcf5" defer></script>
-  <script src="translations.js?v=b5c1e55fbc" defer></script>
+  <script src="translations.js?v=1b046e9536" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=c9a82e9b02" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -321,15 +321,20 @@
           <div class="avenue-views">
             <figure class="route">
               <h4 data-i18n="wire.map.top">Top view</h4>
-              <div data-i18n-label="wire.map.alt" class="route-map" role="img" aria-label="The camera looks toward the tunnel from the left. Grace’s wire spans the avenue between the nearest rooftops. The camera and wire positions are approximate. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way.">
+              <div data-i18n-label="wire.map.alt" class="route-map" role="img" aria-label="The camera looks toward the tunnel from the left. Grace’s wire spans the avenue between the nearest rooftops. The camera and wire positions are approximate. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way. The horizontal field of view is about 67°.">
                 <div class="map-camera">
-                  <svg viewBox="0 0 42 26" aria-hidden="true">
+                  <svg viewBox="0 0 32 26" aria-hidden="true">
                     <g id="avenue-camera" fill="currentColor">
                       <rect x="1" y="5" width="21" height="16" rx="3"/>
                       <path d="M24 10l8-5v16l-8-5z"/>
-                      <path d="M35 6l6-4m-6 18 6 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
                     </g>
                   </svg>
+                  <svg class="sight" viewBox="0 -68 100 136" aria-hidden="true">
+                    <!-- The edges are 33.5 degrees to either side of the avenue. -->
+                    <path d="M100 -66.19L0 0 100 66.19"/>
+                    <path d="M13.34 -8.83A16 16 0 0 1 13.34 8.83" fill="none"/>
+                  </svg>
+                  <b>67°</b>
                 </div>
                 <div class="camera-label" data-i18n="wire.map.camera">Camera</div>
                 <div class="wire-label" data-i18n="wire.map.wire">Grace’s wire</div>
@@ -399,9 +404,15 @@
             </figure>
             <figure class="elevation">
               <h4 data-i18n="wire.map.side">Side view</h4>
-              <div class="avenue-profile" role="img" data-i18n-label="wire.map.sideAlt" aria-label="The camera faces the tunnel at about 9½ storeys above the street. The wire is at the top of the nearest building, about 12 storeys up. The side street separates it from the building with the cell tower.">
+              <div class="avenue-profile" role="img" data-i18n-label="wire.map.sideAlt" aria-label="The camera faces the tunnel at about 9½ storeys above the street. The wire is at the top of the nearest building, about 12 storeys up. The side street separates it from the building with the cell tower. The vertical field of view is about 41°, centred 1.2° above the horizon.">
                 <div class="map-camera">
-                  <svg viewBox="0 0 42 26" aria-hidden="true"><use href="#avenue-camera"/></svg>
+                  <svg viewBox="0 0 32 26" aria-hidden="true"><use href="#avenue-camera"/></svg>
+                  <svg class="sight" viewBox="0 -41 100 82" aria-hidden="true">
+                    <!-- The centre of the vertical field is 1.2 degrees above the horizon. -->
+                    <path d="M100 -39.79L0 0 100 35.02"/>
+                    <path d="M14.87 -5.92A16 16 0 0 1 15.10 5.29" fill="none"/>
+                  </svg>
+                  <b>41°</b>
                 </div>
                 <div class="profile-street">
                   <svg viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
@@ -692,8 +703,8 @@
             <figcaption><time datetime="2026-11-28">28 November 2026</time><span data-i18n="wire.museum.signals.caption">Cars stop at the crossing. A train passes above the tunnel.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/street-level.webp"><img data-i18n-alt="wire.museum.street.alt" src="images/street-level.webp" width="1280" height="720" loading="lazy" alt="A lower view with people crossing between two rows of lit storefronts."></a>
-            <figcaption><time datetime="2026-11-29">29 November 2026</time><span data-i18n="wire.museum.street.caption">From a lower angle the people crossing the road stand out against the headlights.</span></figcaption>
+            <a href="images/street-level.webp"><img data-i18n-alt="wire.museum.street.alt" src="images/street-level.webp" width="1280" height="720" loading="lazy" alt="From near street level, pedestrians cross in front of three rows of flat cars."></a>
+            <figcaption><time datetime="2026-11-29">29 November 2026</time><span data-i18n="wire.museum.street.caption">The cars are flat, with their headlights facing up. The headlights are visible from above but disappear at this lower angle.</span></figcaption>
           </figure>
           <figure>
             <a href="images/museum-split.webp"><img data-i18n-alt="wire.museum.split.alt" src="images/museum-split-thumb.webp" width="640" height="360" loading="lazy" alt="A split screen with Grace above the rooftops in the top half and a crowd on the crossing below."></a>
@@ -701,7 +712,7 @@
           </figure>
           <figure>
             <a href="images/museum-night.webp"><img data-i18n-alt="wire.museum.night.alt" src="images/museum-night-thumb.webp" width="640" height="360" loading="lazy" alt="Grace crosses a bright wire in front of the moon above rows of lit windows."></a>
-            <figcaption><time datetime="2026-12-01">1 December 2026</time><span data-i18n="wire.museum.night.caption">In the first version of the Night theme, a pale blue wire crosses the upper edge of the moon.</span></figcaption>
+            <figcaption><time datetime="2026-12-01">1 December 2026</time><span data-i18n="wire.museum.night.caption">In the first version of the Night theme, a pale blue wire crosses the upper edge of the moon. The vehicles below are still drawn as flat shapes.</span></figcaption>
           </figure>
           <figure>
             <a href="images/museum-turn.webp"><img data-i18n-alt="wire.museum.turn.alt" src="images/museum-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace balances on one foot as she turns against an orange sky, with the sun to her left."></a>
