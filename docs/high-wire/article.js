@@ -156,6 +156,7 @@
   const zoom = viewer.querySelector(".zoom");
   const previous = viewer.querySelector(".previous");
   const next = viewer.querySelector(".next");
+  const pictures = new Map();
   let items = [];
   let index;
   let pending;
@@ -181,24 +182,46 @@
     showImage((from + delta + items.length) % items.length);
   }
 
-  async function showImage(i) {
-    const link = items[i];
+  function loadPicture(link, priority) {
+    if (pictures.has(link))
+      return pictures.get(link);
+
     const thumbnail = link.querySelector("img");
     const image = new Image();
     image.alt = thumbnail.alt;
     image.style.aspectRatio = `auto ${thumbnail.getAttribute("width")} / ${thumbnail.getAttribute("height")}`;
+    image.fetchPriority = priority;
     image.src = link.href;
+    const ready = image.decode().catch(() => {
+      if (thumbnail.src !== link.href)
+        image.src = thumbnail.src;
+    });
+    const picture = { image, ready };
+    pictures.set(link, picture);
+    return picture;
+  }
+
+  function preloadNeighbors() {
+    const before = items[(index + items.length - 1) % items.length];
+    const after = items[(index + 1) % items.length];
+    for (const link of pictures.keys()) {
+      if (link !== items[index] && link !== before && link !== after)
+        pictures.delete(link);
+    }
+    loadPicture(after, "low");
+    loadPicture(before, "low");
+  }
+
+  async function showImage(i) {
+    const link = items[i];
+    const { image, ready } = loadPicture(link, "high");
 
     // Keep the current picture and caption together until the next frame is ready.
     if (viewer.open) {
-      pending = { index: i, image };
-      try {
-        await image.decode();
-      } catch {
-        if (thumbnail.src !== link.href)
-          image.src = thumbnail.src;
-      }
-      if (!viewer.open || pending?.image !== image)
+      const request = { index: i };
+      pending = request;
+      await ready;
+      if (!viewer.open || pending !== request)
         return;
     }
     pending = null;
@@ -217,6 +240,7 @@
       title.textContent = heading;
       caption.prepend(title);
     }
+    preloadNeighbors();
   }
 
   function toggleZoom(event) {
@@ -306,6 +330,7 @@
       items[index].focus({ preventScroll: true });
     }
     pending = null;
+    pictures.clear();
     stage.querySelector("video")?.pause();
     stage.replaceChildren();
     setZoom(false);
