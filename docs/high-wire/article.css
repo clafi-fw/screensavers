@@ -213,7 +213,12 @@ dd { font: 500 clamp(3rem, 5vw, 5rem)/1 Georgia, serif; letter-spacing: -.05em; 
 .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .people img { aspect-ratio: 1; }
 .archive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.archive img { aspect-ratio: 16/9; object-fit: contain; }
+.archive > figure img { aspect-ratio: 16/9; object-fit: contain; }
+.archive-pair { display: grid; grid-column: 1 / -1; gap: inherit; }
+@media (min-width: 821px) {
+  .archive-pair { grid-template-columns: 1fr 1fr; }
+  .car-reflections { grid-template-columns: 12fr 13fr; }
+}
 .art-prompt { max-width: 74ch; margin-top: 1.5em; padding-left: 1em; border-left: 2px solid var(--link); }
 .art-prompt figcaption { margin: 0 0 .4em; font-weight: 600; }
 .art-prompt blockquote { margin: 0; text-wrap: pretty; }
@@ -320,7 +325,7 @@ dialog::backdrop { background: var(--night); }
   .reverse .copy { order: 0; }
   .copy, .columns { max-width: 66ch; }
   .archive { grid-template-columns: 1fr; max-width: 600px; }
-  .archive img { aspect-ratio: auto; }
+  .archive > figure img { aspect-ratio: auto; }
   .artwork figure { min-width: 40%; }
   .lineup:not(.people) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
