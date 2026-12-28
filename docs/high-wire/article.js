@@ -212,6 +212,20 @@
     loadPicture(before, "low");
   }
 
+  function pictureCaption(link) {
+    const text = document.createElement("span");
+    const figure = link.closest("figure");
+    const heading = figure?.dataset.choice || (figure && link.textContent.trim());
+    const label = figure?.querySelector(".description") || figure?.querySelector("figcaption") || link;
+    text.textContent = (label.innerText || label.textContent).trim().replace(/\s*\n+\s*/g, " · ");
+    if (heading) {
+      const title = document.createElement("strong");
+      title.textContent = heading;
+      text.prepend(title);
+    }
+    return text;
+  }
+
   async function showImage(i) {
     const link = items[i];
     const { image, ready } = loadPicture(link, "high");
@@ -231,15 +245,10 @@
     zoom.hidden = false;
     previous.hidden = next.hidden = items.length < 2;
     position.textContent = (index + 1) + " / " + items.length;
-    const figure = link.closest("figure");
-    const heading = figure?.dataset.choice || (figure && link.textContent.trim());
-    const label = figure?.querySelector(".description") || figure?.querySelector("figcaption") || link;
-    caption.textContent = (label.innerText || label.textContent).trim().replace(/\s*\n+\s*/g, " · ");
-    if (heading) {
-      const title = document.createElement("strong");
-      title.textContent = heading;
-      caption.prepend(title);
-    }
+    const current = caption.children[index];
+    for (const text of caption.children)
+      text.hidden = text !== current;
+    current.scrollTop = 0;
     preloadNeighbors();
   }
 
@@ -274,6 +283,7 @@
           return;
         event.preventDefault();
         items = links;
+        caption.replaceChildren(...links.map(pictureCaption));
         showImage(i);
         openViewer();
       });
