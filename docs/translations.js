@@ -4,6 +4,8 @@ const screensaverTranslations = {
     "releaseLabel": "{name} release {version}"
   },
   "pt-PT": {
+    "behindScenes": "Nos bastidores",
+    "insideHighWire": "Por dentro de High Wire",
     "metaDescription": "Doze proteções de ecrã animadas da ClaFi para Windows. Veja cada cena e transfira as suas preferidas.",
     "pageTitle": "Proteções de ecrã ClaFi",
     "wordmark": " Proteções de ecrã",
@@ -66,6 +68,8 @@ const screensaverTranslations = {
     "alt.soft-hours": "Relógios derretidos pendem de um ramo sem folhas e de uma saliência. Ao longe, o sol ilumina as escarpas."
   },
   "es": {
+    "behindScenes": "Entre bastidores",
+    "insideHighWire": "High Wire por dentro",
     "metaDescription": "Doce protectores de pantalla animados de ClaFi para Windows. Mira las escenas y descarga tus favoritas.",
     "pageTitle": "Protectores de pantalla de ClaFi",
     "wordmark": " Protectores de pantalla",
@@ -128,6 +132,8 @@ const screensaverTranslations = {
     "alt.soft-hours": "Unos relojes derretidos cuelgan de una rama desnuda y de un saliente. Al fondo, el sol ilumina los acantilados."
   },
   "de": {
+    "behindScenes": "Hinter den Kulissen",
+    "insideHighWire": "Ein Blick in High Wire",
     "metaDescription": "Zwölf animierte Bildschirmschoner von ClaFi für Windows. Sehen Sie sich die Szenen an und laden Sie sie einzeln oder als Paket herunter.",
     "pageTitle": "Bildschirmschoner von ClaFi",
     "wordmark": " Bildschirmschoner",
@@ -190,6 +196,8 @@ const screensaverTranslations = {
     "alt.soft-hours": "Schmelzende Uhren hängen über einem kahlen Ast und einer Kante. In der Ferne liegen Felswände im Sonnenlicht."
   },
   "fr": {
+    "behindScenes": "En coulisses",
+    "insideHighWire": "Les coulisses de High Wire",
     "metaDescription": "Douze écrans de veille animés de ClaFi pour Windows. Découvrez chaque scène et téléchargez celles qui vous plaisent, à l’unité ou en un seul fichier.",
     "pageTitle": "Écrans de veille de ClaFi",
     "wordmark": " Écrans de veille",
@@ -253,6 +261,8 @@ const screensaverTranslations = {
     "alt.soft-hours": "Des horloges fondent sur une branche nue et sur le rebord d’une corniche. Au loin, le soleil éclaire les falaises."
   },
   "ru": {
+    "behindScenes": "За кулисами",
+    "insideHighWire": "Как устроена High Wire",
     "metaDescription": "Двенадцать анимированных заставок ClaFi для Windows. Посмотрите, как выглядит каждая сцена, и скачайте понравившиеся.",
     "pageTitle": "Экранные заставки ClaFi",
     "wordmark": " Заставки",
@@ -315,6 +325,8 @@ const screensaverTranslations = {
     "alt.soft-hours": "Таящие часы свисают с голой ветки и края уступа. Вдали солнце освещает скалы."
   },
   "zh-Hans": {
+    "behindScenes": "幕后揭秘",
+    "insideHighWire": "High Wire 幕后揭秘",
     "metaDescription": "ClaFi 为 Windows 制作了十二款动态屏幕保护程序。你可以预览每个场景，单独下载喜欢的作品。",
     "pageTitle": "ClaFi 屏幕保护程序",
     "wordmark": " 屏幕保护程序",

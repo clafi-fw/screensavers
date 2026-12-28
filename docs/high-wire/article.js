@@ -1,15 +1,26 @@
 (() => {
+  document.addEventListener("gallerylanguagechange", () => {
+    const language = document.documentElement.lang;
+    const dates = new Intl.DateTimeFormat(language === "en" ? "en-GB" : language,
+      { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    for (const date of document.querySelectorAll("time[datetime]"))
+      date.textContent = dates.format(new Date(date.dateTime));
+  });
+
   function addSteps(sequence, controls, panels) {
     controls.innerHTML = `
       <span class="step-count" role="status"></span>
-      <select aria-label="Drawing stage"></select>
-      <button type="button" aria-label="Previous stage">←</button>
-      <button type="button" aria-label="Next stage">→</button>`;
+      <select aria-label="Drawing stage" data-i18n-label="wire.steps.stage"></select>
+      <button type="button" aria-label="Previous stage" data-i18n-label="wire.steps.previous">←</button>
+      <button type="button" aria-label="Next stage" data-i18n-label="wire.steps.next">→</button>`;
     const count = controls.querySelector(".step-count");
     const menu = controls.querySelector("select");
     const [back, forward] = controls.querySelectorAll("button");
-    for (const panel of panels)
-      menu.add(new Option(panel.dataset.choice));
+    for (const panel of panels) {
+      const option = new Option(panel.dataset.choice);
+      option.dataset.i18n = panel.dataset.i18nChoice;
+      menu.add(option);
+    }
 
     function show(i) {
       const step = (i + panels.length) % panels.length;
@@ -49,6 +60,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = panel.dataset.choice;
+      button.dataset.i18n = panel.dataset.i18nChoice;
       button.addEventListener("click", () => select(panel));
       controls.append(button);
     }
@@ -152,16 +164,17 @@
     movie.controls = movie.muted = movie.playsInline = true;
     const link = event.currentTarget;
     movie.src = link.href;
-    movie.setAttribute("aria-label", link.dataset.videoTitle || "High Wire preview");
+    movie.setAttribute("aria-label", link.dataset.videoTitle);
     items = [];
     stage.replaceChildren(movie);
     previous.hidden = next.hidden = zoom.hidden = true;
-    position.textContent = link.dataset.videoTitle || "High Wire";
+    position.textContent = link.dataset.videoTitle;
     caption.textContent = "";
     openViewer();
     movie.play().catch(() => {
       if (movie.error && movie.isConnected)
-        caption.textContent = "The video could not be played.";
+        caption.textContent = screensaverTranslations[document.documentElement.lang]["wire.viewer.error"]
+          ?? "The video could not be played.";
     });
   }
 

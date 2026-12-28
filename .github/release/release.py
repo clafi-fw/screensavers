@@ -101,7 +101,7 @@ def gallery(catalog):
                        '<a href="#themes"><span data-i18n="withThemes">with themes</span><sup aria-hidden="true">*</sup></a></div>')
         elif scene.slug == "high-wire":
             heading = (f'<div class="scene-heading">{heading} '
-                       '<a href="high-wire/" lang="en" hreflang="en">Behind the scenes <span aria-hidden="true">→</span></a></div>')
+                       '<a href="high-wire/"><span data-i18n="behindScenes">Behind the scenes</span> <span aria-hidden="true">→</span></a></div>')
         description = f"{scene.description} {scene.note}" if scene.note else scene.description
         alt = escape(THUMBNAIL_ALT[scene.slug])
         cards.append(f'''        <article class="scene" id="{scene.slug}">

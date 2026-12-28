@@ -5,26 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#10182b">
-  <title>Inside High Wire · ClaFi Screensavers</title>
-  <meta name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
+  <title data-i18n="wire.title">Inside High Wire · ClaFi Screensavers</title>
+  <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css">
-  <script src="article.js" defer></script>
+  <link rel="stylesheet" href="article.css?v=c344e1411f">
+  <script src="../translations.js?v=2ff60fbcf5" defer></script>
+  <script src="translations.js?v=8fcdd74bda" defer></script>
+  <script src="article.js?v=60b6e8b3fe" defer></script>
+  <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
   <header class="night">
     <div class="wrap masthead">
-      <a class="wordmark" href="../">ClaFi<span> Screensavers</span></a>
-      <nav aria-label="In this article">
-        <a href="#gallery">Gallery</a>
-        <a href="#avenue">How it works</a>
-        <a href="#people">People</a>
-        <a href="#vehicles">Vehicles</a>
-        <a href="#museum">Museum</a>
-        <a href="#artwork">Artwork</a>
+      <a class="wordmark" href="../">ClaFi<span data-i18n="wordmark"> Screensavers</span></a>
+      <nav data-i18n-label="wire.navigation" aria-label="In this article">
+        <a data-i18n="wire.gallery" href="#gallery">Gallery</a>
+        <a data-i18n="wire.how" href="#avenue">How it works</a>
+        <a data-i18n="wire.people" href="#people">People</a>
+        <a data-i18n="wire.vehicles" href="#vehicles">Vehicles</a>
+        <a data-i18n="wire.museum" href="#museum">Museum</a>
+        <a data-i18n="wire.artwork" href="#artwork">Artwork</a>
       </nav>
-      <a class="get" href="../#high-wire">Download <span aria-hidden="true">↓</span></a>
+      <div class="article-tools">
+        <a class="get" href="../#high-wire"><span data-i18n="wire.download">Download</span> <span aria-hidden="true">↓</span></a>
+        <label class="language-picker" hidden>
+          <span data-i18n="language">Language</span>
+          <select id="gallery-language">
+            <option value="auto" data-i18n="automatic">Browser default</option>
+            <option value="en" lang="en">English</option>
+            <option value="pt-PT" lang="pt-PT">Português</option>
+            <option value="es" lang="es">Español</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
   <main>
@@ -32,118 +50,118 @@
       <div class="cover">
         <picture>
           <source media="(max-width: 760px)" srcset="images/moon-small.webp" width="1280" height="720">
-          <img src="images/moon.webp" width="2560" height="1120" fetchpriority="high"
+          <img data-i18n-alt="wire.cover.alt" src="images/moon.webp" width="2560" height="1120" fetchpriority="high"
                alt="Grace balances on the wire in front of a full moon above the avenue.">
         </picture>
         <div class="wrap">
-          <p class="kicker">Inside the screensaver</p>
+          <p data-i18n="wire.cover.kicker" class="kicker">Inside the screensaver</p>
           <h1>High Wire</h1>
-          <p class="lead">High Wire simulates hundreds of&nbsp;pedestrians and six lanes of&nbsp;traffic beneath Grace’s wire.</p>
-          <p class="lead">It runs without textures, media files or a 3D&nbsp;engine.<br>Its code draws the entire scene with paths and graphics&nbsp;primitives such as lines, circles and rectangles.</p>
-          <a class="play" href="../previews/high-wire.mp4">
+          <p data-i18n="wire.cover.scene" class="lead">High Wire simulates hundreds of&nbsp;pedestrians and six lanes of&nbsp;traffic beneath Grace’s wire.</p>
+          <p class="lead"><span data-i18n="wire.cover.engine">It runs without textures, media files or a 3D&nbsp;engine.</span><br><span data-i18n="wire.cover.drawing">Its code draws the entire scene with paths and graphics&nbsp;primitives such as lines, circles and rectangles.</span></p>
+          <a data-i18n-video="wire.cover.preview" class="play" data-video-title="High Wire preview" href="../previews/high-wire.mp4">
             <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
               <circle cx="18" cy="18" r="17" fill="none" stroke="currentColor"/>
               <path d="M15 11.5 25 18 15 24.5Z" fill="currentColor"/>
             </svg>
-            Play preview
+            <span data-i18n="wire.cover.play">Play preview</span>
           </a>
         </div>
       </div>
       <section id="gallery" class="wrap">
-        <h2 class="gallery-heading">Gallery</h2>
+        <h2 data-i18n="wire.gallery" class="gallery-heading">Gallery</h2>
         <div class="views" data-gallery>
           <figure>
             <a href="images/roofs.webp">
-              <img src="images/roofs-thumb.webp" width="480" height="270" alt="Grace steps out beside the red beacon. Cats and birds perch on the roofs below.">
-              The rooftop beacon
+              <img data-i18n-alt="wire.roofs.alt" src="images/roofs-thumb.webp" width="480" height="270" alt="Grace steps out beside the red beacon. Cats and birds perch on the roofs below.">
+              <span data-i18n="wire.roofs.title">The rooftop beacon</span>
             </a>
-            <figcaption>The red beacon lights only the feathers facing it. The two birds on the mast catch the light on opposite sides.</figcaption>
+            <figcaption data-i18n="wire.roofs.caption">The red beacon lights only the feathers facing it. The two birds on the mast catch the light on opposite sides.</figcaption>
           </figure>
           <figure>
             <a href="images/railway.webp">
-              <img src="images/railway-thumb.webp" width="480" height="270" alt="A train crosses the far end of the avenue above a line of headlights.">
-              The railway bridge
+              <img data-i18n-alt="wire.railway.alt" src="images/railway-thumb.webp" width="480" height="270" alt="A train crosses the far end of the avenue above a line of headlights.">
+              <span data-i18n="wire.railway.title">The railway bridge</span>
             </a>
-            <figcaption>A train crosses the bridge every 20 seconds. Its shadow moves across the road at the tunnel entrance.</figcaption>
+            <figcaption data-i18n="wire.railway.caption">A train crosses the bridge every 20 seconds. Its shadow moves across the road at the tunnel entrance.</figcaption>
           </figure>
           <figure>
             <a href="images/over-the-moon.webp">
-              <img src="images/over-the-moon-thumb.webp" width="480" height="270" alt="Grace balances on the wire above the full moon and the avenue.">
-              The wire under load
+              <img data-i18n-alt="wire.wire.alt" src="images/over-the-moon-thumb.webp" width="480" height="270" alt="Grace balances on the wire above the full moon and the avenue.">
+              <span data-i18n="wire.wire.title">The wire under load</span>
             </a>
-            <figcaption>The wire sags most when Grace is near the middle. Both ends stay fixed as her weight shifts from one foot to the other.</figcaption>
+            <figcaption data-i18n="wire.wire.caption">The wire sags most when Grace is near the middle. Both ends stay fixed as her weight shifts from one foot to the other.</figcaption>
           </figure>
           <figure>
             <a href="images/windows.webp">
-              <img src="images/windows-thumb.webp" width="480" height="270" alt="Backwards pink letters span three dark windows. An orange neon coffee cup appears in the fourth.">
-              Window reflections
+              <img data-i18n-alt="wire.windows.alt" src="images/windows-thumb.webp" width="480" height="270" alt="Backwards pink letters span three dark windows. An orange neon coffee cup appears in the fourth.">
+              <span data-i18n="wire.windows.title">Window reflections</span>
             </a>
-            <figcaption>The café sign across the avenue appears in reverse. High Wire draws a single reflection across four windows, leaving the walls and frames untouched.</figcaption>
+            <figcaption data-i18n="wire.windows.caption">The café sign across the avenue appears in reverse. High Wire draws a single reflection across four windows, leaving the walls and frames untouched.</figcaption>
           </figure>
           <figure>
             <a href="images/taillights.webp">
-              <img src="images/taillights-thumb.webp" width="480" height="270" alt="The café sign and rows of windows reflect in the glass of cars driving away.">
-              Car reflections
+              <img data-i18n-alt="wire.cars.alt" src="images/taillights-thumb.webp" width="480" height="270" alt="The café sign and rows of windows reflect in the glass of cars driving away.">
+              <span data-i18n="wire.cars.title">Car reflections</span>
             </a>
-            <figcaption>Cars in the same lane share a strip of reflections drawn in advance. Each car’s position determines which part appears in its rear window.</figcaption>
+            <figcaption data-i18n="wire.cars.caption">Cars in the same lane share a strip of reflections drawn in advance. Each car’s position determines which part appears in its rear window.</figcaption>
           </figure>
           <figure>
             <a href="images/dividers.webp">
-              <img src="images/dividers-thumb.webp" width="480" height="270" alt="With the walk signal green and the traffic light red, one rider crosses between two groups of pedestrians. A second rider waits between the cars.">
-              Rules are not for those riders
+              <img data-i18n-alt="wire.riders.alt" src="images/dividers-thumb.webp" width="480" height="270" alt="With the walk signal green and the traffic light red, one rider crosses between two groups of pedestrians. A second rider waits between the cars.">
+              <span data-i18n="wire.riders.title">Rules are not for those riders</span>
             </a>
             <figcaption>
-              <span class="description">Riders use the lane dividers to get ahead. The light is red, but one rider crosses between two groups of pedestrians.</span>
-              <a class="play" href="rider-gap.mp4" data-video-title="Riders at one-sixth speed">
+              <span data-i18n="wire.riders.caption" class="description">Riders use the lane dividers to get ahead. The light is red, but one rider crosses between two groups of pedestrians.</span>
+              <a data-i18n-video="wire.riders.video" class="play" href="rider-gap.mp4" data-video-title="Riders at one-sixth speed">
                 <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
                   <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor"/>
                   <path d="M8 5.8 14 10 8 14.2Z" fill="currentColor"/>
                 </svg>
-                Watch in slow motion
+                <span data-i18n="wire.riders.play">Watch in slow motion</span>
               </a>
             </figcaption>
           </figure>
           <figure>
             <a href="images/side-street.webp">
-              <img src="images/side-street-thumb.webp" width="480" height="270" alt="Three workers repair the side street beside the ice cream shop.">
-              The road crew
+              <img data-i18n-alt="wire.crew.alt" src="images/side-street-thumb.webp" width="480" height="270" alt="Three workers repair the side street beside the ice cream shop.">
+              <span data-i18n="wire.crew.title">The road crew</span>
             </a>
-            <figcaption>The jackhammer strikes nine times a second. Its tip stays in the crack as the handles recoil and the operator leans forward.</figcaption>
+            <figcaption data-i18n="wire.crew.caption">The jackhammer strikes nine times a second. Its tip stays in the crack as the handles recoil and the operator leans forward.</figcaption>
           </figure>
           <figure>
             <a href="images/ice-cream-shop.webp">
-              <img src="images/ice-cream-shop-thumb.webp" width="480" height="270" alt="Pedestrians walk in both directions past the pink windows of the ice cream shop on the side street.">
-              The ice cream shop
+              <img data-i18n-alt="wire.shop.alt" src="images/ice-cream-shop-thumb.webp" width="480" height="270" alt="Pedestrians walk in both directions past the pink windows of the ice cream shop on the side street.">
+              <span data-i18n="wire.shop.title">The ice cream shop</span>
             </a>
-            <figcaption>The side street connects to the avenue. Pedestrians walk the length of the shop window and turn the corner onto the main sidewalk.</figcaption>
+            <figcaption data-i18n="wire.shop.caption">The side street connects to the avenue. Pedestrians walk the length of the shop window and turn the corner onto the main sidewalk.</figcaption>
           </figure>
           <figure>
             <a href="images/waiting-for-green.webp">
-              <img src="images/waiting-for-green-thumb.webp" width="480" height="270" alt="People wait at the curb beneath the red pedestrian signal outside the record shop.">
-              Waiting for green
+              <img data-i18n-alt="wire.waiting.alt" src="images/waiting-for-green-thumb.webp" width="480" height="270" alt="People wait at the curb beneath the red pedestrian signal outside the record shop.">
+              <span data-i18n="wire.waiting.title">Waiting for green</span>
             </a>
-            <figcaption>People waiting to cross spread out around the signal post. Those continuing along the sidewalk pass between the crowd and the shop windows.</figcaption>
+            <figcaption data-i18n="wire.waiting.caption">People waiting to cross spread out around the signal post. Those continuing along the sidewalk pass between the crowd and the shop windows.</figcaption>
           </figure>
           <figure>
             <a href="images/on-the-stripes.webp">
-              <img src="images/on-the-stripes-thumb.webp" width="480" height="270" alt="Two groups of people weave past each other on the striped crossing.">
-              Crossing the road
+              <img data-i18n-alt="wire.crossing.alt" src="images/on-the-stripes-thumb.webp" width="480" height="270" alt="Two groups of people weave past each other on the striped crossing.">
+              <span data-i18n="wire.crossing.title">Crossing the road</span>
             </a>
-            <figcaption>Each walker looks about half a second ahead. If two people are headed for the same spot, both adjust their path.</figcaption>
+            <figcaption data-i18n="wire.crossing.caption">Each walker looks about half a second ahead. If two people are headed for the same spot, both adjust their path.</figcaption>
           </figure>
           <figure>
             <a href="images/grace-front.webp">
-              <img src="images/grace-front-thumb.webp" width="480" height="270" alt="Grace looks straight ahead. Moonlight outlines her cheeks and chin.">
-              Grace facing forward
+              <img data-i18n-alt="wire.face.alt" src="images/grace-front-thumb.webp" width="480" height="270" alt="Grace looks straight ahead. Moonlight outlines her cheeks and chin.">
+              <span data-i18n="wire.face.title">Grace facing forward</span>
             </a>
-            <figcaption>Grace’s face and hair share a single outline. Moonlight follows her cheeks and the outside of her hair, leaving the hairline unlit.</figcaption>
+            <figcaption data-i18n="wire.face.caption">Grace’s face and hair share a single outline. Moonlight follows her cheeks and the outside of her hair, leaving the hairline unlit.</figcaption>
           </figure>
           <figure>
             <a href="images/grace-turn.webp">
-              <img src="images/grace-turn-thumb.webp" width="480" height="270" alt="Grace turns to the left, her hair outlined against the deep blue sky.">
-              Grace mid-turn
+              <img data-i18n-alt="wire.turn.alt" src="images/grace-turn-thumb.webp" width="480" height="270" alt="Grace turns to the left, her hair outlined against the deep blue sky.">
+              <span data-i18n="wire.turn.title">Grace mid-turn</span>
             </a>
-            <figcaption>As Grace turns, the eye farther from the viewer appears narrower. The bridge of her nose gradually hides it.</figcaption>
+            <figcaption data-i18n="wire.turn.caption">As Grace turns, the eye farther from the viewer appears narrower. The bridge of her nose gradually hides it.</figcaption>
           </figure>
         </div>
       </section>
@@ -151,139 +169,139 @@
 
     <article class="wrap">
       <section id="avenue">
-        <p class="kicker">How it works</p>
-        <h2>Pedestrian and vehicle counts</h2>
-        <p class="intro-text">Each minute, 73 people cross the avenue. This picture shows the two groups meeting in the middle, 10½ seconds after the traffic light turns red. The counts include people behind buildings and vehicles inside the tunnel.</p>
+        <p data-i18n="wire.how" class="kicker">How it works</p>
+        <h2 data-i18n="wire.counts.title">Pedestrian and vehicle counts</h2>
+        <p data-i18n="wire.counts.intro" class="intro-text">Each minute, 73 people cross the avenue. This picture shows the two groups meeting in the middle, 10½ seconds after the traffic light turns red. The counts include people behind buildings and vehicles inside the tunnel.</p>
         <dl class="counts">
-          <div><dt>Pedestrians</dt><dd>266</dd></div>
-          <div><dt>Crossing now</dt><dd>66</dd></div>
-          <div><dt>Vehicles</dt><dd>103</dd></div>
-          <div><dt>Traffic lanes</dt><dd>6</dd></div>
+          <div><dt data-i18n="wire.counts.walkers">Pedestrians</dt><dd>266</dd></div>
+          <div><dt data-i18n="wire.counts.crossing">Crossing now</dt><dd>66</dd></div>
+          <div><dt data-i18n="wire.vehicles">Vehicles</dt><dd>103</dd></div>
+          <div><dt data-i18n="wire.counts.lanes">Traffic lanes</dt><dd>6</dd></div>
         </dl>
         <figure class="count-view" data-gallery>
-          <a href="images/avenue-counts.webp"><img src="images/avenue-counts.webp" width="1920" height="1080" loading="lazy" alt="Two groups of pedestrians meet at the yellow line. Three lanes of headlights stretch back to the tunnel under the railway bridge."></a>
-          <figcaption>The 103 vehicles include 89 cars, 6 buses and 8 motorcycles.</figcaption>
+          <a href="images/avenue-counts.webp"><img data-i18n-alt="wire.counts.alt" src="images/avenue-counts.webp" width="1920" height="1080" loading="lazy" alt="Two groups of pedestrians meet at the yellow line. Three lanes of headlights stretch back to the tunnel under the railway bridge."></a>
+          <figcaption data-i18n="wire.counts.caption">The 103 vehicles include 89 cars, 6 buses and 8 motorcycles.</figcaption>
         </figure>
 
         <div class="spread crossing">
           <div class="copy">
-            <h3>Light on the asphalt</h3>
-            <p>The people below the stripes are heading diagonally toward the left curb. At night, they used to disappear against the dark asphalt.</p>
-            <p>To reveal them, we added four reflections along their path and let pink light from the ice cream shop spill onto the road near the curb.</p>
-            <p>The walkers stay just as dark. Their silhouettes stand out against the brighter road.</p>
+            <h3 data-i18n="wire.light.title">Light on the asphalt</h3>
+            <p data-i18n="wire.light.shortcut">The people below the stripes are heading diagonally toward the left curb. At night, they used to disappear against the dark asphalt.</p>
+            <p data-i18n="wire.light.solution">To reveal them, we added four reflections along their path and let pink light from the ice cream shop spill onto the road near the curb.</p>
+            <p data-i18n="wire.light.result">The walkers stay just as dark. Their silhouettes stand out against the brighter road.</p>
           </div>
-          <div class="sequence" data-gallery role="group" aria-label="Light on the asphalt">
-            <figure data-choice="With extra light">
-              <a href="images/crossing.webp"><img src="images/crossing.webp" alt="Pedestrians cross diagonally below the stripes. Pink light near the left curb and four reflections on the asphalt outline the walkers." width="1800" height="1800" loading="lazy"></a>
-              <figcaption>From left to right, the reflections come from the record shop’s neon sign, the green walk signal, the red traffic light and the overhead lamp.</figcaption>
+          <div data-i18n-label="wire.light.title" class="sequence" data-gallery role="group" aria-label="Light on the asphalt">
+            <figure data-i18n-choice="wire.light.on" data-choice="With extra light">
+              <a href="images/crossing.webp"><img data-i18n-alt="wire.light.on.alt" src="images/crossing.webp" alt="Pedestrians cross diagonally below the stripes. Pink light near the left curb and four reflections on the asphalt outline the walkers." width="1800" height="1800" loading="lazy"></a>
+              <figcaption data-i18n="wire.light.on.caption">From left to right, the reflections come from the record shop’s neon sign, the green walk signal, the red traffic light and the overhead lamp.</figcaption>
             </figure>
-            <figure data-choice="Without extra light">
-              <a href="images/unlit.webp"><img src="images/unlit.webp" alt="The same walkers blend into the dark road while the striped crossing stays bright." width="1800" height="1800" loading="lazy"></a>
-              <figcaption>The same instant without the pink light from the ice cream shop or the four reflections. The sign, signals and overhead lamp are still lit.</figcaption>
+            <figure data-i18n-choice="wire.light.off" data-choice="Without extra light">
+              <a href="images/unlit.webp"><img data-i18n-alt="wire.light.off.alt" src="images/unlit.webp" alt="The same walkers blend into the dark road while the striped crossing stays bright." width="1800" height="1800" loading="lazy"></a>
+              <figcaption data-i18n="wire.light.off.caption">The same instant without the pink light from the ice cream shop or the four reflections. The sign, signals and overhead lamp are still lit.</figcaption>
             </figure>
           </div>
         </div>
 
         <div class="spread reverse" id="depth">
           <div class="copy">
-            <h3>How the street gets its depth</h3>
-            <p>As the view sways, the nearest windows slide farther across the picture than the distant towers. That difference makes the street look deep.</p>
-            <p>High Wire keeps eight pictures of the scenery ready to use. Five hold buildings at different distances. The other three hold the sky, the walls beside the bridge and details on the pavement.</p>
-            <p>High Wire draws most of the road surface once and saves it on the skyline layer. The asphalt extends a little past each curb so no gaps appear as the camera sways. Only the curbs and markings need to follow the road’s exact perspective.</p>
-            <p>Each step shows the same instant. We’ve split some of the saved pictures into parts so you can see how the buildings, traffic and people fit together.</p>
+            <h3 data-i18n="wire.depth.title">How the street gets its depth</h3>
+            <p data-i18n="wire.depth.motion">As the view sways, the nearest windows slide farther across the picture than the distant towers. That difference makes the street look deep.</p>
+            <p data-i18n="wire.depth.layers">High Wire keeps eight pictures of the scenery ready to use. Five hold buildings at different distances. The other three hold the sky, the walls beside the bridge and details on the pavement.</p>
+            <p data-i18n="wire.depth.asphalt">High Wire draws most of the road surface once and saves it on the skyline layer. The asphalt extends a little past each curb so no gaps appear as the camera sways. Only the curbs and markings need to follow the road’s exact perspective.</p>
+            <p data-i18n="wire.depth.steps">Each step shows the same instant. We’ve split some of the saved pictures into parts so you can see how the buildings, traffic and people fit together.</p>
           </div>
-          <div class="sequence" data-gallery data-steps role="group" aria-label="Stages of the city drawing">
-            <figure data-choice="Night sky">
-              <a href="images/city-sky.webp"><img src="images/city-sky.webp" width="1440" height="810" loading="lazy" alt="The moon, stars and thin clouds above a straight lower edge."></a>
-              <figcaption>The sky ends just below the horizon. The road and buildings will cover the rest of the picture.</figcaption>
+          <div data-i18n-label="wire.depth.label" class="sequence" data-gallery data-steps role="group" aria-label="Stages of the city drawing">
+            <figure data-i18n-choice="wire.sky" data-choice="Night sky">
+              <a href="images/city-sky.webp"><img data-i18n-alt="wire.sky.alt" src="images/city-sky-thumb.webp" width="2560" height="1440" loading="lazy" alt="The moon, stars and thin clouds above a straight lower edge."></a>
+              <figcaption data-i18n="wire.sky.caption">The sky ends just below the horizon. The road and buildings will cover the rest of the picture.</figcaption>
             </figure>
-            <figure data-choice="Skyline">
-              <a href="images/city-skyline.webp"><img src="images/city-skyline.webp" width="1440" height="810" loading="lazy" alt="Groups of distant rooftops and cranes with open spaces between them."></a>
-              <figcaption>The gaps between the towers are deliberate. High Wire skips distant roofs that the nearer buildings always hide.</figcaption>
+            <figure data-i18n-choice="wire.skyline" data-choice="Skyline">
+              <a href="images/city-skyline.webp"><img data-i18n-alt="wire.skyline.alt" src="images/city-skyline-thumb.webp" width="2560" height="1440" loading="lazy" alt="Groups of distant rooftops and cranes with open spaces between them."></a>
+              <figcaption data-i18n="wire.skyline.caption">The gaps between the towers are deliberate. High Wire skips distant roofs that the nearer buildings always hide.</figcaption>
             </figure>
-            <figure data-choice="Asphalt">
-              <a href="images/city-1.webp"><img src="images/city-1.webp" width="1440" height="810" loading="lazy" alt="A dark strip of asphalt curves toward the distant buildings."></a>
-              <figcaption>The asphalt shares a layer with the skyline. Its edges extend under the sidewalks to leave room for the camera to move.</figcaption>
+            <figure data-i18n-choice="wire.asphalt" data-choice="Asphalt">
+              <a href="images/city-1.webp"><img data-i18n-alt="wire.asphalt.alt" src="images/city-1-thumb.webp" width="2560" height="1440" loading="lazy" alt="A dark strip of asphalt curves toward the distant buildings."></a>
+              <figcaption data-i18n="wire.asphalt.caption">The asphalt shares a layer with the skyline. Its edges extend under the sidewalks to leave room for the camera to move.</figcaption>
             </figure>
-            <figure data-choice="Road markings">
-              <a href="images/city-markings.webp"><img src="images/city-markings.webp" width="1440" height="810" loading="lazy" alt="White lane dividers and a striped crossing on either side of a double yellow line."></a>
-              <figcaption>The white dashes are all the same length along the road. They look shorter and closer together toward the tunnel.</figcaption>
+            <figure data-i18n-choice="wire.markings" data-choice="Road markings">
+              <a href="images/city-markings.webp"><img data-i18n-alt="wire.markings.alt" src="images/city-markings-thumb.webp" width="2560" height="1440" loading="lazy" alt="White lane dividers and a striped crossing on either side of a double yellow line."></a>
+              <figcaption data-i18n="wire.markings.caption">The white dashes are all the same length along the road. They look shorter and closer together toward the tunnel.</figcaption>
             </figure>
-            <figure data-choice="Curbs">
-              <a href="images/city-curbs.webp"><img src="images/city-curbs.webp" width="1440" height="810" loading="lazy" alt="Sidewalks border the avenue. The left curb turns into a side street."></a>
-              <figcaption>The curbs cover the edges of the asphalt. At the bottom left, the curb turns the corner into the side street.</figcaption>
+            <figure data-i18n-choice="wire.curbs" data-choice="Curbs">
+              <a href="images/city-curbs.webp"><img data-i18n-alt="wire.curbs.alt" src="images/city-curbs-thumb.webp" width="2560" height="1440" loading="lazy" alt="Sidewalks border the avenue. The left curb turns into a side street."></a>
+              <figcaption data-i18n="wire.curbs.caption">The curbs cover the edges of the asphalt. At the bottom left, the curb turns the corner into the side street.</figcaption>
             </figure>
-            <figure data-choice="Road">
-              <a href="images/city-2.webp"><img src="images/city-2.webp" width="1440" height="810" loading="lazy" alt="Three workers stand beside traffic cones on the lower left. Pools of light line the empty avenue."></a>
-              <figcaption>The road crew appears beside the cones. Pink light already falls across the left curb, even though the shop that casts it is missing.</figcaption>
+            <figure data-i18n-choice="wire.road" data-choice="Road">
+              <a href="images/city-2.webp"><img data-i18n-alt="wire.road.alt" src="images/city-2-thumb.webp" width="2560" height="1440" loading="lazy" alt="Three workers stand beside traffic cones on the lower left. Pools of light line the empty avenue."></a>
+              <figcaption data-i18n="wire.road.caption">The road crew appears beside the cones. Pink light already falls across the left curb, even though the shop that casts it is missing.</figcaption>
             </figure>
-            <figure data-choice="Far traffic">
-              <a href="images/city-queue.webp"><img src="images/city-queue.webp" width="1440" height="810" loading="lazy" alt="Three lanes of vehicles face the crossing, with the opposite lanes empty."></a>
-              <figcaption>Cars, buses and motorcycles queue behind the stop line. High Wire draws these vehicles before the bridge so the bridge can hide the far end of the queue.</figcaption>
+            <figure data-i18n-choice="wire.farTraffic" data-choice="Far traffic">
+              <a href="images/city-queue.webp"><img data-i18n-alt="wire.farTraffic.alt" src="images/city-queue-thumb.webp" width="2560" height="1440" loading="lazy" alt="Three lanes of vehicles face the crossing, with the opposite lanes empty."></a>
+              <figcaption data-i18n="wire.farTraffic.caption">Cars, buses and motorcycles queue behind the stop line. High Wire draws these vehicles before the bridge so the bridge can hide the far end of the queue.</figcaption>
             </figure>
-            <figure data-choice="Railway bridge">
-              <a href="images/city-bridge.webp"><img src="images/city-bridge.webp" width="1440" height="810" loading="lazy" alt="The railway bridge and the first rows of windows surround the far end of the road."></a>
-              <figcaption>The bridge now covers the tunnel entrance. The first rows of shops hide the outer edges of the sidewalks.</figcaption>
+            <figure data-i18n-choice="wire.bridge" data-choice="Railway bridge">
+              <a href="images/city-bridge.webp"><img data-i18n-alt="wire.bridge.alt" src="images/city-bridge-thumb.webp" width="2560" height="1440" loading="lazy" alt="The railway bridge and the first rows of windows surround the far end of the road."></a>
+              <figcaption data-i18n="wire.bridge.caption">The bridge now covers the tunnel entrance. The first rows of shops hide the outer edges of the sidewalks.</figcaption>
             </figure>
-            <figure data-choice="Far blocks">
-              <a href="images/city-3.webp"><img src="images/city-3.webp" width="1440" height="810" loading="lazy" alt="Rows of shops extend down both sides of the avenue to the crossing."></a>
-              <figcaption>The shops now reach the crossing. High Wire draws the pedestrians on each stretch of sidewalk just after the shops behind them.</figcaption>
+            <figure data-i18n-choice="wire.farBlocks" data-choice="Far blocks">
+              <a href="images/city-3.webp"><img data-i18n-alt="wire.farBlocks.alt" src="images/city-3-thumb.webp" width="2560" height="1440" loading="lazy" alt="Rows of shops extend down both sides of the avenue to the crossing."></a>
+              <figcaption data-i18n="wire.farBlocks.caption">The shops now reach the crossing. High Wire draws the pedestrians on each stretch of sidewalk just after the shops behind them.</figcaption>
             </figure>
-            <figure data-choice="Side street">
-              <a href="images/city-side-street.webp"><img src="images/city-side-street.webp" width="1440" height="810" loading="lazy" alt="The ice cream shop faces the road crew across the side street."></a>
-              <figcaption>The ice cream shop fills the corner above the road crew. Its pink windows line up with the light on the pavement.</figcaption>
+            <figure data-i18n-choice="wire.sideStreet" data-choice="Side street">
+              <a href="images/city-side-street.webp"><img data-i18n-alt="wire.sideStreet.alt" src="images/city-side-street-thumb.webp" width="2560" height="1440" loading="lazy" alt="The ice cream shop faces the road crew across the side street."></a>
+              <figcaption data-i18n="wire.sideStreet.caption">The ice cream shop fills the corner above the road crew. Its pink windows line up with the light on the pavement.</figcaption>
             </figure>
-            <figure data-choice="Crossing">
-              <a href="images/city-crossing.webp"><img src="images/city-crossing.webp" width="1440" height="810" loading="lazy" alt="A crowd meets at the center line under the traffic signals."></a>
-              <figcaption>The signal poles stand among the pedestrians. High Wire draws the people behind the poles first, then the poles, then the people in front.</figcaption>
+            <figure data-i18n-choice="wire.crosswalk" data-choice="Crossing">
+              <a href="images/city-crossing.webp"><img data-i18n-alt="wire.crosswalk.alt" src="images/city-crossing-thumb.webp" width="2560" height="1440" loading="lazy" alt="A crowd meets at the center line under the traffic signals."></a>
+              <figcaption data-i18n="wire.crosswalk.caption">The signal poles stand among the pedestrians. High Wire draws the people behind the poles first, then the poles, then the people in front.</figcaption>
             </figure>
-            <figure data-choice="Near traffic">
-              <a href="images/city-near-traffic.webp"><img src="images/city-near-traffic.webp" width="1440" height="810" loading="lazy" alt="Red taillights face the viewer. Pedestrians walk past the ice cream shop on the left."></a>
-              <figcaption>Taillights mark the queue on the near side of the crossing. The walker at the left edge of the ice cream shop is near a spot where pedestrians enter and leave the scene.</figcaption>
+            <figure data-i18n-choice="wire.nearTraffic" data-choice="Near traffic">
+              <a href="images/city-near-traffic.webp"><img data-i18n-alt="wire.nearTraffic.alt" src="images/city-near-traffic-thumb.webp" width="2560" height="1440" loading="lazy" alt="Red taillights face the viewer. Pedestrians walk past the ice cream shop on the left."></a>
+              <figcaption data-i18n="wire.nearTraffic.caption">Taillights mark the queue on the near side of the crossing. The walker at the left edge of the ice cream shop is near a spot where pedestrians enter and leave the scene.</figcaption>
             </figure>
-            <figure data-choice="Near blocks">
-              <a href="images/city-near-blocks.webp"><img src="images/city-near-blocks.webp" width="1440" height="810" loading="lazy" alt="Buildings frame the foreground and a streetlamp stands beside the right curb."></a>
-              <figcaption>High Wire adds and removes walkers out of sight behind the corner building. Along the avenue, people come and go through shop doors. The streetlamp on the right is visible down to its base.</figcaption>
+            <figure data-i18n-choice="wire.nearBlocks" data-choice="Near blocks">
+              <a href="images/city-near-blocks.webp"><img data-i18n-alt="wire.nearBlocks.alt" src="images/city-near-blocks-thumb.webp" width="2560" height="1440" loading="lazy" alt="Buildings frame the foreground and a streetlamp stands beside the right curb."></a>
+              <figcaption data-i18n="wire.nearBlocks.caption">High Wire adds and removes walkers out of sight behind the corner building. Along the avenue, people come and go through shop doors. The streetlamp on the right is visible down to its base.</figcaption>
             </figure>
-            <figure data-choice="The bus">
-              <a href="images/city-4.webp"><img src="images/city-4.webp" width="1440" height="810" loading="lazy" alt="A green bus covers the foot of the nearest streetlamp on the right."></a>
-              <figcaption>The green bus now hides the base of the streetlamp. That’s why High Wire draws the nearest vehicles after the lamps.</figcaption>
+            <figure data-i18n-choice="wire.bus" data-choice="The bus">
+              <a href="images/city-4.webp"><img data-i18n-alt="wire.bus.alt" src="images/city-4-thumb.webp" width="2560" height="1440" loading="lazy" alt="A green bus covers the foot of the nearest streetlamp on the right."></a>
+              <figcaption data-i18n="wire.bus.caption">The green bus now hides the base of the streetlamp. That’s why High Wire draws the nearest vehicles after the lamps.</figcaption>
             </figure>
-            <figure data-choice="Wire">
-              <a href="images/city-wire.webp"><img src="images/city-wire.webp" width="1440" height="810" loading="lazy" alt="A wire stretches between the rooftops and dips to the left of the moon."></a>
-              <figcaption>The wire already dips where Grace puts her weight. Its curve depends on the positions of her feet.</figcaption>
+            <figure data-i18n-choice="wire.rope" data-choice="Wire">
+              <a href="images/city-wire.webp"><img data-i18n-alt="wire.rope.alt" src="images/city-wire-thumb.webp" width="2560" height="1440" loading="lazy" alt="A wire stretches between the rooftops and dips to the left of the moon."></a>
+              <figcaption data-i18n="wire.rope.caption">The wire already dips where Grace puts her weight. Its curve depends on the positions of her feet.</figcaption>
             </figure>
-            <figure data-choice="Grace">
-              <a href="images/city-5.webp"><img src="images/city-5.webp" width="1440" height="810" loading="lazy" alt="Grace balances on the wire to the left of the moon, above the finished avenue."></a>
-              <figcaption>Grace’s feet meet the wire at the dip. As the camera follows her, the wire and Grace move together against the rooftops.</figcaption>
+            <figure data-i18n-choice="wire.grace" data-choice="Grace">
+              <a href="images/city-5.webp"><img data-i18n-alt="wire.grace.alt" src="images/city-5-thumb.webp" width="2560" height="1440" loading="lazy" alt="Grace balances on the wire to the left of the moon, above the finished avenue."></a>
+              <figcaption data-i18n="wire.grace.caption">Grace’s feet meet the wire at the dip. As the camera follows her, the wire and Grace move together against the rooftops.</figcaption>
             </figure>
           </div>
         </div>
 
         <div class="spread" id="detail">
           <div class="copy">
-            <h3>How the city comes into focus</h3>
-            <p>To get the first frame on screen quickly, High Wire draws a low-resolution preview of each scenery layer. A quarter of the width and a quarter of the height mean just one sixteenth as many pixels. High Wire draws Grace, the pedestrians and the traffic separately, so they can move while the scenery comes into focus.</p>
-            <p>The computer’s main processor runs one or two background tasks called workers. Each worker redraws the visible part of a layer in high definition, with a margin around the edges. When the camera moves steadily, the worker draws a little farther ahead.</p>
-            <p>Each sharper piece replaces its part of the preview as soon as it’s ready. When the graphics card handles the job, it redraws one layer per frame.</p>
+            <h3 data-i18n="wire.focus.title">How the city comes into focus</h3>
+            <p data-i18n="wire.focus.preview">To get the first frame on screen quickly, High Wire draws a low-resolution preview of each scenery layer. A quarter of the width and a quarter of the height mean just one sixteenth as many pixels. High Wire draws Grace, the pedestrians and the traffic separately, so they can move while the scenery comes into focus.</p>
+            <p data-i18n="wire.focus.workers">The computer’s main processor runs one or two background tasks called workers. Each worker redraws the visible part of a layer in high definition, with a margin around the edges. When the camera moves steadily, the worker draws a little farther ahead.</p>
+            <p data-i18n="wire.focus.update">Each sharper piece replaces its part of the preview as soon as it’s ready. When the graphics card handles the job, it redraws one layer per frame.</p>
           </div>
-          <div class="sequence" data-gallery role="group" aria-label="Scenery detail at the crossing">
-            <figure data-choice="First frame">
-              <a href="images/city-preview.webp"><img src="images/city-preview.webp" width="1600" height="900" loading="lazy" alt="Pedestrians and traffic lights have sharp outlines while the crossing stripes and buildings are blurred."></a>
-              <figcaption>The people are already in focus. The stripes beneath them are part of the low-resolution preview.</figcaption>
+          <div data-i18n-label="wire.focus.label" class="sequence" data-gallery role="group" aria-label="Scenery detail at the crossing">
+            <figure data-i18n-choice="wire.focus.first" data-choice="First frame">
+              <a href="images/city-preview.webp"><img data-i18n-alt="wire.focus.first.alt" src="images/city-preview.webp" width="1600" height="900" loading="lazy" alt="Pedestrians and traffic lights have sharp outlines while the crossing stripes and buildings are blurred."></a>
+              <figcaption data-i18n="wire.focus.first.caption">The people are already in focus. The stripes beneath them are part of the low-resolution preview.</figcaption>
             </figure>
-            <figure data-choice="Full detail">
-              <a href="images/city-detail.webp"><img src="images/city-detail.webp" width="1600" height="900" loading="lazy" alt="The same pedestrians on sharply defined stripes, with window frames and shop signs visible on both sides."></a>
-              <figcaption>The same instant with the scenery redrawn. The edges of the stripes, the shop signs and the window frames are now sharp.</figcaption>
+            <figure data-i18n-choice="wire.focus.full" data-choice="Full detail">
+              <a href="images/city-detail.webp"><img data-i18n-alt="wire.focus.full.alt" src="images/city-detail.webp" width="1600" height="900" loading="lazy" alt="The same pedestrians on sharply defined stripes, with window frames and shop signs visible on both sides."></a>
+              <figcaption data-i18n="wire.focus.full.caption">The same instant with the scenery redrawn. The edges of the stripes, the shop signs and the window frames are now sharp.</figcaption>
             </figure>
           </div>
         </div>
 
         <div class="collection-block">
-          <h3>The avenue map</h3>
-          <p>The near end of the avenue is on the left. One pair of streetlamps stands between the side street and the crossing. Five more pairs line the road between the crossing and the tunnel.</p>
+          <h3 data-i18n="wire.map.title">The avenue map</h3>
+          <p data-i18n="wire.map.intro">The near end of the avenue is on the left. One pair of streetlamps stands between the side street and the crossing. Five more pairs line the road between the crossing and the tunnel.</p>
           <figure class="route">
-            <div class="route-map" role="img" aria-label="The near end is on the left. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way.">
+            <div data-i18n-label="wire.map.alt" class="route-map" role="img" aria-label="The near end is on the left. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way.">
               <div class="sidewalk">
                 <span style="left: 10.36%"></span>
                 <span style="left: 18.18%"></span>
@@ -292,11 +310,11 @@
                 <span style="left: 48.24%"></span>
                 <span style="left: 58.50%"></span>
               </div>
-              <div class="landmarks"><span>Side street</span><span>Tunnel</span><span>Far end</span></div>
-              <span class="zone exit">Exit</span>
-              <span class="zone entry">Entry</span>
-              <span class="zone entry">Entry</span>
-              <span class="zone exit">Exit</span>
+              <div class="landmarks"><span data-i18n="wire.sideStreet">Side street</span><span data-i18n="wire.map.tunnel">Tunnel</span><span data-i18n="wire.map.far">Far end</span></div>
+              <span data-i18n="wire.map.exit" class="zone exit">Exit</span>
+              <span data-i18n="wire.map.entry" class="zone entry">Entry</span>
+              <span data-i18n="wire.map.entry" class="zone entry">Entry</span>
+              <span data-i18n="wire.map.exit" class="zone exit">Exit</span>
               <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                   <path id="direction" d="M0 0l14-5v3.5h29v3H14V5z"/>
@@ -342,120 +360,120 @@
                 <span style="left: 48.40%"></span>
                 <span style="left: 58.22%"></span>
               </div>
-              <div class="crossing-label">Crossing</div>
-              <div class="walker-key">Pedestrian entry and exit</div>
+              <div data-i18n="wire.crosswalk" class="crossing-label">Crossing</div>
+              <div data-i18n="wire.map.walkers" class="walker-key">Pedestrian entry and exit</div>
             </div>
-            <figcaption>The diamonds along the avenue mark shop doors. On the side street by the road crew, walkers enter and leave the scene behind the corner building. High Wire adds each vehicle at one end of the avenue and removes it at the other. Traffic keeps moving inside the tunnel.</figcaption>
+            <figcaption data-i18n="wire.map.caption">The diamonds along the avenue mark shop doors. On the side street by the road crew, walkers enter and leave the scene behind the corner building. High Wire adds each vehicle at one end of the avenue and removes it at the other. Traffic keeps moving inside the tunnel.</figcaption>
           </figure>
         </div>
       </section>
 
       <section id="people">
-        <p class="kicker">People</p>
-        <h2>When two crowds meet</h2>
+        <p data-i18n="wire.people" class="kicker">People</p>
+        <h2 data-i18n="wire.crowd.title">When two crowds meet</h2>
         <div class="columns">
-          <p>Each walker looks about half a second ahead. If two people are heading for the same spot, they both step aside. When they meet head-on, they follow the same rule for choosing a side. That keeps them from repeatedly dodging into each other’s path.</p>
-          <p>When overtaking someone on the sidewalk, the faster walker looks just over a second ahead and does about 85% of the sidestepping. The slower walker barely has to move over.</p>
+          <p data-i18n="wire.crowd.avoid">Each walker looks about half a second ahead. If two people are heading for the same spot, they both step aside. When they meet head-on, they follow the same rule for choosing a side. That keeps them from repeatedly dodging into each other’s path.</p>
+          <p data-i18n="wire.crowd.overtake">When overtaking someone on the sidewalk, the faster walker looks just over a second ahead and does about 85% of the sidestepping. The slower walker barely has to move over.</p>
         </div>
         <figure>
-          <video src="crossing.mp4" poster="images/passers.webp" width="1560" height="620" preload="none" controls muted playsinline aria-label="Two groups of pedestrians weave past one another at the crossing."></video>
-          <figcaption>The two groups meet at the yellow line. A planted foot stays in place while the other swings forward.</figcaption>
+          <video data-i18n-label="wire.crowd.alt" src="crossing.mp4" poster="images/passers.webp" width="1560" height="620" preload="none" controls muted playsinline aria-label="Two groups of pedestrians weave past one another at the crossing."></video>
+          <figcaption data-i18n="wire.crowd.caption">The two groups meet at the yellow line. A planted foot stays in place while the other swings forward.</figcaption>
         </figure>
 
         <div class="spread">
           <div class="copy">
-            <h3>How Grace’s skirt moves</h3>
-            <p>Look at the hem as Grace turns to face the other way. For a moment it still points the way she came.</p>
-            <p>Imagine three hoops inside the dress. The top one turns with her hips. The one at her knees follows a quarter of a second later. The hem follows her hips by just over half a second. The pleats twist between the hoops, and a sliver of lining shows as one edge lifts.</p>
+            <h3 data-i18n="wire.skirt.title">How Grace’s skirt moves</h3>
+            <p data-i18n="wire.skirt.turn">Look at the hem as Grace turns to face the other way. For a moment it still points the way she came.</p>
+            <p data-i18n="wire.skirt.hoops">Imagine three hoops inside the dress. The top one turns with her hips. The one at her knees follows a quarter of a second later. The hem follows her hips by just over half a second. The pleats twist between the hoops, and a sliver of lining shows as one edge lifts.</p>
           </div>
           <figure>
-            <video src="turn.mp4" poster="images/hem.webp" width="960" height="690" preload="none" controls muted playsinline aria-label="Grace changes direction above the setting sun. Her hem swings around after her hips."></video>
-            <figcaption>The turn at half speed.</figcaption>
+            <video data-i18n-label="wire.skirt.alt" src="turn.mp4" poster="images/hem.webp" width="960" height="690" preload="none" controls muted playsinline aria-label="Grace changes direction above the setting sun. Her hem swings around after her hips."></video>
+            <figcaption data-i18n="wire.skirt.caption">The turn at half speed.</figcaption>
           </figure>
         </div>
 
         <div class="collection-block">
-          <h3>Faces on the avenue</h3>
-          <p>Two groups of 120 regulars take turns on each side of the crossing. That’s 480 people in all, apart from the shoppers who walk between stores. Each regular keeps a preferred pace and route, even when their place in line changes.</p>
-          <p>Six outfits combine with seven hairstyles and hats. The clothes affect the walk, too. The walker in the overcoat swings their arms less than the one in the pullover.</p>
+          <h3 data-i18n="wire.faces.title">Faces on the avenue</h3>
+          <p data-i18n="wire.faces.groups">Two groups of 120 regulars take turns on each side of the crossing. That’s 480 people in all, apart from the shoppers who walk between stores. Each regular keeps a preferred pace and route, even when their place in line changes.</p>
+          <p data-i18n="wire.faces.outfits">Six outfits combine with seven hairstyles and hats. The clothes affect the walk, too. The walker in the overcoat swings their arms less than the one in the pullover.</p>
           <div class="lineup people" data-gallery>
-            <a href="images/grace.webp"><img src="images/grace.webp" width="540" height="540" loading="lazy" alt="Grace mid-turn, with the moon behind her dress.">Grace</a>
-            <a href="images/jacket.webp"><img src="images/jacket.webp" width="540" height="540" loading="lazy" alt="A short teal jacket with a V-shaped collar.">Jacket</a>
-            <a href="images/overcoat.webp"><img src="images/overcoat.webp" width="540" height="540" loading="lazy" alt="A walker in a red coat with a scarf and a shopping bag.">Overcoat</a>
-            <a href="images/ponytail.webp"><img src="images/ponytail.webp" width="540" height="540" loading="lazy" alt="A walker with a blond ponytail and a purple pullover.">Pullover</a>
-            <a href="images/skirt.webp"><img src="images/skirt.webp" width="540" height="540" loading="lazy" alt="A walker wearing a pompom hat and a blue skirt.">Knit cap</a>
-            <a href="images/backpack.webp"><img src="images/backpack.webp" width="540" height="540" loading="lazy" alt="A walker with a peaked cap and a blue backpack.">Baseball cap</a>
-            <a href="images/hoodie.webp"><img src="images/hoodie.webp" width="540" height="540" loading="lazy" alt="A walker with long hair, a red hoodie and a backpack.">Hoodie</a>
-            <a href="images/puffer.webp"><img src="images/puffer.webp" width="540" height="540" loading="lazy" alt="A walker with a bun, a quilted jacket and a shopping bag.">Puffer jacket</a>
+            <a href="images/grace.webp"><img data-i18n-alt="wire.faces.grace" src="images/grace.webp" width="540" height="540" loading="lazy" alt="Grace mid-turn, with the moon behind her dress."><span data-i18n="wire.grace">Grace</span></a>
+            <a href="images/jacket.webp"><img data-i18n-alt="wire.jacket.alt" src="images/jacket.webp" width="540" height="540" loading="lazy" alt="A short teal jacket with a V-shaped collar."><span data-i18n="wire.jacket">Jacket</span></a>
+            <a href="images/overcoat.webp"><img data-i18n-alt="wire.coat.alt" src="images/overcoat.webp" width="540" height="540" loading="lazy" alt="A walker in a red coat with a scarf and a shopping bag."><span data-i18n="wire.coat">Overcoat</span></a>
+            <a href="images/ponytail.webp"><img data-i18n-alt="wire.pullover.alt" src="images/ponytail.webp" width="540" height="540" loading="lazy" alt="A walker with a blond ponytail and a purple pullover."><span data-i18n="wire.pullover">Pullover</span></a>
+            <a href="images/skirt.webp"><img data-i18n-alt="wire.knit.alt" src="images/skirt.webp" width="540" height="540" loading="lazy" alt="A walker wearing a pompom hat and a blue skirt."><span data-i18n="wire.knit">Knit cap</span></a>
+            <a href="images/backpack.webp"><img data-i18n-alt="wire.cap.alt" src="images/backpack.webp" width="540" height="540" loading="lazy" alt="A walker with a peaked cap and a blue backpack."><span data-i18n="wire.cap">Baseball cap</span></a>
+            <a href="images/hoodie.webp"><img data-i18n-alt="wire.hoodie.alt" src="images/hoodie.webp" width="540" height="540" loading="lazy" alt="A walker with long hair, a red hoodie and a backpack."><span data-i18n="wire.hoodie">Hoodie</span></a>
+            <a href="images/puffer.webp"><img data-i18n-alt="wire.puffer.alt" src="images/puffer.webp" width="540" height="540" loading="lazy" alt="A walker with a bun, a quilted jacket and a shopping bag."><span data-i18n="wire.puffer">Puffer jacket</span></a>
           </div>
         </div>
 
         <div class="spread reverse">
           <div class="copy">
-            <h3>The road crew</h3>
-            <p>Three more people work in the side street. The drill tip stays in the crack while the operator leans into the handles. Dust rises with each burst.</p>
-            <p>During some pauses the two foremen look up. They take turns going first. The second follows just over a tenth of a second later.</p>
+            <h3 data-i18n="wire.crew.title">The road crew</h3>
+            <p data-i18n="wire.crew.drill">Three more people work in the side street. The drill tip stays in the crack while the operator leans into the handles. Dust rises with each burst.</p>
+            <p data-i18n="wire.crew.foremen">During some pauses the two foremen look up. They take turns going first. The second follows just over a tenth of a second later.</p>
           </div>
           <figure data-gallery>
-            <a href="images/crew.webp"><img src="images/crew.webp" alt="Two foremen with folded arms flank the jackhammer operator beside a roadwork sign." loading="lazy" width="1440" height="838"></a>
-            <figcaption>The turquoise light comes from a café hidden around the corner.</figcaption>
+            <a href="images/crew.webp"><img data-i18n-alt="wire.crew.altDetail" src="images/crew.webp" alt="Two foremen with folded arms flank the jackhammer operator beside a roadwork sign." loading="lazy" width="1440" height="838"></a>
+            <figcaption data-i18n="wire.crew.light">The turquoise light comes from a café hidden around the corner.</figcaption>
           </figure>
         </div>
       </section>
 
       <section id="vehicles">
-        <p class="kicker">Vehicles</p>
-        <h2>How car reflections work</h2>
+        <p data-i18n="wire.vehicles" class="kicker">Vehicles</p>
+        <h2 data-i18n="wire.reflection.title">How car reflections work</h2>
         <div class="spread reflection">
           <div class="copy">
-            <p>As a car moves, its rear window reflects the café sign and then a row of windows.</p>
-            <p>Drawing the city again for every car would take time. Instead, High Wire draws a long picture of the reflections ahead of time. This is called <em>baking</em>. The picture has three strips, one for each lane in this direction.</p>
-            <p>The streetlamps bunch together at the top of each strip, just as they do in the distance. The rows of windows bend for a different reason. The rear glass curves at the edges, so each part reflects the street at a slightly different angle. High Wire bakes that bend into the picture.</p>
-            <p>High Wire selects a patch of the strip based on the car’s position and scales it to fit the rear window. A smaller, softened copy puts a blur of the same colors on the roof. All the cars going that way share the picture.</p>
+            <p data-i18n="wire.reflection.moving">As a car moves, its rear window reflects the café sign and then a row of windows.</p>
+            <p><span data-i18n="wire.reflection.draw">Drawing the city again for every car would take time. Instead, High Wire draws a long picture of the reflections ahead of time. This is called</span> <em data-i18n="wire.reflection.baking">baking</em><span data-i18n="wire.reflection.strips">. The picture has three strips, one for each lane in this direction.</span></p>
+            <p data-i18n="wire.reflection.bend">The streetlamps bunch together at the top of each strip, just as they do in the distance. The rows of windows bend for a different reason. The rear glass curves at the edges, so each part reflects the street at a slightly different angle. High Wire bakes that bend into the picture.</p>
+            <p data-i18n="wire.reflection.crop">High Wire selects a patch of the strip based on the car’s position and scales it to fit the rear window. A smaller, softened copy puts a blur of the same colors on the roof. All the cars going that way share the picture.</p>
           </div>
           <div class="glass">
             <figure data-gallery>
-              <a href="images/reflections.webp"><img src="images/reflections.webp" width="384" height="1024" loading="lazy" alt="Three tall strips of curved buildings, neon signs, clouds and streetlights for the three lanes."></a>
-              <figcaption>Baked reflections</figcaption>
+              <a href="images/reflections.webp"><img data-i18n-alt="wire.reflection.alt" src="images/reflections.webp" width="384" height="1024" loading="lazy" alt="Three tall strips of curved buildings, neon signs, clouds and streetlights for the three lanes."></a>
+              <figcaption data-i18n="wire.reflection.caption">Baked reflections</figcaption>
             </figure>
             <figure>
-              <video src="reflections.mp4" poster="images/rear-windows.webp" width="896" height="896" preload="none" controls muted playsinline aria-label="Orange neon and lit windows move across the rear windows of passing cars."></video>
-              <figcaption>The same lights on the cars, at half speed.</figcaption>
+              <video data-i18n-label="wire.reflection.clip.alt" src="reflections.mp4" poster="images/rear-windows.webp" width="896" height="896" preload="none" controls muted playsinline aria-label="Orange neon and lit windows move across the rear windows of passing cars."></video>
+              <figcaption data-i18n="wire.reflection.clip.caption">The same lights on the cars, at half speed.</figcaption>
             </figure>
           </div>
         </div>
 
         <div class="collection-block">
-          <h3>Fourteen models in six lanes</h3>
-          <p>Five car shapes, four kinds of bus and five kinds of motorcycle share the avenue. Each pair below shows the same model coming and going. The pickup has an open bed where the wagon’s roof extends to the back. The courier carries a box behind the seat.</p>
-          <div class="sequence" role="group" aria-label="Vehicle types">
-            <div data-choice="Cars" data-gallery>
-              <h4>Cars</h4>
+          <h3 data-i18n="wire.models.title">Fourteen models in six lanes</h3>
+          <p data-i18n="wire.models.intro">Five car shapes, four kinds of bus and five kinds of motorcycle share the avenue. Each pair below shows the same model coming and going. The pickup has an open bed where the wagon’s roof extends to the back. The courier carries a box behind the seat.</p>
+          <div data-i18n-label="wire.models.label" class="sequence" role="group" aria-label="Vehicle types">
+            <div data-i18n-choice="wire.models.cars" data-choice="Cars" data-gallery>
+              <h4 data-i18n="wire.models.cars">Cars</h4>
               <div class="lineup">
-                <a href="images/sedan.webp"><img src="images/sedan.webp" width="720" height="540" loading="lazy" alt="A green sedan with a separate trunk.">Sedan</a>
-                <a href="images/hatchback.webp"><img src="images/hatchback.webp" width="720" height="540" loading="lazy" alt="A short silver hatchback with a steep rear window.">Hatchback</a>
-                <a href="images/coupe.webp"><img src="images/coupe.webp" width="720" height="540" loading="lazy" alt="A low purple coupé with narrow lights.">Coupé</a>
-                <a href="images/wagon.webp"><img src="images/wagon.webp" width="720" height="540" loading="lazy" alt="A red wagon with a long roof.">Wagon</a>
-                <a href="images/pickup.webp"><img src="images/pickup.webp" width="720" height="540" loading="lazy" alt="A blue pickup with an open bed behind the cab.">Pickup</a>
+                <a href="images/sedan.webp"><img data-i18n-alt="wire.sedan.alt" src="images/sedan.webp" width="720" height="540" loading="lazy" alt="A green sedan with a separate trunk."><span data-i18n="wire.sedan">Sedan</span></a>
+                <a href="images/hatchback.webp"><img data-i18n-alt="wire.hatchback.alt" src="images/hatchback.webp" width="720" height="540" loading="lazy" alt="A short silver hatchback with a steep rear window."><span data-i18n="wire.hatchback">Hatchback</span></a>
+                <a href="images/coupe.webp"><img data-i18n-alt="wire.coupe.alt" src="images/coupe.webp" width="720" height="540" loading="lazy" alt="A low purple coupé with narrow lights."><span data-i18n="wire.coupe">Coupé</span></a>
+                <a href="images/wagon.webp"><img data-i18n-alt="wire.wagon.alt" src="images/wagon.webp" width="720" height="540" loading="lazy" alt="A red wagon with a long roof."><span data-i18n="wire.wagon">Wagon</span></a>
+                <a href="images/pickup.webp"><img data-i18n-alt="wire.pickup.alt" src="images/pickup.webp" width="720" height="540" loading="lazy" alt="A blue pickup with an open bed behind the cab."><span data-i18n="wire.pickup">Pickup</span></a>
               </div>
             </div>
-            <div data-choice="Buses" data-gallery>
-              <h4>Buses</h4>
+            <div data-i18n-choice="wire.models.buses" data-choice="Buses" data-gallery>
+              <h4 data-i18n="wire.models.buses">Buses</h4>
               <div class="lineup">
-                <a href="images/city-bus.webp"><img src="images/city-bus.webp" width="720" height="540" loading="lazy" alt="A city bus with six windows along the side.">City bus</a>
-                <a href="images/shuttle.webp"><img src="images/shuttle.webp" width="720" height="540" loading="lazy" alt="A short blue shuttle with a low roof.">Shuttle</a>
-                <a href="images/coach.webp"><img src="images/coach.webp" width="720" height="540" loading="lazy" alt="A purple coach with four large side windows.">Coach</a>
-                <a href="images/double-decker.webp"><img src="images/double-decker.webp" width="720" height="540" loading="lazy" alt="A green bus with two rows of windows.">Double-decker</a>
+                <a href="images/city-bus.webp"><img data-i18n-alt="wire.cityBus.alt" src="images/city-bus.webp" width="720" height="540" loading="lazy" alt="A city bus with six windows along the side."><span data-i18n="wire.cityBus">City bus</span></a>
+                <a href="images/shuttle.webp"><img data-i18n-alt="wire.shuttle.alt" src="images/shuttle.webp" width="720" height="540" loading="lazy" alt="A short blue shuttle with a low roof."><span data-i18n="wire.shuttle">Shuttle</span></a>
+                <a href="images/coach.webp"><img data-i18n-alt="wire.coach.alt" src="images/coach.webp" width="720" height="540" loading="lazy" alt="A purple coach with four large side windows."><span data-i18n="wire.coach">Coach</span></a>
+                <a href="images/double-decker.webp"><img data-i18n-alt="wire.double.alt" src="images/double-decker.webp" width="720" height="540" loading="lazy" alt="A green bus with two rows of windows."><span data-i18n="wire.double">Double-decker</span></a>
               </div>
             </div>
-            <div data-choice="Motorcycles" data-gallery>
-              <h4>Motorcycles</h4>
+            <div data-i18n-choice="wire.models.bikes" data-choice="Motorcycles" data-gallery>
+              <h4 data-i18n="wire.models.bikes">Motorcycles</h4>
               <div class="lineup">
-                <a href="images/roadster.webp"><img src="images/roadster.webp" width="720" height="540" loading="lazy" alt="An upright rider on a roadster.">Roadster</a>
-                <a href="images/sport.webp"><img src="images/sport.webp" width="720" height="540" loading="lazy" alt="A rider leaning low over the handlebars.">Sport bike</a>
-                <a href="images/scooter.webp"><img src="images/scooter.webp" width="720" height="540" loading="lazy" alt="A pink scooter with a round headlight.">Scooter</a>
-                <a href="images/touring.webp"><img src="images/touring.webp" width="720" height="540" loading="lazy" alt="A touring motorcycle with a case on each side.">Touring bike</a>
-                <a href="images/courier.webp"><img src="images/courier.webp" width="720" height="540" loading="lazy" alt="A motorcycle with a yellow delivery box behind the rider.">Courier bike</a>
+                <a href="images/roadster.webp"><img data-i18n-alt="wire.roadster.alt" src="images/roadster.webp" width="720" height="540" loading="lazy" alt="An upright rider on a roadster."><span data-i18n="wire.roadster">Roadster</span></a>
+                <a href="images/sport.webp"><img data-i18n-alt="wire.sport.alt" src="images/sport.webp" width="720" height="540" loading="lazy" alt="A rider leaning low over the handlebars."><span data-i18n="wire.sport">Sport bike</span></a>
+                <a href="images/scooter.webp"><img data-i18n-alt="wire.scooter.alt" src="images/scooter.webp" width="720" height="540" loading="lazy" alt="A pink scooter with a round headlight."><span data-i18n="wire.scooter">Scooter</span></a>
+                <a href="images/touring.webp"><img data-i18n-alt="wire.touring.alt" src="images/touring.webp" width="720" height="540" loading="lazy" alt="A touring motorcycle with a case on each side."><span data-i18n="wire.touring">Touring bike</span></a>
+                <a href="images/courier.webp"><img data-i18n-alt="wire.courier.alt" src="images/courier.webp" width="720" height="540" loading="lazy" alt="A motorcycle with a yellow delivery box behind the rider."><span data-i18n="wire.courier">Courier bike</span></a>
               </div>
             </div>
           </div>
@@ -463,139 +481,131 @@
 
         <div class="spread" id="rider-gap">
           <div class="copy">
-            <h3>How riders judge a gap</h3>
-            <p>Three pedestrians are walking into the path of the rider on the right. The rider on the left has time to pass behind them before the next group arrives.</p>
-            <p>High Wire uses each pedestrian’s route and pace to predict when the gap will open and close. From the bike’s speed and acceleration, it works out when the front wheel will pass the stop line and when the back wheel will clear the crossing.</p>
-            <p>The rider needs the path clear for that whole time, plus 0.32 seconds before and 0.45 seconds after. The extra time allows for people cutting diagonally across the road or slowing down to pass each other.</p>
+            <h3 data-i18n="wire.gap.title">How riders judge a gap</h3>
+            <p data-i18n="wire.gap.scene">Three pedestrians are walking into the path of the rider on the right. The rider on the left has time to pass behind them before the next group arrives.</p>
+            <p data-i18n="wire.gap.predict">High Wire uses each pedestrian’s route and pace to predict when the gap will open and close. From the bike’s speed and acceleration, it works out when the front wheel will pass the stop line and when the back wheel will clear the crossing.</p>
+            <p data-i18n="wire.gap.margin">The rider needs the path clear for that whole time, plus 0.32 seconds before and 0.45 seconds after. The extra time allows for people cutting diagonally across the road or slowing down to pass each other.</p>
           </div>
           <figure>
-            <video src="rider-gap.mp4" poster="images/rider-gap.webp" width="1440" height="960" preload="none" controls muted playsinline aria-label="The rider on the right stops at the red light. The rider in the red helmet crosses between two groups of pedestrians."></video>
-            <figcaption>Riders use the lane dividers to pass cars. One crosses on red. Shown at one-sixth speed.</figcaption>
+            <video data-i18n-label="wire.gap.alt" src="rider-gap.mp4" poster="images/rider-gap.webp" width="1440" height="960" preload="none" controls muted playsinline aria-label="The rider on the right stops at the red light. The rider in the red helmet crosses between two groups of pedestrians."></video>
+            <figcaption data-i18n="wire.gap.caption">Riders use the lane dividers to pass cars. One crosses on red. Shown at one-sixth speed.</figcaption>
           </figure>
         </div>
 
         <div class="spread reverse">
           <div class="copy">
-            <h3>Early starts</h3>
-            <p>Riders on the same divider queue behind one another. Those on different dividers can pass each other.</p>
-            <p>Once a minute, a runner steps off the curb with a quarter of a second left on the walk signal. It takes three seconds to cross all six lanes.</p>
-            <p>The traffic lights stay red until the last pedestrian is clear. Some drivers start moving as soon as the runner clears their lane, even if the light is still red.</p>
+            <h3 data-i18n="wire.early.title">Early starts</h3>
+            <p data-i18n="wire.early.lanes">Riders on the same divider queue behind one another. Those on different dividers can pass each other.</p>
+            <p data-i18n="wire.early.runner">Once a minute, a runner steps off the curb with a quarter of a second left on the walk signal. It takes three seconds to cross all six lanes.</p>
+            <p data-i18n="wire.early.lights">The traffic lights stay red until the last pedestrian is clear. Some drivers start moving as soon as the runner clears their lane, even if the light is still red.</p>
           </div>
           <figure>
-            <video src="runner.mp4" poster="images/runner.webp" width="1440" height="720" preload="none" controls muted playsinline aria-label="A runner crosses from right to left. A motorcycle and a car pull away before the green light."></video>
-            <figcaption>As the runner reaches the middle of the road, the rider on the right is already on the crosswalk. The light is still red.</figcaption>
+            <video data-i18n-label="wire.early.alt" src="runner.mp4" poster="images/runner.webp" width="1440" height="720" preload="none" controls muted playsinline aria-label="A runner crosses from right to left. A motorcycle and a car pull away before the green light."></video>
+            <figcaption data-i18n="wire.early.caption">As the runner reaches the middle of the road, the rider on the right is already on the crosswalk. The light is still red.</figcaption>
           </figure>
         </div>
       </section>
 
       <section id="museum">
-        <p class="kicker">Museum</p>
-        <h2>Early versions of High Wire</h2>
-        <p class="intro-text">The first three close-ups show the original version of High Wire. We rebuilt it and several later versions to show alongside screenshots saved during development.</p>
+        <p data-i18n="wire.museum" class="kicker">Museum</p>
+        <h2 data-i18n="wire.museum.title">Early versions of High Wire</h2>
+        <p data-i18n="wire.museum.intro" class="intro-text">The first three close-ups show the original version of High Wire. We rebuilt it and several later versions to show alongside screenshots saved during development.</p>
         <div class="archive" data-gallery>
           <figure>
-            <a href="images/museum-first-walk.webp"><img src="images/museum-first-walk-thumb.webp" width="640" height="360" loading="lazy" alt="Grace in profile against the setting sun, with one foot lifted just above the wire."></a>
-            <figcaption><time datetime="2026-11-27">27 November 2026</time>As Grace lifts one foot, the lowest point of the wire shifts to the foot that carries her weight.</figcaption>
+            <a href="images/museum-first-walk.webp"><img data-i18n-alt="wire.museum.profile.alt" src="images/museum-first-walk-thumb.webp" width="640" height="360" loading="lazy" alt="Grace in profile against the setting sun, with one foot lifted just above the wire."></a>
+            <figcaption><time datetime="2026-11-27">27 November 2026</time><span data-i18n="wire.museum.profile.caption">As Grace lifts one foot, the lowest point of the wire shifts to the foot that carries her weight.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/museum-first-turn.webp"><img src="images/museum-first-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace faces forward with both arms extended and her eyes closed."></a>
-            <figcaption><time datetime="2026-11-27">27 November 2026</time>Grace’s features appear as she turns toward us. Two short curves trace her eyelids.</figcaption>
+            <a href="images/museum-first-turn.webp"><img data-i18n-alt="wire.museum.face.alt" src="images/museum-first-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace faces forward with both arms extended and her eyes closed."></a>
+            <figcaption><time datetime="2026-11-27">27 November 2026</time><span data-i18n="wire.museum.face.caption">Grace’s features appear as she turns toward us. Two short curves trace her eyelids.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/museum-first-avenue.webp"><img src="images/museum-first-avenue-thumb.webp" width="640" height="360" loading="lazy" alt="Cars and buses on six lanes of traffic between rows of trees and tiny figures on the sidewalks."></a>
-            <figcaption><time datetime="2026-11-27">27 November 2026</time>Trees line the avenue. Each pedestrian is a short stroke with a dot for a head.</figcaption>
+            <a href="images/museum-first-avenue.webp"><img data-i18n-alt="wire.museum.traffic.alt" src="images/museum-first-avenue-thumb.webp" width="640" height="360" loading="lazy" alt="Cars and buses on six lanes of traffic between rows of trees and tiny figures on the sidewalks."></a>
+            <figcaption><time datetime="2026-11-27">27 November 2026</time><span data-i18n="wire.museum.traffic.caption">Trees line the avenue. Each pedestrian is a short stroke with a dot for a head.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/first-sunset.webp"><img src="images/first-sunset.webp" width="1920" height="1080" loading="lazy" alt="An early sunset view of Grace above pale rooftops and a straight road."></a>
-            <figcaption><time datetime="2026-11-27">27 November 2026</time>The wire dips under Grace’s feet. Two towers frame the distant bridge.</figcaption>
+            <a href="images/first-sunset.webp"><img data-i18n-alt="wire.museum.sunset.alt" src="images/first-sunset.webp" width="1920" height="1080" loading="lazy" alt="An early sunset view of Grace above pale rooftops and a straight road."></a>
+            <figcaption><time datetime="2026-11-27">27 November 2026</time><span data-i18n="wire.museum.sunset.caption">The wire dips under Grace’s feet. Two towers frame the distant bridge.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/first-signals.webp"><img src="images/first-signals.webp" width="570" height="270" loading="lazy" alt="Red signals over stopped traffic and two empty sidewalks."></a>
-            <figcaption><time datetime="2026-11-28">28 November 2026</time>Cars stop at the crossing. A train passes above the tunnel.</figcaption>
+            <a href="images/first-signals.webp"><img data-i18n-alt="wire.museum.signals.alt" src="images/first-signals.webp" width="570" height="270" loading="lazy" alt="Red signals over stopped traffic and two empty sidewalks."></a>
+            <figcaption><time datetime="2026-11-28">28 November 2026</time><span data-i18n="wire.museum.signals.caption">Cars stop at the crossing. A train passes above the tunnel.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/street-level.webp"><img src="images/street-level.webp" width="1280" height="720" loading="lazy" alt="A lower view with people crossing between two rows of lit storefronts."></a>
-            <figcaption><time datetime="2026-11-29">29 November 2026</time>From a lower angle the people crossing the road stand out against the headlights.</figcaption>
+            <a href="images/street-level.webp"><img data-i18n-alt="wire.museum.street.alt" src="images/street-level.webp" width="1280" height="720" loading="lazy" alt="A lower view with people crossing between two rows of lit storefronts."></a>
+            <figcaption><time datetime="2026-11-29">29 November 2026</time><span data-i18n="wire.museum.street.caption">From a lower angle the people crossing the road stand out against the headlights.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/museum-split.webp"><img src="images/museum-split-thumb.webp" width="640" height="360" loading="lazy" alt="A split screen with Grace above the rooftops in the top half and a crowd on the crossing below."></a>
-            <figcaption><time datetime="2026-11-29">29 November 2026</time>Two cameras show the same moment. The split screen puts Grace above the rooftops and the crowd on the crossing below.</figcaption>
+            <a href="images/museum-split.webp"><img data-i18n-alt="wire.museum.split.alt" src="images/museum-split-thumb.webp" width="640" height="360" loading="lazy" alt="A split screen with Grace above the rooftops in the top half and a crowd on the crossing below."></a>
+            <figcaption><time datetime="2026-11-29">29 November 2026</time><span data-i18n="wire.museum.split.caption">Two cameras show the same moment. The split screen puts Grace above the rooftops and the crowd on the crossing below.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/museum-night.webp"><img src="images/museum-night-thumb.webp" width="640" height="360" loading="lazy" alt="Grace crosses a bright wire in front of the moon above rows of lit windows."></a>
-            <figcaption><time datetime="2026-12-01">1 December 2026</time>In the first version of the Night theme, a pale blue wire crosses the upper edge of the moon.</figcaption>
+            <a href="images/museum-night.webp"><img data-i18n-alt="wire.museum.night.alt" src="images/museum-night-thumb.webp" width="640" height="360" loading="lazy" alt="Grace crosses a bright wire in front of the moon above rows of lit windows."></a>
+            <figcaption><time datetime="2026-12-01">1 December 2026</time><span data-i18n="wire.museum.night.caption">In the first version of the Night theme, a pale blue wire crosses the upper edge of the moon.</span></figcaption>
           </figure>
           <figure>
-            <a href="images/museum-turn.webp"><img src="images/museum-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace balances on one foot as she turns against an orange sky, with the sun to her left."></a>
-            <figcaption><time datetime="2026-12-03">3 December 2026</time>The new zoom control brings Grace’s turn into view. Two points of light mark her eyes.</figcaption>
+            <a href="images/museum-turn.webp"><img data-i18n-alt="wire.museum.turn.alt" src="images/museum-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace balances on one foot as she turns against an orange sky, with the sun to her left."></a>
+            <figcaption><time datetime="2026-12-03">3 December 2026</time><span data-i18n="wire.museum.turn.caption">The new zoom control brings Grace’s turn into view. Two points of light mark her eyes.</span></figcaption>
           </figure>
-          <div class="archive-pair">
-            <figure>
-              <a href="images/museum-flat.webp"><img src="images/museum-flat-thumb.webp" width="640" height="360" loading="lazy" alt="A long, flat bus and a car approach side by side near a record shop."></a>
-              <figcaption><time datetime="2026-12-22">22 December 2026</time>All cars and buses are drawn as flat shapes. Their windshields and headlights lie in the same plane as their roofs.</figcaption>
-            </figure>
-            <figure>
-              <a href="images/museum-perspective.webp"><img src="images/museum-perspective-thumb.webp" width="640" height="360" loading="lazy" alt="The same bus with an upright windshield, a roof hatch and a row of side windows."></a>
-              <figcaption><time datetime="2026-12-22">22 December 2026</time>The same cars and buses at the same instant, now drawn in perspective. You can see the sides of the cars and the row of windows along the bus.</figcaption>
-            </figure>
-          </div>
-          <div class="archive-pair car-reflections">
-            <figure>
-              <a href="images/museum-car-reflections.webp"><img src="images/museum-car-reflections.webp" width="1440" height="620" loading="lazy" alt="Two rows of cars with streetlamps and rows of lit windows reflected in their windshields and rear windows."></a>
-              <figcaption><time datetime="2026-12-25">25 December 2026</time>The first cars with reflections. Streetlamps and windows stand out in the glass. Their reflections soften on the paint.</figcaption>
-            </figure>
-            <figure>
-              <a href="images/museum-rounded-cars.webp"><img src="images/museum-rounded-cars.webp" width="1560" height="620" loading="lazy" alt="The same cars with rounded bodies, curved window frames and highlights along the edges of the roofs."></a>
-              <figcaption><time datetime="2026-12-25">25 December 2026</time>The same cars with rounded bodies and glass. Narrow highlights follow the curves of the hoods and roofs.</figcaption>
-            </figure>
-          </div>
+          <figure>
+            <a href="images/museum-flat.webp"><img data-i18n-alt="wire.museum.flat.alt" src="images/museum-flat-thumb.webp" width="640" height="360" loading="lazy" alt="A long, flat bus and a car approach side by side near a record shop."></a>
+            <figcaption><time datetime="2026-12-22">22 December 2026</time><span data-i18n="wire.museum.flat.caption">All cars and buses are drawn as flat shapes. Their windshields and headlights lie in the same plane as their roofs.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-perspective.webp"><img data-i18n-alt="wire.museum.perspective.alt" src="images/museum-perspective-thumb.webp" width="640" height="360" loading="lazy" alt="The same bus with an upright windshield, a roof hatch and a row of side windows."></a>
+            <figcaption><time datetime="2026-12-22">22 December 2026</time><span data-i18n="wire.museum.perspective.caption">The same cars and buses at the same instant, now drawn in perspective. You can see the sides of the cars and the row of windows along the bus.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="images/museum-rounded-cars.webp"><img data-i18n-alt="wire.museum.rounded.alt" src="images/museum-rounded-cars.webp" width="1560" height="620" loading="lazy" alt="Cars with rounded bodies, curved window frames and highlights along the edges of the roofs."></a>
+            <figcaption><time datetime="2026-12-25">25 December 2026</time><span data-i18n="wire.museum.rounded.caption">Streetlamps and windows reflect in the curved glass. Narrow highlights follow the curves of the hoods and roofs.</span></figcaption>
+          </figure>
         </div>
       </section>
 
       <section id="artwork">
-        <p class="kicker">Artwork</p>
-        <h2>AI-generated illustrations</h2>
+        <p data-i18n="wire.artwork" class="kicker">Artwork</p>
+        <h2 data-i18n="wire.art.title">AI-generated illustrations</h2>
         <figure class="art-prompt">
-          <figcaption>Prompt for the first three illustrations</figcaption>
-          <blockquote>“a busy city street at golden hour, with a graceful woman walking on a wire high above the traffic. Her silhouette is centered against a glowing sunset, creating a striking and dreamlike scene that suggests balance, courage, and ambition.”</blockquote>
+          <figcaption data-i18n="wire.art.prompt">Prompt for the first three illustrations</figcaption>
+          <blockquote data-i18n="wire.art.quote">“a busy city street at golden hour, with a graceful woman walking on a wire high above the traffic. Her silhouette is centered against a glowing sunset, creating a striking and dreamlike scene that suggests balance, courage, and ambition.”</blockquote>
         </figure>
         <div class="artwork" data-gallery>
           <figure>
-            <a href="images/art-street.webp"><img src="images/art-street-thumb.webp" width="576" height="720" loading="lazy" alt="A woman walks a wire between tall buildings above a busy avenue at sunset."></a>
-            <figcaption>From street level, the wire crosses the sky high above the traffic lights.</figcaption>
+            <a href="images/art-street.webp"><img data-i18n-alt="wire.art.street.alt" src="images/art-street-thumb.webp" width="576" height="720" loading="lazy" alt="A woman walks a wire between tall buildings above a busy avenue at sunset."></a>
+            <figcaption data-i18n="wire.art.street.caption">From street level, the wire crosses the sky high above the traffic lights.</figcaption>
           </figure>
           <figure>
-            <a href="images/art-rooftops.webp"><img src="images/art-rooftops-thumb.webp" width="480" height="720" loading="lazy" alt="A woman in a flowing dress crosses a wire between two buildings with the sun behind her."></a>
-            <figcaption>From rooftop height, the striped crossing is visible below the walker.</figcaption>
+            <a href="images/art-rooftops.webp"><img data-i18n-alt="wire.art.roofs.alt" src="images/art-rooftops-thumb.webp" width="480" height="720" loading="lazy" alt="A woman in a flowing dress crosses a wire between two buildings with the sun behind her."></a>
+            <figcaption data-i18n="wire.art.roofs.caption">From rooftop height, the striped crossing is visible below the walker.</figcaption>
           </figure>
           <figure>
-            <a href="images/art-traffic.webp"><img src="images/art-traffic-thumb.webp" width="720" height="720" loading="lazy" alt="A walker silhouetted against an orange sky above two streams of traffic."></a>
-            <figcaption>The wire dips under the walker’s feet above the center of the avenue.</figcaption>
+            <a href="images/art-traffic.webp"><img data-i18n-alt="wire.art.traffic.alt" src="images/art-traffic-thumb.webp" width="720" height="720" loading="lazy" alt="A walker silhouetted against an orange sky above two streams of traffic."></a>
+            <figcaption data-i18n="wire.art.traffic.caption">The wire dips under the walker’s feet above the center of the avenue.</figcaption>
           </figure>
           <figure>
-            <a href="images/art-cats.webp"><img src="images/art-cats-thumb.webp" width="720" height="720" loading="lazy" alt="A barefoot woman balances above rooftops under a crescent moon, surrounded by cats and pigeons."></a>
-            <figcaption>Cats and pigeons share the wire with the walker.</figcaption>
+            <a href="images/art-cats.webp"><img data-i18n-alt="wire.art.cats.alt" src="images/art-cats-thumb.webp" width="720" height="720" loading="lazy" alt="A barefoot woman balances above rooftops under a crescent moon, surrounded by cats and pigeons."></a>
+            <figcaption data-i18n="wire.art.cats.caption">Cats and pigeons share the wire with the walker.</figcaption>
           </figure>
         </div>
       </section>
     </article>
   </main>
   <footer class="wrap">
-    <a href="../#high-wire">← High Wire in the collection</a>
-    <a href="#top">Back to top ↑</a>
+    <a data-i18n="wire.footer.collection" href="../#high-wire">← High Wire in the collection</a>
+    <a data-i18n="wire.footer.top" href="#top">Back to top ↑</a>
   </footer>
 
-  <dialog aria-label="High Wire viewer">
+  <dialog data-i18n-label="wire.viewer.title" aria-label="High Wire viewer">
     <div class="viewer-bar">
       <span class="position"></span>
-      <button type="button" class="zoom" aria-pressed="false">Zoom</button>
-      <button type="button" class="close" autofocus>Close <span aria-hidden="true">×</span></button>
+      <button data-i18n="wire.viewer.zoom" type="button" class="zoom" aria-pressed="false">Zoom</button>
+      <button type="button" class="close" autofocus><span data-i18n="wire.viewer.close">Close</span> <span aria-hidden="true">×</span></button>
     </div>
     <div class="stage"></div>
     <div class="viewer-bar">
-      <button type="button" class="previous" aria-label="Previous image">←</button>
+      <button data-i18n-label="wire.viewer.previous" type="button" class="previous" aria-label="Previous image">←</button>
       <p class="caption" aria-live="polite" aria-atomic="true"></p>
-      <button type="button" class="next" aria-label="Next image">→</button>
+      <button data-i18n-label="wire.viewer.next" type="button" class="next" aria-label="Next image">→</button>
     </div>
   </dialog>
 </body>

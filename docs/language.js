@@ -29,6 +29,7 @@
   for (const [marker, attribute] of [
     ["data-i18n", null], ["data-i18n-alt", "alt"],
     ["data-i18n-label", "aria-label"], ["data-i18n-content", "content"],
+    ["data-i18n-choice", "data-choice"], ["data-i18n-video", "data-video-title"],
   ]) {
     for (const element of document.querySelectorAll(`[${marker}]`)) {
       const english = attribute ? element.getAttribute(attribute) : element.textContent;
