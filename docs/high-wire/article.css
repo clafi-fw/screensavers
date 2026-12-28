@@ -123,8 +123,6 @@ article p:last-child { margin-bottom: 0; }
 .counts div:not(:nth-child(4n + 1)) { border-left: 1px solid var(--rule); padding-left: min(2.25vw, 2rem); }
 dt { font-size: .93rem; line-height: 1.25; color: var(--lead); hyphens: auto; overflow-wrap: anywhere; }
 dd { font: 500 clamp(2rem, 4.9vw, 4.5rem)/1 Georgia, serif; font-variant-numeric: tabular-nums; letter-spacing: -.05em; margin: 0 0 .1em; }
-.count-view { margin-top: 1.5rem; }
-.count-view figcaption { max-width: 96ch; text-wrap: pretty; }
 .spread, .columns {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
