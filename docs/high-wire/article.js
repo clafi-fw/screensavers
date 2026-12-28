@@ -158,6 +158,7 @@
   const next = viewer.querySelector(".next");
   let items = [];
   let index;
+  let pending;
 
   function setZoom(enlarged, x = .5, y = .5) {
     zoom.setAttribute("aria-pressed", enlarged);
@@ -175,12 +176,33 @@
     stage.scrollTop = image.clientHeight * y - stage.clientHeight / 2;
   }
 
-  function showImage(i) {
-    index = (i + items.length) % items.length;
-    const link = items[index];
+  function stepImage(delta) {
+    const from = pending?.index ?? index;
+    showImage((from + delta + items.length) % items.length);
+  }
+
+  async function showImage(i) {
+    const link = items[i];
+    const thumbnail = link.querySelector("img");
     const image = new Image();
-    image.alt = link.querySelector("img").alt;
+    image.alt = thumbnail.alt;
+    image.style.aspectRatio = `auto ${thumbnail.getAttribute("width")} / ${thumbnail.getAttribute("height")}`;
     image.src = link.href;
+
+    // Keep the current picture and caption together until the next frame is ready.
+    if (viewer.open) {
+      pending = { index: i, image };
+      try {
+        await image.decode();
+      } catch {
+        if (thumbnail.src !== link.href)
+          image.src = thumbnail.src;
+      }
+      if (!viewer.open || pending?.image !== image)
+        return;
+    }
+    pending = null;
+    index = i;
     stage.replaceChildren(image);
     setZoom(false);
     zoom.hidden = false;
@@ -263,14 +285,14 @@
 
   zoom.addEventListener("click", toggleZoom);
   stage.addEventListener("click", toggleZoom);
-  previous.addEventListener("click", () => showImage(index - 1));
-  next.addEventListener("click", () => showImage(index + 1));
+  previous.addEventListener("click", () => stepImage(-1));
+  next.addEventListener("click", () => stepImage(1));
   viewer.addEventListener("keydown", event => {
     if (items.length < 2 || stage.classList.contains("enlarged"))
       return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      showImage(index + (event.key === "ArrowLeft" ? -1 : 1));
+      stepImage(event.key === "ArrowLeft" ? -1 : 1);
     }
   });
   viewer.querySelector(".close").addEventListener("click", () => viewer.close());
@@ -283,6 +305,7 @@
       menu.dispatchEvent(new Event("change"));
       items[index].focus({ preventScroll: true });
     }
+    pending = null;
     stage.querySelector("video")?.pause();
     stage.replaceChildren();
     setZoom(false);
