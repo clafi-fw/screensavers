@@ -9,11 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=97da745171">
+  <link rel="stylesheet" href="article.css?v=a09393febc">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=06e5374be0" defer></script>
+  <script src="translations.js?v=1e46c2c7fc" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
-  <script src="article.js?v=1fc2335045" defer></script>
+  <script src="article.js?v=e6063ea65c" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
@@ -27,6 +27,7 @@
         <a data-i18n="wire.traffic" href="#traffic">Traffic control</a>
         <a data-i18n="wire.vehicles" href="#vehicles">Vehicles</a>
         <a data-i18n="wire.moon.nav" href="#moon">Moon</a>
+        <a data-i18n="wire.clouds.nav" href="#clouds">Clouds</a>
         <a data-i18n="wire.museum" href="#museum">Museum</a>
         <a data-i18n="wire.artwork" href="#artwork">Artwork</a>
       </nav>
@@ -1118,6 +1119,98 @@
                 <figcaption data-i18n="wire.moon.glass.caption">The curve of the glass stretches the Moon into an oval. Even here you can still make out the seas.</figcaption>
               </figure>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="clouds">
+        <p data-i18n="wire.clouds.nav" class="kicker">Clouds</p>
+        <h2 data-i18n="wire.clouds.title">How we paint the clouds</h2>
+        <div class="spread">
+          <div class="copy">
+            <p data-i18n="wire.clouds.shape">Every cloud over the avenue starts with the same little wisp. Three Bézier curves take us over the top. A fourth brings us back underneath. We fill it with a wash of color, lighter at the top.</p>
+            <p data-i18n="wire.clouds.layers">Pull the slider back to one wisp, then add the others one at a time. Where they overlap, less sky shows through. That’s how a few nearly transparent shapes give the cloud a solid middle and thin, trailing ends.</p>
+            <p data-i18n="wire.clouds.seed">Choose another bank, then come back to number 4. Every wisp is back in place. We give each of the 11 banks a different starting number, or seed. High Wire uses it to pick the length, thickness and position of all 15 wisps.</p>
+          </div>
+          <div class="cloud-demo" role="group" data-i18n-label="wire.clouds.title" aria-label="How we paint the clouds" hidden>
+            <div class="cloud-bar">
+              <strong data-i18n="wire.clouds.first" id="first-label">The first wisp, enlarged</strong>
+              <label>
+                <span data-i18n="wire.clouds.bank">Cloud bank</span>
+                <select id="cloud-bank">
+                  <option>1</option><option>2</option><option>3</option><option selected>4</option>
+                  <option>5</option><option>6</option><option>7</option><option>8</option>
+                  <option>9</option><option>10</option><option>11</option>
+                </select>
+              </label>
+            </div>
+            <svg id="cloud-first" viewBox="-110 -21 220 36" role="img" aria-labelledby="first-label">
+              <defs>
+                <linearGradient id="cloud-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-2" y2="1">
+                  <stop stop-color="var(--wisp-top)"/>
+                  <stop offset="1" stop-color="var(--wisp-bottom)"/>
+                </linearGradient>
+                <path id="cloud-wisp" fill="url(#cloud-ink)" vector-effect="non-scaling-stroke"
+                      d="M-1 0 Q-.38 0 -.15 -1 Q0 -2 .21 -.6 Q.46 -1 1 0 C.32 0 0 1.5 -1 0Z"/>
+              </defs>
+              <g>
+                <use href="#cloud-wisp" class="outlined"/>
+                <path stroke="var(--gold)" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"
+                      d="M-1 0h0 M-.15 -1h0 M.21 -.6h0 M1 0h0"/>
+              </g>
+            </svg>
+            <div class="cloud-bar">
+              <strong><label id="stack-label" for="cloud-count" data-i18n="wire.clouds.wisps">Overlapping wisps</label> <output for="cloud-count"></output></strong>
+              <label><input type="checkbox"> <span data-i18n="wire.clouds.outline">Outline the last wisp</span></label>
+            </div>
+            <svg id="cloud-stack" viewBox="-154 -25 308 60" role="img" aria-labelledby="stack-label"></svg>
+            <input id="cloud-count" type="range" class="step-slider" min="1" max="15" value="15">
+          </div>
+        </div>
+        <div class="sequence cloud-sky" data-gallery role="group" data-i18n-label="wire.clouds.light" aria-label="Clouds by day and night">
+          <figure data-i18n-choice="wire.clouds.midday" data-choice="Midday">
+            <a href="images/cloud-midday.webp"><img data-i18n-alt="wire.clouds.midday.alt" src="images/cloud-midday.webp" width="3200" height="760" loading="lazy" alt="Grace walks above the rooftops. A long white cloud reaches almost to the left edge of the Sun."></a>
+            <figcaption data-i18n="wire.clouds.midday.caption">Just to the left of the Sun is cloud bank 4. Switch to Amber Night to see the colors change here and in the drawing above.</figcaption>
+          </figure>
+          <figure class="cloud-night" data-i18n-choice="wire.clouds.amber" data-choice="Amber Night">
+            <a href="images/cloud-amber.webp"><img data-i18n-alt="wire.clouds.amber.alt" src="images/cloud-amber.webp" width="3200" height="760" loading="lazy" alt="The same clouds blend into the dark blue sky. A thin band crosses the lower part of the Moon."></a>
+            <figcaption data-i18n="wire.clouds.amber.caption">The wisps are all in the same places. A cloud that’s barely visible against the sky draws a dark stripe across the Moon.</figcaption>
+          </figure>
+        </div>
+        <div class="columns">
+          <p data-i18n="wire.clouds.height">We wanted the clouds to drift just above the rooftops. But if we kept measuring the roof under each cloud, it would have to climb over every tall building. So we use the height of the roof where the cloud starts for the whole trip.</p>
+          <p data-i18n="wire.clouds.drift">We save each finished bank on a separate layer. The layers drift to the right at different speeds, so one cloud can overtake another. Each fades out on the right and reappears on the left.</p>
+        </div>
+        <div class="spread">
+          <div class="copy">
+            <h3 data-i18n="wire.clouds.glass">Clouds in the car windows</h3>
+            <p data-i18n="wire.clouds.model">The tiny Moon in the car windows gets the same craters as the one above the avenue. For the clouds we drew one puffy shape and a little streak underneath. We stretched, tilted and flipped copies of this pair to put ten clouds in the second sky.</p>
+            <svg class="glass-cloud" viewBox="-1.4 -.46 2.8 .92" role="img" data-i18n-label="wire.clouds.model.alt" aria-label="A round-topped cloud with a separate streak below it, before the glass bends the reflection.">
+              <defs>
+                <linearGradient id="glass-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-.96" y2=".5">
+                  <stop stop-color="#ffe5ad65"/><stop offset=".38" stop-color="#ecad855c"/><stop offset="1" stop-color="#83526c49"/>
+                </linearGradient>
+              </defs>
+              <g transform="scale(1 .36)">
+                <path fill="url(#glass-ink)" d="M-1 .26 Q-.88 .22 -.73 -.10 Q-.59 -.40 -.47 -.26 C-.30 -1.18 .03 -1.14 .17 -.52 Q.36 -.77 .53 -.18 Q.67 -.21 .76 .04 Q.82 .19 1 .18 C.53 .61 .04 .31 -.43 .48 Q-.77 .53 -1 .26Z"/>
+                <path fill="#ffc18e39" d="M-.60 .79 Q-.19 .40 .67 .68 Q.18 .68 -.06 .84 Q-.40 1 -.60 .79Z"/>
+              </g>
+            </svg>
+            <p data-i18n="wire.clouds.bend">Follow the little streak. The glass bends it into an arc. The cloud stays put in the picture we saved, but as the car moves, a different part of that picture slides into view.</p>
+          </div>
+          <div class="sequence" data-gallery role="group" data-i18n-label="wire.clouds.glass" aria-label="Clouds in the car windows">
+            <figure data-i18n-choice="wire.clouds.pair" data-choice="Two cars">
+              <a href="images/cloud-pair.webp"><img data-i18n-alt="wire.clouds.pair.alt" src="images/cloud-pair.webp" width="1920" height="1080" loading="lazy" alt="Two gray cars pass each other beside the double yellow line. Both windows reflect a cloud."></a>
+              <figcaption data-i18n="wire.clouds.pair.caption">The cloud appears in the windshield on the left and the rear window on the right at the same time.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.clouds.front" data-choice="Windshield">
+              <a href="images/cloud-front.webp"><img data-i18n-alt="wire.clouds.front.alt" src="images/cloud-front.webp" width="1920" height="1080" loading="lazy" alt="A pale cloud fills the windshield. A thin curved streak follows its lower edge."></a>
+              <figcaption data-i18n="wire.clouds.front.caption">A moment later, the whole streak is in view. See how sharply it bends down toward the right edge of the windshield.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.clouds.tail" data-choice="Rear window">
+              <a href="images/cloud-tail.webp"><img data-i18n-alt="wire.clouds.tail.alt" src="images/cloud-tail.webp" width="1920" height="1080" loading="lazy" alt="At night, a blue cloud and a faint arc reflect in the rear window below the red brake light."></a>
+              <figcaption data-i18n="wire.clouds.tail.caption">At night the top of the cloud catches the red glow of the brake light. The little streak is still there.</figcaption>
+            </figure>
           </div>
         </div>
       </section>

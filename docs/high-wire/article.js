@@ -71,6 +71,61 @@
     select(panels[0]);
   }
 
+  function setupClouds() {
+    const demo = document.querySelector(".cloud-demo");
+    const bank = demo.querySelector("#cloud-bank");
+    const first = demo.querySelector("#cloud-first g");
+    const stack = demo.querySelector("#cloud-stack");
+    const count = demo.querySelector("output");
+    const slider = demo.querySelector("input[type=range]");
+    const outline = demo.querySelector("input[type=checkbox]");
+
+    // Match High Wire's single-precision angle before taking the sine in double precision.
+    function random(seed, shift) {
+      const f = Math.fround;
+      const angle = f(f(seed * f(12.9898)) + f(shift));
+      return f(Math.abs(Math.sin(angle)) * 43758.5453 % 1);
+    }
+
+    function showWisps() {
+      const n = slider.valueAsNumber;
+      count.value = n + " / " + slider.max;
+      slider.setAttribute("aria-valuetext", count.value);
+      Array.from(stack.children).forEach((wisp, i) => {
+        wisp.style.display = i < n ? "" : "none";
+        wisp.classList.toggle("outlined", outline.checked && i === n - 1);
+      });
+    }
+
+    function drawBank() {
+      stack.replaceChildren();
+      for (let i = 0; i < Number(slider.max); ++i) {
+        const seed = bank.selectedIndex * 23 + i;
+        const x = 160 * (random(seed, 1) - .5);
+        const y = 13 * random(seed, 2);
+        const length = 11 + 61 * random(seed, 4.9);
+        const thickness = 1 + 4.3 * random(seed, 9.1);
+        const wisp = document.createElementNS(stack.namespaceURI, "use");
+        wisp.setAttribute("href", "#cloud-wisp");
+        wisp.setAttribute("transform", `translate(${x} ${y}) scale(${length} ${thickness})`);
+        stack.append(wisp);
+        if (i === 0) {
+          const scale = Math.min(86 / length, 14 / thickness);
+          first.setAttribute("transform", `translate(0 2) scale(${length * scale} ${thickness * scale})`);
+        }
+      }
+      showWisps();
+    }
+
+    bank.addEventListener("change", drawBank);
+    slider.addEventListener("input", showWisps);
+    outline.addEventListener("change", showWisps);
+    drawBank();
+    demo.hidden = false;
+  }
+
+  setupClouds();
+
   function setupTraffic() {
     const section = document.getElementById("traffic");
     const movie = section.querySelector("video");

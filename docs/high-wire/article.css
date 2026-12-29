@@ -25,9 +25,9 @@ video { width: 100%; height: auto; background: var(--night); }
 img { aspect-ratio: auto; }
 figcaption { display: block; line-height: 1.45; }
 .masthead { padding: 20px 0; border: 0; }
-.article-tools { display: flex; align-items: center; gap: 1.25rem; font-size: .94rem; }
+.article-tools { display: flex; align-items: center; gap: .8rem; font-size: .94rem; }
 .article-tools select { color-scheme: dark; background: var(--night); }
-.masthead nav { gap: .6rem .95rem; }
+.masthead nav { gap: .6rem .7rem; font-size: .9rem; }
 .get, .play {
   display: inline-flex;
   align-items: center;
@@ -479,12 +479,45 @@ dd {
   .level-units { transform: translateY(-.8em); }
   .sidewalk span { width: 4px; box-shadow: none; }
 }
-.reflection, #moon .spread { margin-top: 1.7em; }
+.reflection, #moon .spread, #clouds .spread, .cloud-sky { margin-top: 1.7em; }
 #moon [data-steps] figure img { aspect-ratio: 4 / 3; }
 @media (min-width: 821px) {
   #moon [data-steps] { grid-area: 1 / 2 / span 2; }
 }
 .glass { grid-template-columns: 3fr 8fr; }
+.cloud-demo {
+  --wisp-top: #ffffffa8;
+  --wisp-bottom: #cbeaff42;
+  --sky: linear-gradient(#238ec2, #63badb);
+}
+#clouds:has(.cloud-night:not([hidden])) .cloud-demo {
+  --wisp-top: #8998bc38;
+  --wisp-bottom: #1a244420;
+  --sky: linear-gradient(#172346, #334972);
+}
+.cloud-bar, .cloud-bar > label { display: flex; align-items: center; gap: .55em; }
+.cloud-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: .6em;
+  font-size: .96rem;
+}
+.cloud-bar select {
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: .3em .55em;
+}
+.cloud-bar label, .cloud-bar input, .cloud-bar select { cursor: pointer; }
+.cloud-bar input { accent-color: var(--link); margin: 0; width: 1em; height: 1em; }
+.cloud-bar output { display: inline-block; min-width: 3.5em; color: var(--link); font-variant-numeric: tabular-nums; }
+.cloud-demo svg, .glass-cloud { display: block; width: 100%; }
+.cloud-demo svg { background: var(--sky); }
+.cloud-demo .outlined { stroke: #fff4dd; stroke-width: 1.25; }
+#cloud-first { margin-bottom: 1.15em; }
+.glass-cloud { background: linear-gradient(#82adba, #387199); margin-bottom: 1em; }
 .vehicle-drawing { margin: var(--space) 0 0; }
 .vehicle-drawing p + p { margin-top: 1em; }
 .vehicle-drawing table {
@@ -554,6 +587,7 @@ time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; 
 .choices ~ div h4 { display: none; }
 .sequence { display: grid; grid-template-columns: minmax(0, 1fr); }
 .sequence figure img { aspect-ratio: 16 / 9; }
+.cloud-sky figure img { aspect-ratio: 3200 / 760; }
 .sequence figure + figure { margin-top: 1em; }
 /* All panels share one row so the tallest sets its height even when hidden. */
 .sequence .choices ~ [data-choice] { grid-area: 2 / 1; margin-top: 0; }
@@ -670,7 +704,7 @@ dialog:has(.next:not([hidden])) .stage img { cursor: pointer; }
 }
 @media (max-width: 720px) {
   .article-tools { width: 100%; justify-content: space-between; gap: .5em; }
-  .masthead nav { justify-content: flex-start; gap: .25em 1em; font-size: .9rem; }
+  .masthead nav { justify-content: flex-start; gap: .25em 1em; }
   nav a { padding-block: .25em; }
   .order-comparison { grid-template-columns: 1fr; }
 }
