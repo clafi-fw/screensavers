@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=127ee83b12">
+  <link rel="stylesheet" href="article.css?v=c296efc0e7">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=da5651e4e6" defer></script>
+  <script src="translations.js?v=b785b45a91" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=1fc2335045" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -175,18 +175,173 @@
         <h2 data-i18n="wire.counts.title">The avenue in numbers</h2>
         <p data-i18n="wire.counts.intro" class="intro-text">We recorded the lowest and highest pedestrian and vehicle counts over one 60‑second signal cycle. The totals include pedestrians on the side street and vehicles in the tunnel.</p>
         <dl class="counts">
-          <div><dt data-i18n="wire.counts.walkers">Pedestrians</dt><dd>230–295</dd></div>
-          <div><dt data-i18n="wire.counts.crossing">Crossing at once</dt><dd>0–68</dd></div>
-          <div><dt data-i18n="wire.counts.minute">People crossing per minute</dt><dd>73</dd></div>
-          <div><dt data-i18n="wire.vehicles">Vehicles</dt><dd>93–123</dd></div>
-          <div><dt data-i18n="wire.counts.buildings">Buildings along the avenue</dt><dd>15</dd></div>
-          <div><dt data-i18n="wire.counts.storeys">Storeys per building</dt><dd>7–13</dd></div>
-          <div><dt><span data-i18n="wire.counts.shops">Shops facing the avenue</span><br><a href="#exhibits" data-i18n="wire.counts.exhibits">36 exhibits, 10 designs</a></dt><dd>15</dd></div>
-          <div><dt><span data-i18n="wire.counts.windows">Upper-floor windows drawn</span><br><span data-i18n="wire.counts.lit">481 lit (55%)</span></dt><dd>881</dd></div>
-          <div><dt data-i18n="wire.counts.lamps">Streetlamps</dt><dd>12</dd></div>
-          <div><dt data-i18n="wire.counts.towers">Cell towers</dt><dd>2</dd></div>
-          <div><dt data-i18n="wire.counts.cats">Cats</dt><dd>4</dd></div>
-          <div><dt data-i18n="wire.counts.birds">Birds</dt><dd>8</dd></div>
+          <div>
+            <dt data-i18n="wire.counts.walkers">Pedestrians</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <defs>
+                  <g id="avenue-walker">
+                    <circle cx="23" cy="8" r="4.3"/>
+                    <path d="M12 23v-6l9-3 6 8 6 2" fill="none" stroke="currentColor" stroke-width="3.8"/>
+                    <path d="m22 14-3 12" stroke="currentColor" stroke-width="7"/>
+                    <path d="m20 26 7 6 3 10m-11-16-3 9-7 7" fill="none" stroke="currentColor" stroke-width="4.5"/>
+                  </g>
+                </defs>
+                <use href="#avenue-walker" transform="translate(-2.5 10) scale(.68)"/>
+                <use href="#avenue-walker" transform="translate(11.5 0)" color="var(--lit)"/>
+              </svg>
+              230–295
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.crossing">Crossing at once</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M3 44 9 36h5l-4 8zm11 0 3-8h5l-1 8zm13 0-1-8h5l3 8zm11 0-4-8h5l6 8z"/>
+                <use href="#avenue-walker" transform="translate(6 0) scale(.79)" color="var(--lit)"/>
+              </svg>
+              0–68
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.minute">People crossing per minute</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M19 5h10m-5 1v5m13 4 3-3" stroke="currentColor" stroke-width="4"/>
+                <circle cx="24" cy="27" r="16.5" stroke="currentColor" stroke-width="3.5" fill="none"/>
+                <path d="M24 15a12 12 0 0 1 10.4 18L24 27Z" fill="var(--lit)"/>
+                <path d="m24 27 9 5" stroke="var(--lit)"/>
+                <circle cx="24" cy="27" r="2.8" fill="var(--lit)"/>
+              </svg>
+              73
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.vehicles">Vehicles</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 22 10 12Q11 9 15 9H33Q37 9 38 12L42 22Q45 24 45 29V35H3V29Q3 24 6 22Z"/>
+                <path d="M10 21 13 13H35L38 21ZM5 24l10 1h18l10-1v6l-10 2H15L5 30Z" fill="var(--paper)"/>
+                <path d="M6 35v4h5v-4m26 0v4h5v-4M3 20h4m34 0h4" stroke="currentColor"/>
+                <path d="M6 25.5l8 1 1 4-8-1zm36 0-8 1-1 4 8-1z" fill="var(--lit)"/>
+              </svg>
+              93–123
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.buildings">Buildings along the avenue</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M3 43V20h10v23zm30 0V13h9v30z" opacity=".65"/>
+                <path d="M15 43V9h4V5h8v4h4v34z"/>
+                <path d="M18 13h4v5h-4zm6 8h4v5h-4zm-6 8h4v5h-4zM6 24h4v5H6zm30-7h4v5h-4zm0 15h4v5h-4z" fill="var(--lit)"/>
+                <path d="M24 13h4v5h-4zm-6 8h4v5h-4zm6 8h4v5h-4zm-4 9h6v5h-6z" fill="var(--paper)"/>
+              </svg>
+              15
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.storeys">Storeys per building</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M4 8h25M4 19h25M4 30h25M4 41h25" stroke="currentColor" stroke-width="3.5"/>
+                <path d="M7 8v33M26 8v33" stroke="currentColor" opacity=".65"/>
+                <path d="M39 7v34m-5-29 5-5 5 5m-10 24 5 5 5-5" fill="none" stroke="var(--lit)"/>
+              </svg>
+              7–13
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.shops">Shops facing the avenue</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 22h36v19H6z"/>
+                <path d="M10 24h15v11H10zm19 0h9v17h-9z" fill="var(--paper)"/>
+                <path d="M2 17 7 7h34l5 10a4.4 4.4 0 0 1-8.8 0 4.4 4.4 0 1 1-8.8 0 4.4 4.4 0 0 1-8.8 0 4.4 4.4 0 0 1-8.8 0A4.4 4.4 0 0 1 2 17Z" fill="var(--lit)"/>
+                <path d="m10.8 17 3-10h6.8l-1 10a4.4 4.4 0 0 1-8.8 0zm17.6 0-1-10h6.8l3 10a4.4 4.4 0 0 1-8.8 0Z"/>
+                <path d="M12 26h11v7H12z" fill="var(--lit)"/>
+              </svg>
+              15
+            </dd>
+          </div>
+          <div>
+            <dt><span data-i18n="wire.counts.windows">Upper-floor windows drawn</span><br><span data-i18n="wire.counts.lit">481 lit (55%)</span></dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 40V7h34v33M4 41h40" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                <path d="M12 12h10v9H12zm14 0h10v9H26zM12 25h10v12H12z" fill="var(--lit)"/>
+                <path d="M26 25h10v12H26z" opacity=".48"/>
+              </svg>
+              881
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.lamps">Streetlamps</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M10 42V17Q10 7 22 7h9v5M5 43h10" stroke="currentColor" stroke-width="3.5" fill="none"/>
+                <path d="M7 43V33a3 3 0 0 1 6 0v10zm14-27 4-5h12l4 5z"/>
+                <linearGradient id="lamp-beam" x2="0" y2="1">
+                  <stop stop-color="var(--lit)" stop-opacity=".38"/>
+                  <stop offset="1" stop-color="var(--lit)" stop-opacity="0"/>
+                </linearGradient>
+                <path d="M24 18h14l8 26H16z" fill="url(#lamp-beam)"/>
+                <path d="M23 18h16q-1 5-8 5t-8-5" fill="var(--lit)"/>
+              </svg>
+              12
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.towers">Cell towers</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="m14 43 10-28 10 28M18 33h12M11 43h26M20 31l8-6m0 6-8-6" fill="none" stroke="currentColor"/>
+                <g fill="none" stroke="var(--lit)">
+                  <path d="M15 9a9 9 0 0 0 0 12m18-12a9 9 0 0 1 0 12M10 4a16 16 0 0 0 0 22M38 4a16 16 0 0 1 0 22"/>
+                  <circle cx="24" cy="15" r="2.6" fill="var(--lit)"/>
+                </g>
+              </svg>
+              2
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.cats">Cats</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M14 43C6 37 10 31 16 26c4-3 4-5 4-7Q16 15 18 5l7 5q4-1 8 0l6-5q3 10-1 15-2 3-6 4l1 15q5 0 5 4H14Z"/>
+                <path d="M17 41H9q-7 0-5-7 1-3 5-4" stroke="currentColor" stroke-width="4" fill="none"/>
+                <path d="M23 15q5-1 5 4-5 0-5-4m12 0q-5-1-5 4 5 0 5-4" fill="var(--lit)"/>
+                <path d="M25 42v-9" stroke="var(--paper)" stroke-width="2"/>
+              </svg>
+              4
+            </dd>
+          </div>
+          <div>
+            <dt data-i18n="wire.counts.birds">Birds</dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="m39 12 7 4-8 2M21 32l1 8m5-8 3 8" stroke="var(--lit)" fill="var(--lit)" stroke-width="2.5"/>
+                <path d="m2 34 8-11q4-5 12-6C22 3 41 4 40 17q-1 16-16 18-7 0-11-4L3 37Z"/>
+                <path d="M10 30q6-11 19-9-5 9-19 9" fill="var(--lit)"/>
+                <circle cx="34" cy="13" r="1.8" fill="var(--paper)"/>
+                <path d="M10 41h30" fill="none" stroke="currentColor"/>
+              </svg>
+              8
+            </dd>
+          </div>
+          <div>
+            <dt><span data-i18n="wire.counts.exhibits">Shop window exhibits</span><br><a href="#exhibits" data-i18n="wire.counts.designs">10 designs</a></dt>
+            <dd>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M17 11c3-3-3-5 0-8m7 8c3-3-3-5 0-8m7 8c3-3-3-5 0-8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M13 18H9c-7 0-5 10 5 10" fill="none" stroke="var(--lit)"/>
+                <path d="M11 15h26q0 17-13 17T11 15" fill="var(--lit)"/>
+                <path d="M24 28c-10-6-4-11 0-7 4-4 10 1 0 7" fill="var(--paper)"/>
+                <path d="M7 33h34l-4 4H11zm6 6h22v5H13z"/>
+              </svg>
+              36
+            </dd>
+          </div>
         </dl>
         <div class="columns">
           <p data-i18n="wire.counts.wire">The camera is about 9½ storeys above the street. Grace’s wire is anchored to the rooftops about 12 storeys up. When she reaches the middle, her weight pulls the wire down by about a third of a storey.</p>
@@ -197,7 +352,6 @@
 
         <div class="collection-block" id="exhibits">
           <h3 data-i18n="wire.exhibits.title">Shop windows up close</h3>
-          <p data-i18n="wire.exhibits.intro">Each shop has two exhibits, one on each side of the entrance. That makes 30 along the avenue. The ice cream shop has six more facing the side street, in two rows of three.</p>
           <div class="lineup exhibits" data-gallery>
             <a href="images/exhibit-mug.webp"><img data-i18n-alt="wire.exhibits.mug.alt" src="images/exhibit-mug-thumb.webp" width="480" height="360" loading="lazy" alt="Steam rises from a cup with a heart in the foam."><span data-i18n="wire.exhibits.mug">Coffee cup</span></a>
             <a href="images/exhibit-kitten.webp"><img data-i18n-alt="wire.exhibits.kitten.alt" src="images/exhibit-kitten-thumb.webp" width="480" height="360" loading="lazy" alt="A striped kitten with a bell on its green collar."><span data-i18n="wire.exhibits.kitten">Kitten</span></a>
