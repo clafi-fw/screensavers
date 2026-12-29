@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=82a526388a">
+  <link rel="stylesheet" href="article.css?v=56ee7adcf0">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=62b67949ad" defer></script>
+  <script src="translations.js?v=5ec1a1db33" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=1fc2335045" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -858,6 +858,37 @@
             <figure>
               <video data-i18n-label="wire.reflection.clip.alt" src="reflections.mp4" poster="images/rear-windows.webp" width="896" height="896" preload="none" controls muted playsinline aria-label="Orange neon and lit windows move across the rear windows of passing cars."></video>
               <figcaption data-i18n="wire.reflection.clip.caption">The same lights on the cars, at half speed.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="spread reverse" id="window-reflections">
+          <div class="copy">
+            <h3 data-i18n="wire.panes.title">How windows reflect traffic</h3>
+            <p data-i18n="wire.panes.question">A car’s reflection disappears from one window. Where should it reappear in the next?</p>
+            <p data-i18n="wire.panes.mirror">We treat each side of the avenue as one long mirror. If a car is ten meters from the wall, we first place its reflection ten meters behind the wall. Then we move the far lanes closer together and shrink the cars in them.</p>
+            <p data-i18n="wire.panes.cars">Each frame, we draw one view of traffic per side at a quarter of the width and height. We skip the windows on the smallest cars, but even their turn signals blink in sync with the ones on the road.</p>
+            <p data-i18n="wire.panes.mask">We save the road markings and a window mask for each building. The car keeps moving across the picture behind the brickwork. The mask reveals it wherever there’s glass.</p>
+            <a data-i18n-video="wire.panes.video" class="play" href="window-traffic.mp4" data-video-title="The mirrored road above and the windows below, at half speed">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor"/>
+                <path d="M8 5.8 14 10 8 14.2Z" fill="currentColor"/>
+              </svg>
+              <span data-i18n="wire.panes.play">Watch both views at half speed</span>
+            </a>
+          </div>
+          <div data-i18n-label="wire.panes.label" class="sequence" data-gallery role="group" aria-label="Traffic reflected in the windows, step by step">
+            <figure data-i18n-choice="wire.panes.road" data-choice="Mirrored road">
+              <a href="images/mirrored-avenue.webp"><img data-i18n-alt="wire.panes.road.alt" src="images/mirrored-avenue.webp" width="1920" height="1080" loading="lazy" alt="A green car with its headlights on crosses the white stripes beside a pink car."></a>
+              <figcaption data-i18n="wire.panes.road.caption">Find the green car on the crossing. We draw the car over the stripes before we fade the reflection. Otherwise the stripes would show through the car.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.panes.stencil" data-choice="Mask">
+              <a href="images/window-mask.webp"><img data-i18n-alt="wire.panes.stencil.alt" src="images/window-mask.webp" width="1920" height="1080" loading="lazy" alt="Blue and gold window shapes with narrow gaps for the frames and balcony railings."></a>
+              <figcaption data-i18n="wire.panes.stencil.caption">We’ve marked dark windows in blue and lit ones in gold. Even the thin bars of the balcony railings cut gaps in the mask.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.panes.windows" data-choice="Windows">
+              <a href="images/window-reflections.webp"><img data-i18n-alt="wire.panes.windows.alt" src="images/window-reflections.webp" width="1920" height="1080" loading="lazy" alt="The green car’s headlights shine in a dark window above a row of balconies. The crossing is faintly visible in the lit window to the left."></a>
+              <figcaption data-i18n="wire.panes.windows.caption">There’s the green car, just above the balconies. In this night scene the reflection is four times as strong in a dark window as in a lit one.</figcaption>
             </figure>
           </div>
         </div>
