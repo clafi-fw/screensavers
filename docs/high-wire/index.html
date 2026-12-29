@@ -9,11 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=a09393febc">
+  <link rel="stylesheet" href="article.css?v=bf06412457">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=1e46c2c7fc" defer></script>
+  <script src="translations.js?v=0b1c9a370b" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
-  <script src="article.js?v=e6063ea65c" defer></script>
+  <script src="article.js?v=a757c1738b" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
@@ -28,6 +28,7 @@
         <a data-i18n="wire.vehicles" href="#vehicles">Vehicles</a>
         <a data-i18n="wire.moon.nav" href="#moon">Moon</a>
         <a data-i18n="wire.clouds.nav" href="#clouds">Clouds</a>
+        <a data-i18n="wire.stars.nav" href="#stars">Stars</a>
         <a data-i18n="wire.museum" href="#museum">Museum</a>
         <a data-i18n="wire.artwork" href="#artwork">Artwork</a>
       </nav>
@@ -1212,6 +1213,59 @@
               <figcaption data-i18n="wire.clouds.tail.caption">At night the top of the cloud catches the red glow of the brake light. The little streak is still there.</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section id="stars">
+        <p data-i18n="wire.stars.nav" class="kicker">Stars</p>
+        <h2 data-i18n="wire.stars.title">How we make the stars twinkle</h2>
+        <div class="spread">
+          <div class="copy">
+            <p data-i18n="wire.stars.count">We put 240 stars in the sky over the avenue. Even if you took away the rooftops, the clouds and the Moon, you’d still be about 71 stars short on average. Where did they go?</p>
+            <p data-i18n="wire.stars.shape">We draw each star with eight straight lines and fill the four-pointed shape with the same pale blue-white. As the star brightens, its rays grow longer. As it dims, they shrink.</p>
+            <p data-i18n="wire.stars.wave">We use a sine wave to vary the length of the rays. The trick is to cut off the bottom fifth of the wave. We’ve marked it with dotted lines. The wave lingers near the bottom, so the star disappears for almost a third of the time.</p>
+            <p data-i18n="wire.stars.rhythm">In 40 seconds, 82 stars twinkle once, 77 twice and 81 three times. We start each star at a different point on the wave so even two neighbors with the same rhythm can take turns shining.</p>
+            <p data-i18n="wire.stars.try">We’ve enlarged three stars just above the Moon. Each curve shows the length of one ray. Move the slider to 20 seconds. Only the middle star is still shining.</p>
+          </div>
+          <div class="star-demo night" role="group" data-i18n-label="wire.stars.title" aria-label="How we make the stars twinkle" hidden>
+            <canvas width="2784" height="600" role="img" data-i18n-label="wire.stars.sky" aria-label="Stars twinkle above the Moon in a clear sky."></canvas>
+            <template>
+              <div class="star-row">
+                <div>
+                  <svg class="star-icon" viewBox="-45 -45 90 90" aria-hidden="true">
+                    <path fill="#eef0ff" d="M0 -1 L.25 -.25 1 0 .25 .25 0 1 -.25 .25 -1 0 -.25 -.25Z"/>
+                  </svg>
+                  <b></b> <span data-i18n="wire.stars.unit">s</span>
+                </div>
+                <svg class="star-plot" viewBox="0 0 500 96" preserveAspectRatio="none" aria-hidden="true" fill="none">
+                  <path stroke="#394a71" d="M0 74H500 M125 0V74 M250 0V74 M375 0V74"/>
+                  <path class="star-wave" fill="#699ee32e"/>
+                  <polyline class="star-cut" stroke="#9baecc" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                  <polyline class="star-length" stroke="#a2c6fc" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                  <g stroke="var(--gold)">
+                    <path d="M0 0V95" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                    <path d="M0 0h0" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                  </g>
+                </svg>
+              </div>
+            </template>
+            <div class="star-axis">
+              <strong data-i18n="wire.stars.period">Period</strong>
+              <div aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40 <span data-i18n="wire.stars.unit">s</span></span></div>
+            </div>
+            <div class="star-controls">
+              <button type="button"><span data-i18n="wire.stars.play">Play</span><span data-i18n="wire.stars.pause" hidden>Pause</span></button>
+              <select data-i18n-label="wire.stars.speed" aria-label="Playback speed">
+                <option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option>
+              </select>
+              <input id="star-time" type="range" class="step-slider" min="0" max="40" step="0.1" value="2.5" data-i18n-label="wire.stars.time" aria-label="Time in the 40-second cycle">
+              <output for="star-time" aria-live="off"></output>
+            </div>
+          </div>
+        </div>
+        <div class="columns">
+          <p data-i18n="wire.stars.rolls">We keep five random numbers for each star. Two give us its position. The other three set its rhythm, its longest ray and its brightness. We square the last number. Halfway up the scale becomes a quarter, so we get plenty of faint stars and a few bright ones.</p>
+          <p data-i18n="wire.stars.moon">Lower in the sky, the stars fade into the city lights. At the height of the Moon’s center they keep just 15% of their brightness. At the rim we check how far each star’s rays can reach. If one could touch the Moon, we leave that star out for the whole cycle.</p>
         </div>
       </section>
 

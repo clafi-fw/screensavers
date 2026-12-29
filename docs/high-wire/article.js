@@ -71,6 +71,13 @@
     select(panels[0]);
   }
 
+  // Match High Wire's single-precision angle before taking the sine in double precision.
+  function random(seed, shift) {
+    const f = Math.fround;
+    const angle = f(f(seed * f(12.9898)) + f(shift));
+    return f(Math.abs(Math.sin(angle)) * 43758.5453 % 1);
+  }
+
   function setupClouds() {
     const demo = document.querySelector(".cloud-demo");
     const bank = demo.querySelector("#cloud-bank");
@@ -79,13 +86,6 @@
     const count = demo.querySelector("output");
     const slider = demo.querySelector("input[type=range]");
     const outline = demo.querySelector("input[type=checkbox]");
-
-    // Match High Wire's single-precision angle before taking the sine in double precision.
-    function random(seed, shift) {
-      const f = Math.fround;
-      const angle = f(f(seed * f(12.9898)) + f(shift));
-      return f(Math.abs(Math.sin(angle)) * 43758.5453 % 1);
-    }
 
     function showWisps() {
       const n = slider.valueAsNumber;
@@ -125,6 +125,142 @@
   }
 
   setupClouds();
+
+  function setupStars() {
+    const demo = document.querySelector(".star-demo");
+    const canvas = demo.querySelector("canvas");
+    const sky = canvas.getContext("2d");
+    if (!sky)
+      return;
+    const template = demo.querySelector("template").content.firstElementChild;
+    const shape = template.querySelector(".star-icon path");
+    const sparkle = new Path2D(shape.getAttribute("d"));
+    sky.fillStyle = shape.getAttribute("fill");
+
+    // The sky strip starts 90 scene units down, at two pixels per unit.
+    const moon = { x: 711, y: 323.55, radius: 38 };
+    const top = 102.566;
+    const unit = 670 / 600;
+    const cycle = 40;
+    const stars = Array.from({ length: 240 }, (_, i) => {
+      const down = random(i, 1);
+      const x = 1392 * random(i, 0);
+      const y = top + (moon.y - top) * down;
+      const rate = Math.floor(1 + 3 * random(i, 2));
+      const radius = 1 + 2 * random(i, 3);
+      const fade = Math.max(0, (down - .2) / .8);
+      const light = (.22 + .78 * random(i, 4) ** 2) * (1 - .85 * fade ** 2 * (3 - 2 * fade));
+      const visible = Math.hypot(x - moon.x, y - moon.y) > moon.radius + radius * unit;
+      return { x: x * 2, y: (y - 90) * 2, rate, radius, light, visible, phase: i };
+    });
+
+    // Keep the part below zero for the dotted curve. The rays stop at zero.
+    function rayLength(star, time) {
+      const wave = Math.sin(star.phase + time * 2 * Math.PI * star.rate / cycle);
+      return star.radius * (wave + .6) / 1.6;
+    }
+
+    function opacity(star, length) {
+      return length > 0 ? star.light * (.55 + .45 * length / star.radius) : 0;
+    }
+
+    const samples = [26, 145, 115].map(index => {
+      const star = stars[index];
+      const row = template.cloneNode(true);
+      row.querySelector("b").textContent = star.rate === 3 ? "13⅓" : cycle / star.rate;
+      const icon = row.querySelector(".star-icon path");
+      const cursor = row.querySelector(".star-plot g");
+      const height = length => 74 - 22 * length;
+      const wave = Array.from({ length: 501 }, (_, x) => rayLength(star, cycle * x / 500));
+      const point = (length, x) => x + " " + height(length).toFixed(2);
+      const points = wave.map((length, x) => point(Math.max(0, length), x)).join(" ");
+      row.querySelector(".star-cut").setAttribute("points", wave.map(point).join(" "));
+      row.querySelector(".star-length").setAttribute("points", points);
+      row.querySelector(".star-wave").setAttribute("d", "M0 74L" + points + "L500 74Z");
+      demo.querySelector(".star-axis").before(row);
+      return time => {
+        const length = Math.max(0, rayLength(star, time));
+        icon.setAttribute("transform", "scale(" + 14 * length + ")");
+        icon.setAttribute("opacity", opacity(star, length));
+        cursor.setAttribute("transform", "translate(" + 500 * time / cycle + " 0)");
+        cursor.lastElementChild.setAttribute("transform", "translate(0 " + height(length) + ")");
+      };
+    });
+
+    const slider = demo.querySelector("input");
+    const toggle = demo.querySelector("button");
+    const speed = demo.querySelector("select");
+    const clock = demo.querySelector("output");
+    const suffix = demo.querySelector('[data-i18n="wire.stars.unit"]');
+    let seconds;
+    let time = slider.valueAsNumber;
+    let frame;
+    let last;
+
+    function showTime() {
+      clock.value = seconds.format(slider.valueAsNumber) + " " + suffix.textContent;
+      slider.setAttribute("aria-valuetext", clock.value);
+    }
+
+    function localize() {
+      seconds = new Intl.NumberFormat(document.documentElement.lang, {
+        minimumFractionDigits: 1, maximumFractionDigits: 1
+      });
+      showTime();
+    }
+
+    function draw() {
+      sky.resetTransform();
+      sky.clearRect(0, 0, canvas.width, canvas.height);
+      for (const star of stars) {
+        const length = rayLength(star, time);
+        if (!star.visible || length <= 0)
+          continue;
+        const radius = 2 * unit * length;
+        sky.setTransform(radius, 0, 0, radius, star.x, star.y);
+        sky.globalAlpha = opacity(star, length);
+        sky.fill(sparkle);
+      }
+      for (const update of samples)
+        update(time);
+      slider.value = time;
+      showTime();
+    }
+
+    function tick(now) {
+      time = (time + Math.max(0, now - last) * Number(speed.value) / 1000) % cycle;
+      last = now;
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function play(on) {
+      toggle.firstElementChild.hidden = on;
+      toggle.lastElementChild.hidden = !on;
+      cancelAnimationFrame(frame);
+      if (on) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    toggle.addEventListener("click", () => play(!toggle.firstElementChild.hidden));
+    slider.addEventListener("input", () => {
+      play(false);
+      time = slider.valueAsNumber;
+      draw();
+    });
+    document.addEventListener("gallerylanguagechange", localize);
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting)
+        play(false);
+    }).observe(demo);
+    localize();
+    draw();
+    demo.hidden = false;
+  }
+
+  setupStars();
 
   function setupTraffic() {
     const section = document.getElementById("traffic");

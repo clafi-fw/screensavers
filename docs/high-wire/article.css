@@ -479,7 +479,7 @@ dd {
   .level-units { transform: translateY(-.8em); }
   .sidewalk span { width: 4px; box-shadow: none; }
 }
-.reflection, #moon .spread, #clouds .spread, .cloud-sky { margin-top: 1.7em; }
+.reflection, #moon .spread, #clouds .spread, #stars .spread, .cloud-sky { margin-top: 1.7em; }
 #moon [data-steps] figure img { aspect-ratio: 4 / 3; }
 @media (min-width: 821px) {
   #moon [data-steps] { grid-area: 1 / 2 / span 2; }
@@ -518,6 +518,73 @@ dd {
 .cloud-demo .outlined { stroke: #fff4dd; stroke-width: 1.25; }
 #cloud-first { margin-bottom: 1.15em; }
 .glass-cloud { background: linear-gradient(#82adba, #387199); margin-bottom: 1em; }
+.star-demo {
+  color-scheme: dark;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(#0b1028, #172346);
+}
+.star-demo canvas {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  object-fit: cover;
+  background: url("images/star-sky.webp") center / cover no-repeat;
+}
+.star-row, .star-axis {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: center;
+  text-align: center;
+  gap: 1.2em;
+  margin: 0 1.5em;
+  padding: .6em 0;
+  font-weight: 600;
+}
+.star-row + .star-row { border-top: 1px solid #334466; }
+.star-icon, .star-plot { display: block; width: 100%; height: 80px; overflow: visible; }
+.star-axis { padding-top: 0; color: var(--muted); }
+.star-axis strong { color: inherit; }
+.star-axis div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 0;
+  justify-items: start;
+  white-space: nowrap;
+}
+.star-axis div > span:not(:first-child) { transform: translateX(-50%); }
+.star-axis div > span:last-child { transform: translateX(-100%); }
+.star-controls {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0 1.5em;
+  padding: 1em 0;
+  border-top: 1px solid var(--rule);
+}
+.star-controls button, .star-controls select {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  background: #122044;
+  border: 1px solid #7386a7;
+  border-radius: 3px;
+  padding: .4em .65em;
+  min-height: 40px;
+}
+.star-controls button { display: grid; place-items: center; min-width: 5em; }
+.star-controls button span { grid-area: 1 / 1; }
+.star-controls button [hidden] { display: block; visibility: hidden; }
+.star-controls button:hover, .star-controls select:hover { border-color: var(--gold); }
+.star-controls input { flex: 1; min-width: 0; }
+.star-controls output { min-width: 3.8em; text-align: right; white-space: nowrap; color: var(--gold); }
+@media (max-width: 1100px) {
+  .star-demo { font-size: .82rem; }
+  .star-row, .star-axis { grid-template-columns: 5em minmax(0, 1fr); gap: .75em; }
+  .star-row, .star-axis, .star-controls { margin: 0 1em; }
+  .star-controls { gap: .6em; flex-wrap: wrap; }
+  .star-controls input { flex-basis: 100%; order: -1; }
+  .star-controls output { margin-left: auto; }
+}
 .vehicle-drawing { margin: var(--space) 0 0; }
 .vehicle-drawing p + p { margin-top: 1em; }
 .vehicle-drawing table {
@@ -661,6 +728,9 @@ dialog:has(.stage img) .viewer-bar { flex-grow: 1; align-items: start; }
 .stage { display: grid; grid-template-rows: minmax(0, 1fr); margin-top: auto; overflow: hidden; }
 .stage img, .stage video { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0; }
 dialog:has(.next:not([hidden])) .stage img { cursor: pointer; }
+@media (min-width: 1440px) {
+  .masthead { width: fit-content; min-width: min(90%, 1300px); max-width: calc(100% - 48px); }
+}
 @media (max-width: 1439px) {
   nav { order: 1; width: 100%; justify-content: space-between; }
 }
