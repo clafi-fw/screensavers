@@ -594,6 +594,7 @@ dialog:has(.next:not([hidden])) .stage img { cursor: pointer; }
   .archive img { aspect-ratio: auto; }
   .artwork figure { min-width: 40%; }
   .lineup:not(.people) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lineup.exhibits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .cover { display: flex; flex-direction: column; min-height: 0; background: var(--night); }
