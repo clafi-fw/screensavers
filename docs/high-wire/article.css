@@ -122,6 +122,12 @@ article p:last-child { margin-bottom: 0; }
 }
 .counts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .counts div:not(:nth-child(4n + 1)) { border-left: 1px solid var(--rule); padding-left: min(2.25vw, 2rem); }
+.counts summary { width: fit-content; min-height: 24px; cursor: pointer; }
+.counts summary:focus-visible { outline: 2px solid var(--focus); }
+.counts table { margin-top: .5em; border-collapse: collapse; width: min(100%, 14em); }
+.counts tr { border-top: 1px solid var(--rule); }
+.counts th { text-align: left; font-weight: inherit; padding: .25em 0; }
+.counts td { text-align: right; padding-left: .5em; font-variant-numeric: tabular-nums; }
 dt { font-size: .93rem; line-height: 1.25; color: var(--lead); hyphens: auto; overflow-wrap: anywhere; }
 dd {
   display: flex;
