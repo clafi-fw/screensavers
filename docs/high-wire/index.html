@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=0e9867b66b">
+  <link rel="stylesheet" href="article.css?v=9cdc85a422">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=861e8b422e" defer></script>
+  <script src="translations.js?v=819aaadd93" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=1fc2335045" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -26,6 +26,7 @@
         <a data-i18n="wire.people" href="#people">People</a>
         <a data-i18n="wire.traffic" href="#traffic">Traffic control</a>
         <a data-i18n="wire.vehicles" href="#vehicles">Vehicles</a>
+        <a data-i18n="wire.moon.nav" href="#moon">Moon</a>
         <a data-i18n="wire.museum" href="#museum">Museum</a>
         <a data-i18n="wire.artwork" href="#artwork">Artwork</a>
       </nav>
@@ -1035,6 +1036,65 @@
             <video data-i18n-label="wire.train.clip.alt" src="train-shadow.mp4" poster="images/train-shadow.webp" width="1440" height="1080" preload="none" controls muted playsinline aria-label="Three carriages pass in front of glowing shop windows. Lights race by in both directions as the train’s shadow slides across the avenue."></video>
             <figcaption data-i18n="wire.train.clip.caption">Watch the empty lanes on the right. Two slivers of light trace the gaps between the three carriages.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section id="moon">
+        <p data-i18n="wire.sky" class="kicker">Night sky</p>
+        <h2 data-i18n="wire.moon.title">How we paint the Moon</h2>
+        <div class="spread">
+          <div class="copy">
+            <p data-i18n="wire.moon.map">We placed 21 ellipses by hand to mark out the dark seas on the face of the Moon. The trick was to get rid of the ellipses and keep the seas.</p>
+            <p data-i18n="wire.moon.pixels">High Wire works out the color of each pixel in one pass. We’ve split the calculation into eight pictures. See that little oval on the right? Try to find it again in the last picture.</p>
+          </div>
+          <div data-i18n-label="wire.moon.title" class="sequence" data-gallery data-steps role="group" aria-label="How we paint the Moon">
+            <figure data-i18n-choice="wire.moon.ellipses" data-choice="21 ellipses">
+              <a href="images/moon-ellipses.webp"><img data-i18n-alt="wire.moon.ellipses.alt" src="images/moon-ellipses-thumb.webp" width="960" height="720" loading="lazy" alt="Overlapping ellipses on a pale disk, with one small oval on its own near the right edge."></a>
+              <figcaption data-i18n="wire.moon.ellipses.caption">North is up. The long, narrow ellipse at the top marks the Sea of Cold. The little one on the right is the Sea of Crises.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.moon.seas" data-choice="The lunar seas">
+              <a href="images/moon-seas.webp"><img data-i18n-alt="wire.moon.seas.alt" src="images/moon-seas-thumb.webp" width="960" height="720" loading="lazy" alt="The outlines disappear, leaving a broad dark patch on the left and smaller patches on the right."></a>
+              <figcaption data-i18n="wire.moon.seas.caption">Where two ellipses overlap, we paint the ground only once. Several ellipses on the left merge into the Ocean of Storms.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.moon.coasts" data-choice="Coastlines">
+              <a href="images/moon-coasts.webp"><img data-i18n-alt="wire.moon.coasts.alt" src="images/moon-coasts-thumb.webp" width="960" height="720" loading="lazy" alt="The smooth edges of the dark patches break into bays and inlets."></a>
+              <figcaption data-i18n="wire.moon.coasts.caption">Before we test whether a point lies inside an ellipse, we shift it a little. We use a pattern called noise to give nearby points similar nudges. That’s how we get a winding coastline.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.moon.terrain" data-choice="Terrain">
+              <a href="images/moon-terrain.webp"><img data-i18n-alt="wire.moon.terrain.alt" src="images/moon-terrain-thumb.webp" width="960" height="720" loading="lazy" alt="Fine grain covers the pale highlands and the smoother, darker plains."></a>
+              <figcaption data-i18n="wire.moon.terrain.caption">We reuse the noise that shaped the coastlines to shade the ground. We mix four scales of detail, from broad ridges down to fine grain.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.moon.craters" data-choice="Craters">
+              <a href="images/moon-craters.webp"><img data-i18n-alt="wire.moon.craters.alt" src="images/moon-craters-thumb.webp" width="960" height="720" loading="lazy" alt="Small pits with pale rims look round near the center and oval near the edge."></a>
+              <figcaption data-i18n="wire.moon.craters.caption">We scatter craters at three scales. Light catches one side of the rim and the opposite side of the floor. We wrap the pattern around a sphere so the craters narrow toward the edge.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.moon.rays" data-choice="Bright rays">
+              <a href="images/moon-rays.webp"><img data-i18n-alt="wire.moon.rays.alt" src="images/moon-rays-thumb.webp" width="960" height="720" loading="lazy" alt="Pale streaks fan out from Tycho near the bottom and Copernicus left of center."></a>
+              <figcaption data-i18n="wire.moon.rays.caption">We placed Tycho, Copernicus, Kepler and Aristarchus by hand. Their rays follow the curve of the Moon. The longest rays belong to Tycho.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.moon.light" data-choice="Light and shade">
+              <a href="images/moon-light.webp"><img data-i18n-alt="wire.moon.light.alt" src="images/moon-light-thumb.webp" width="960" height="720" loading="lazy" alt="The upper left stays bright while a narrow shadow appears along the right edge."></a>
+              <figcaption data-i18n="wire.moon.light.caption">We light the Moon from the upper left. We use the surrounding terrain to set the exposure so a crater keeps its bright rim and dark floor.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.moon.halo" data-choice="The finished Moon">
+              <a href="images/moon-halo.webp"><img data-i18n-alt="wire.moon.halo.alt" src="images/moon-halo-thumb.webp" width="960" height="720" loading="lazy" alt="The Moon tilts to the right, with a pale blue halo behind it."></a>
+              <figcaption data-i18n="wire.moon.halo.caption">We turn the Moon 22°, bringing the Sea of Crises to three o’clock. We save the sky and both halos at half resolution and the Moon at full resolution to keep its edge sharp.</figcaption>
+            </figure>
+          </div>
+          <div class="copy">
+            <h3 data-i18n="wire.moon.reflection">The Moon in the glass</h3>
+            <p data-i18n="wire.moon.baking">We draw a second sky in advance for the car windows. The same code paints a tiny Moon in it, craters and all. Cars in the two innermost lanes catch its reflection just as they reach the crossing.</p>
+            <div data-i18n-label="wire.moon.reflection" class="sequence" data-gallery role="group" aria-label="The Moon in the glass">
+              <figure data-i18n-choice="wire.moon.cars" data-choice="At the crossing">
+                <a href="images/moon-cars.webp"><img data-i18n-alt="wire.moon.cars.alt" src="images/moon-cars.webp" width="1920" height="1080" loading="lazy" alt="Two cars pass on the stripes. The Moon appears in the left car’s windshield and the right car’s rear window."></a>
+                <figcaption data-i18n="wire.moon.cars.caption">For an instant we get two Moons, one in the windshield on the left and one in the rear window on the right.</figcaption>
+              </figure>
+              <figure data-i18n-choice="wire.moon.glass" data-choice="Rear window">
+                <a href="images/moon-glass.webp"><img data-i18n-alt="wire.moon.glass.alt" src="images/moon-glass.webp" width="1600" height="900" loading="lazy" alt="An oval Moon beside the red brake light, with dark patches still visible on its surface."></a>
+                <figcaption data-i18n="wire.moon.glass.caption">The curve of the glass stretches the Moon into an oval. Even here you can still make out the seas.</figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 

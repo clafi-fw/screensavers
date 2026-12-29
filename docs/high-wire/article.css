@@ -27,7 +27,7 @@ figcaption { display: block; line-height: 1.45; }
 .masthead { padding: 20px 0; border: 0; }
 .article-tools { display: flex; align-items: center; gap: 1.25rem; font-size: .94rem; }
 .article-tools select { color-scheme: dark; background: var(--night); }
-.masthead nav { gap: .6rem 1.2rem; }
+.masthead nav { gap: .6rem .95rem; }
 .get, .play {
   display: inline-flex;
   align-items: center;
@@ -465,7 +465,11 @@ dd {
   .level-units { transform: translateY(-.8em); }
   .sidewalk span { width: 4px; box-shadow: none; }
 }
-.reflection { margin-top: 1.7em; }
+.reflection, #moon .spread { margin-top: 1.7em; }
+#moon [data-steps] figure img { aspect-ratio: 4 / 3; }
+@media (min-width: 821px) {
+  #moon [data-steps] { grid-area: 1 / 2 / span 2; }
+}
 .glass { grid-template-columns: 3fr 8fr; }
 .vehicle-drawing { margin: var(--space) 0 0; }
 .vehicle-drawing p + p { margin-top: 1em; }
