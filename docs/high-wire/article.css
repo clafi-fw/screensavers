@@ -170,6 +170,12 @@ dd {
 .columns { margin: 1.3em 0 1.8em; grid-template-columns: repeat(2, 1fr); align-items: start; }
 .columns p { margin-bottom: 0; }
 .collection-block p { max-width: 78ch; margin-bottom: 1.5em; }
+.order-note { margin-top: 2em; }
+.order-note a { max-width: 515px; }
+.order-note figcaption { margin: 0; color: inherit; font: inherit; }
+.order-note h4 { margin-top: 0; }
+.order-note p { margin: 0; }
+.order-note p + p { margin-top: .75em; }
 .signal-cycle {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(19rem, 1fr);

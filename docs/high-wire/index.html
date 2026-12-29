@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=56ee7adcf0">
+  <link rel="stylesheet" href="article.css?v=0e9867b66b">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=e8bf191bf6" defer></script>
+  <script src="translations.js?v=861e8b422e" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=1fc2335045" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -520,10 +520,10 @@
           </div>
         </div>
 
-        <div class="collection-block" id="z-order">
+        <div class="collection-block" id="z-order" data-gallery>
           <h3 data-i18n="wire.order.title">What appears in front?</h3>
           <p data-i18n="wire.order.intro">Where two objects overlap, the one High Wire draws last appears in front. A vehicle’s distance from the camera determines its place in this drawing order, or Z-order.</p>
-          <div class="views" data-gallery>
+          <div class="views">
             <figure>
               <a href="images/bus-gantry.webp">
                 <img data-i18n-alt="wire.order.gantry.alt" src="images/bus-gantry-thumb.webp" width="1280" height="720" loading="lazy" alt="A green traffic light hangs in front of the lower windscreen of an approaching double-decker.">
@@ -539,6 +539,15 @@
               <figcaption data-i18n="wire.order.lamp.caption">Four seconds later, the same bus passes the ice cream shop. High Wire draws the streetlamp first, so the bus hides the base of the pole.</figcaption>
             </figure>
           </div>
+          <figure class="spread order-note">
+            <a href="images/bus-lamppost.webp"><img data-i18n-alt="wire.order.glitch.alt" src="images/bus-lamppost-detail.png" width="515" height="367" loading="lazy" alt="The foot of a streetlamp overlaps the green bus roof just below the horizontal beam."></a>
+            <figcaption>
+              <h4 data-i18n="wire.order.glitch.title">The glitch we kept</h4>
+              <p class="description" data-i18n="wire.order.glitch.detail">Half a second after the first shot, the bus has passed the streetlamp. The roof should hide the base of the pole. Yet just below the top rail of the gantry, the pole seems to stand on the roof.</p>
+              <p data-i18n="wire.order.glitch.decision">On the far side of the crossing, High Wire draws all the vehicles first, then the streetlamps. We left it that way. Fixing those few pixels would complicate the code, and who would ever notice?</p>
+              <p data-i18n="wire.order.glitch.discovery">We watched and tested High Wire day after day for months. We first spotted the glitch by accident, while choosing the pictures for this very section on Z-order.</p>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="spread" id="detail">
