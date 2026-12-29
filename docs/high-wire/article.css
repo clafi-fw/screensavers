@@ -130,9 +130,13 @@ dd { font: 500 clamp(2rem, 4.9vw, 4.5rem)/1 Georgia, serif; font-variant-numeric
   align-items: center;
 }
 .spread, .collection-block { margin-top: var(--space); }
-.crossing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.crossing, .storefronts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .crossing .sequence { width: min(100%, clamp(20rem, 65svh, 30rem)); justify-self: center; }
 .crossing figure a { max-width: 65svh; margin-inline: auto; }
+.storefronts .play { display: grid; place-items: center; }
+.storefronts .play > * { grid-area: 1 / 1; }
+.storefronts .play svg { width: clamp(32px, 10%, 52px); }
+.storefronts .play:hover svg { color: white; }
 .reverse { grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); }
 .reverse .copy { order: 1; }
 .columns { margin: 1.3em 0 1.8em; grid-template-columns: repeat(2, 1fr); align-items: start; }
