@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=9cdc85a422">
+  <link rel="stylesheet" href="article.css?v=97da745171">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=819aaadd93" defer></script>
+  <script src="translations.js?v=06e5374be0" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=1fc2335045" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -540,13 +540,37 @@
               <figcaption data-i18n="wire.order.lamp.caption">Four seconds later, the same bus passes the ice cream shop. High Wire draws the streetlamp first, so the bus hides the base of the pole.</figcaption>
             </figure>
           </div>
-          <figure class="spread order-note">
-            <a href="images/bus-lamppost.webp"><img data-i18n-alt="wire.order.glitch.alt" src="images/bus-lamppost-detail.png" width="515" height="367" loading="lazy" alt="The foot of a streetlamp overlaps the green bus roof just below the horizontal beam."></a>
+          <h4 class="order-heading" data-i18n="wire.order.glitch.title">The glitch we kept</h4>
+          <p data-i18n="wire.order.glitch.discovery">We watched and tested High Wire day after day for months. We first spotted the glitch by accident, while choosing the pictures for this very section on Z-order.</p>
+          <div class="views order-comparison">
+            <figure>
+              <a href="images/bus-lamppost.webp">
+                <img data-i18n-alt="wire.order.glitch.alt" src="images/bus-lamppost-detail.png" width="515" height="367" loading="lazy" alt="The foot of a streetlamp overlaps the green bus roof just below the horizontal beam.">
+                <span data-i18n="wire.order.glitch.close">A streetlamp on the roof</span>
+              </a>
+              <figcaption>
+                <p class="description" data-i18n="wire.order.glitch.detail">Half a second after the first shot, the bus has passed the streetlamp. The roof should hide the base of the pole. Yet just below the top rail of the gantry, the pole seems to stand on the roof.</p>
+                <p data-i18n="wire.order.glitch.cause">On the far side of the crossing, High Wire draws all the vehicles first, then the streetlamps.</p>
+              </figcaption>
+            </figure>
+            <figure>
+              <a href="images/bus-avenue.webp">
+                <span class="order-location"><img data-i18n-alt="wire.order.glitch.wide.alt" src="images/bus-avenue-thumb.webp" width="1280" height="720" loading="lazy" alt="The whole avenue, with the green bus just above the left traffic light on the gantry."></span>
+                <span data-i18n="wire.order.glitch.wide">The same instant at 1920 × 1080</span>
+              </a>
+              <figcaption>
+                <p class="description" data-i18n="wire.order.glitch.scale">For the close-ups, High Wire redraws this bit of street at a much larger scale. In the full view, most of the base is hidden by the top rail. Only four pixels of the pole cover the roof in this frame, five at most as the bus passes.</p>
+                <p data-i18n="wire.order.glitch.decision">We left it that way. Fixing those few pixels would complicate the code, and who would ever notice?</p>
+              </figcaption>
+            </figure>
+          </div>
+          <figure class="spread reverse order-note" data-i18n-choice="wire.order.glitch.blue" data-choice="The blue bus’s 25 seconds of fame">
+            <a href="images/bus-blue.webp"><img data-i18n-alt="wire.order.glitch.blue.alt" src="images/bus-blue-thumb.webp" width="1280" height="720" loading="lazy" alt="A blue double-decker waits at a red light. Just below the top rail, the foot of the pole barely touches the left edge of the roof."></a>
             <figcaption>
-              <h4 data-i18n="wire.order.glitch.title">The glitch we kept</h4>
-              <p class="description" data-i18n="wire.order.glitch.detail">Half a second after the first shot, the bus has passed the streetlamp. The roof should hide the base of the pole. Yet just below the top rail of the gantry, the pole seems to stand on the roof.</p>
-              <p data-i18n="wire.order.glitch.decision">On the far side of the crossing, High Wire draws all the vehicles first, then the streetlamps. We left it that way. Fixing those few pixels would complicate the code, and who would ever notice?</p>
-              <p data-i18n="wire.order.glitch.discovery">We watched and tested High Wire day after day for months. We first spotted the glitch by accident, while choosing the pictures for this very section on Z-order.</p>
+              <h4 data-i18n="wire.order.glitch.blue">The blue bus’s 25 seconds of fame</h4>
+              <p data-i18n="wire.order.glitch.frequency">Once we knew where to look, we checked an hour of traffic. Only double-deckers were tall enough, and even they missed the lamp if they drove a little farther from the curb.</p>
+              <p data-i18n="wire.order.glitch.total">Of the 51 that passed, 36 took the lamp for a ride. That’s once every 100 seconds on average. In all, the lamp spent just over a minute on bus roofs.</p>
+              <p class="description" data-i18n="wire.order.glitch.duration">The green bus gave the lamp a typical 1.1-second ride. This blue bus stopped at a red light just as the edge of its roof slipped under the base of the pole. It got 25 seconds all to itself.</p>
             </figcaption>
           </figure>
         </div>

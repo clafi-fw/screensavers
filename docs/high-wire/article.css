@@ -170,12 +170,26 @@ dd {
 .columns { margin: 1.3em 0 1.8em; grid-template-columns: repeat(2, 1fr); align-items: start; }
 .columns p { margin-bottom: 0; }
 .collection-block p { max-width: 78ch; margin-bottom: 1.5em; }
-.order-note { margin-top: 2em; }
-.order-note a { max-width: 515px; }
+.order-heading, .order-note { margin-top: 2em; }
+/* Match the heights of the 515 × 367 detail and the 16:9 view. */
+.order-comparison { grid-template-columns: minmax(0, .79fr) minmax(0, 1fr); }
+.order-location { position: relative; display: block; }
+.order-location::after {
+  content: "";
+  position: absolute;
+  left: 38.2%;
+  top: 66.4%;
+  transform: translate(-50%, -50%);
+  width: max(20px, 4%);
+  aspect-ratio: 1;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 3px var(--night);
+}
 .order-note figcaption { margin: 0; color: inherit; font: inherit; }
 .order-note h4 { margin-top: 0; }
-.order-note p { margin: 0; }
-.order-note p + p { margin-top: .75em; }
+#z-order figcaption p { margin: 0; }
+#z-order figcaption p + p { margin-top: .75em; }
 .signal-cycle {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(19rem, 1fr);
@@ -658,6 +672,7 @@ dialog:has(.next:not([hidden])) .stage img { cursor: pointer; }
   .article-tools { width: 100%; justify-content: space-between; gap: .5em; }
   .masthead nav { justify-content: flex-start; gap: .25em 1em; font-size: .9rem; }
   nav a { padding-block: .25em; }
+  .order-comparison { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .get, .article-tools { font-size: .86rem; }
