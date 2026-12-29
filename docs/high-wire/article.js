@@ -157,29 +157,12 @@
   const caption = viewer.querySelector(".caption");
   const position = viewer.querySelector(".position");
   const viewerSlider = viewer.querySelector(".step-slider");
-  const zoom = viewer.querySelector(".zoom");
   const previous = viewer.querySelector(".previous");
   const next = viewer.querySelector(".next");
   const pictures = new Map();
   let items = [];
   let index;
   let pending;
-
-  function setZoom(enlarged, x = .5, y = .5) {
-    zoom.setAttribute("aria-pressed", enlarged);
-    stage.classList.toggle("enlarged", enlarged);
-    const image = stage.querySelector("img");
-    if (!image)
-      return;
-    if (!enlarged) {
-      image.style.removeProperty("width");
-      return;
-    }
-    const ratio = image.naturalWidth / image.naturalHeight;
-    image.style.width = 2 * Math.min(stage.clientWidth, stage.clientHeight * ratio) + "px";
-    stage.scrollLeft = image.clientWidth * x - stage.clientWidth / 2;
-    stage.scrollTop = image.clientHeight * y - stage.clientHeight / 2;
-  }
 
   function stepImage(delta) {
     const from = pending?.index ?? index;
@@ -243,21 +226,16 @@
         return;
     }
     pending = null;
-    if (viewer.open && i === index) {
-      // Replacing a preview with full detail must preserve zoom and scroll positions.
-      image.style.width = stage.firstElementChild.style.width;
+    if (viewer.open && i === index)
       stage.replaceChildren(image);
-    } else {
+    else
       displayImage(i, image);
-    }
     preloadNeighbors();
   }
 
   function displayImage(i, image) {
     index = i;
     stage.replaceChildren(image);
-    setZoom(false);
-    zoom.hidden = false;
     position.textContent = (index + 1) + " / " + items.length;
     const current = caption.children[index];
     if (!viewerSlider.hidden) {
@@ -268,21 +246,6 @@
     for (const text of caption.children)
       text.hidden = text !== current;
     current.scrollTop = 0;
-  }
-
-  function toggleZoom(event) {
-    const image = stage.querySelector("img");
-    if (!image?.naturalWidth)
-      return;
-    if (stage.classList.contains("enlarged"))
-      return setZoom(false);
-    if (event.target !== image) {
-      const { zoomX = .5, zoomY = .5 } = items[index].dataset;
-      return setZoom(true, Number(zoomX), Number(zoomY));
-    }
-    const scale = Math.min(image.width / image.naturalWidth, image.height / image.naturalHeight);
-    setZoom(true, .5 + (event.offsetX - image.width / 2) / (image.naturalWidth * scale),
-      .5 + (event.offsetY - image.height / 2) / (image.naturalHeight * scale));
   }
 
   function openViewer() {
@@ -328,7 +291,7 @@
     movie.setAttribute("aria-label", link.dataset.videoTitle);
     items = [];
     stage.replaceChildren(movie);
-    viewerSlider.hidden = previous.hidden = next.hidden = zoom.hidden = true;
+    viewerSlider.hidden = previous.hidden = next.hidden = true;
     position.textContent = link.dataset.videoTitle;
     caption.textContent = "";
     openViewer();
@@ -344,8 +307,10 @@
     link.addEventListener("click", playVideo);
   }
 
-  zoom.addEventListener("click", toggleZoom);
-  stage.addEventListener("click", toggleZoom);
+  stage.addEventListener("click", () => {
+    if (items.length > 1)
+      stepImage(1);
+  });
   previous.addEventListener("click", () => stepImage(-1));
   next.addEventListener("click", () => stepImage(1));
   // Scrub with loaded images and fetch full detail only for the chosen picture.
@@ -362,7 +327,7 @@
   });
   viewerSlider.addEventListener("change", () => showImage(viewerSlider.valueAsNumber - 1));
   viewer.addEventListener("keydown", event => {
-    if (event.target === viewerSlider || items.length < 2 || stage.classList.contains("enlarged"))
+    if (event.target === viewerSlider || items.length < 2)
       return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
@@ -389,7 +354,6 @@
     pictures.clear();
     stage.querySelector("video")?.pause();
     stage.replaceChildren();
-    setZoom(false);
     items = [];
   });
 })();
