@@ -71,6 +71,104 @@
     select(panels.find(panel => panel.hasAttribute("data-initial")) ?? panels[0]);
   }
 
+  function onVideoFrame(movie, display) {
+    if (movie.requestVideoFrameCallback) {
+      function update(now, frame) {
+        display(frame.mediaTime);
+        movie.requestVideoFrameCallback(update);
+      }
+      movie.requestVideoFrameCallback(update);
+    } else {
+      movie.addEventListener("timeupdate", () => display(movie.currentTime));
+    }
+  }
+
+  function setupCar() {
+    const demo = document.getElementById("car-painter");
+    const stage = demo.querySelector(".choices input");
+    const movie = demo.querySelector("video");
+    const controls = demo.querySelector(".car-controls");
+    const button = controls.querySelector("button");
+    const [play, pause] = button.children;
+    const frame = controls.querySelector("input");
+    const speed = controls.querySelector("select");
+    const error = demo.querySelector('[role="alert"]');
+    const frames = Number(frame.max) + 1;
+
+    // Each frame holds all six stages in a 3 × 2 grid. Changing layers never seeks.
+    function showLayer() {
+      const index = stage.valueAsNumber - 1;
+      movie.style.left = -100 * (index % 3) + "%";
+      movie.style.top = -100 * Math.floor(index / 3) + "%";
+    }
+    stage.addEventListener("input", showLayer);
+    showLayer();
+
+    function setSpeed() {
+      movie.defaultPlaybackRate = movie.playbackRate = Number(speed.value);
+    }
+    speed.addEventListener("change", setSpeed);
+    setSpeed();
+
+    async function seek() {
+      movie.pause();
+      if (movie.readyState < HTMLMediaElement.HAVE_METADATA) {
+        movie.addEventListener("loadedmetadata", seek, { once: true });
+        movie.preload = "auto";
+        return;
+      }
+      // Some static servers ignore byte ranges. A local copy lets the browser seek.
+      if ((!movie.seekable.length || !movie.seekable.end(0)) && /^https?:/.test(movie.src)) {
+        if (button.disabled) return;
+        button.disabled = true;
+        try {
+          const response = await fetch(movie.src);
+          if (!response.ok) throw new Error(response.statusText);
+          const clip = URL.createObjectURL(await response.blob());
+          movie.addEventListener("loadedmetadata", seek, { once: true });
+          movie.src = clip;
+        } catch {
+          error.hidden = false;
+        } finally {
+          button.disabled = false;
+        }
+        return;
+      }
+      // Seek to the middle of the selected frame, clear of rounding at its edges.
+      movie.currentTime = (frame.valueAsNumber + .5) / frames * movie.duration;
+    }
+    frame.addEventListener("input", seek);
+
+    onVideoFrame(movie, seconds => {
+      if (!movie.paused) frame.value = Math.floor(seconds / movie.duration * frames + .001);
+    });
+    movie.addEventListener("error", () => error.hidden = false);
+    movie.addEventListener("ended", () => frame.value = frame.max);
+    function updateButton() {
+      play.hidden = !movie.paused;
+      pause.hidden = movie.paused;
+    }
+    movie.addEventListener("play", updateButton);
+    movie.addEventListener("pause", updateButton);
+    button.addEventListener("click", () => {
+      if (movie.paused) {
+        error.hidden = true;
+        movie.play().catch(reason => {
+          if (reason.name !== "AbortError") error.hidden = false;
+        });
+      } else {
+        movie.pause();
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) movie.pause();
+    });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) movie.pause();
+    }).observe(movie.parentElement);
+  }
+  setupCar();
+
   // Match High Wire's single-precision angle before taking the sine in double precision.
   function random(seed, shift) {
     const f = Math.fround;
@@ -326,15 +424,7 @@
     }));
     display(0);
     map.hidden = false;
-    if (movie.requestVideoFrameCallback) {
-      function update(now, frame) {
-        display(frame.mediaTime);
-        movie.requestVideoFrameCallback(update);
-      }
-      movie.requestVideoFrameCallback(update);
-    } else {
-      movie.addEventListener("timeupdate", () => display(movie.currentTime));
-    }
+    onVideoFrame(movie, display);
   }
 
   if (typeof highWireTraffic !== "undefined")
@@ -363,7 +453,7 @@
       entries.push({ group, link, target: section });
       if (section === document.body)
         continue;
-      const headings = section.querySelectorAll("h3");
+      const headings = section.querySelectorAll("h2[id], h3");
       if (!headings.length)
         continue;
 
@@ -394,7 +484,7 @@
 
     let active;
     let width = innerWidth;
-    let atAnchor = false;
+    let anchor;
     function revealCurrent() {
       if (!wide.matches && !drawer.open)
         return;
@@ -406,15 +496,18 @@
     }
 
     function track() {
-      // Reflow can move a linked heading by several screens when the sidebar docks.
-      if (width !== innerWidth && atAnchor && active.link.hash === location.hash)
-        active.target.scrollIntoView();
+      // The first topic can be active while the URL still points to its chapter.
+      if (width !== innerWidth && anchor?.link.hash === location.hash)
+        anchor.target.scrollIntoView();
       width = innerWidth;
+      anchor = undefined;
       const line = Math.max(100, Math.min(innerHeight * .2, 160));
       let next = entries[0];
       let top = -Infinity;
       for (const entry of entries) {
         const y = entry.target.getBoundingClientRect().top;
+        if (y >= -1 && y <= line && entry.link.hash === location.hash)
+          anchor = entry;
         // Two articles can sit side by side. Honor the link the reader followed.
         if (y <= line && (y > top || (y === top && location.hash === entry.link.hash))) {
           next = entry;
@@ -423,7 +516,6 @@
       }
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
         next = entries.at(-1);
-      atAnchor = next.link.hash === location.hash && top >= -1;
       if (next === active)
         return;
       active?.link.removeAttribute("aria-current");

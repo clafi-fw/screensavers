@@ -9,11 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=d0b33e2a59">
+  <link rel="stylesheet" href="article.css?v=a5cb970567">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=db2a5da8e8" defer></script>
+  <script src="translations.js?v=0d51e43a7c" defer></script>
   <script src="traffic.js?v=36ae1c6338" defer></script>
-  <script src="article.js?v=5cfbb6204a" defer></script>
+  <script src="article.js?v=ea7cbeac2b" defer></script>
   <script src="pedestrians.js?v=ab68019bed" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
@@ -191,7 +191,7 @@
     <article class="wrap">
       <section id="avenue">
         <p data-i18n="wire.how" class="kicker">How it works</p>
-        <h2 data-i18n="wire.counts.title">The avenue in numbers</h2>
+        <h2 id="avenue-in-numbers" data-i18n="wire.counts.title">The avenue in numbers</h2>
         <p data-i18n="wire.counts.intro" class="intro-text">We recorded the lowest and highest pedestrian and vehicle counts over one 60‑second signal cycle. The totals include pedestrians on the side street and vehicles in the tunnel.</p>
         <dl class="counts">
           <div>
@@ -763,7 +763,7 @@
 
       <section id="people">
         <p data-i18n="wire.people" class="kicker">People</p>
-        <h2 data-i18n="wire.crowd.title">When two crowds meet</h2>
+        <h2 id="two-crowds" data-i18n="wire.crowd.title">When two crowds meet</h2>
         <div class="columns">
           <p data-i18n="wire.crowd.avoid">Each walker looks about half a second ahead. If two people are heading for the same spot, they both step aside. When they meet head-on, they follow the same rule for choosing a side. That keeps them from repeatedly dodging into each other’s path.</p>
           <p data-i18n="wire.crowd.overtake">When overtaking someone on the sidewalk, the faster walker looks just over a second ahead and does about 85% of the sidestepping. The slower walker barely has to move over.</p>
@@ -787,7 +787,7 @@
               <div class="walk-demo night" data-outfit="hoodie">
                 <canvas width="1120" height="840" role="img" data-i18n-label="wire.walk.figure" aria-label="A pedestrian in a hoodie walks or runs over gold marks on the pavement."></canvas>
               </div>
-              <figcaption class="walk-layers" aria-live="polite">
+              <figcaption class="layer-captions" aria-live="polite">
                 <span data-i18n-choice="wire.walk.legs" data-choice="Legs and shoes" data-i18n="wire.walk.legs.caption">We draw a line from hip to heel and a short stroke for the shoe. As the foot lifts, we split the leg into two lines and push the knee forward.</span>
                 <span data-i18n-choice="wire.walk.far" data-choice="The far arm" data-i18n="wire.walk.far.caption">Two strokes meet at the elbow. A small circle gives us a hand. In a moment the body will hide part of this arm.</span>
                 <span data-i18n-choice="wire.hoodie" data-choice="Hoodie" data-i18n="wire.walk.coat.caption">A rounded rectangle makes the body. We draw the hood with one thick stroke and let the shoulders catch the light.</span>
@@ -800,7 +800,7 @@
         </div>
 
         <div class="collection-block" id="pedestrian-secrets">
-          <h3 data-i18n="wire.build.secrets">Little secrets</h3>
+          <h3 data-i18n="wire.details">Little details</h3>
           <div class="columns">
             <figure>
               <div class="walk-demo night" data-outfit="overcoat">
@@ -888,18 +888,28 @@
           <div class="copy">
             <h3 data-i18n="wire.crew.title">The road crew</h3>
             <p data-i18n="wire.crew.drill">Three more people work in the side street. The drill tip stays in the crack while the operator leans into the handles. Dust rises with each burst.</p>
-            <p data-i18n="wire.crew.foremen">During some pauses the two foremen look up. They take turns going first. The second follows just over a tenth of a second later.</p>
           </div>
           <figure data-gallery>
             <a href="images/crew.webp"><img data-i18n-alt="wire.crew.altDetail" src="images/crew.webp" alt="Two foremen with folded arms flank the jackhammer operator beside a roadwork sign." loading="lazy" width="1440" height="838"></a>
             <figcaption data-i18n="wire.crew.light">The turquoise light comes from a café hidden around the corner.</figcaption>
           </figure>
         </div>
+
+        <div class="spread" id="clara">
+          <div class="copy">
+            <h3 data-i18n="wire.clara.title">Clara</h3>
+            <p data-i18n="wire.clara.story">On the third floor, one window looks down on the roadwork site while another faces a bright neon sign—though the curtains do help a little. Lying in a room lit with a bright neon red spill, Clara silently counts the jackhammer strikes, hoping the steady rhythm will finally lull her to sleep.</p>
+          </div>
+          <figure data-gallery>
+            <a href="images/side-street.webp"><img data-i18n-alt="wire.clara.alt" src="images/side-street.webp" alt="A red neon 24 hangs in front of a curtained window above the road crew." loading="lazy" width="1920" height="1080"></a>
+            <figcaption hidden data-i18n="wire.clara.title">Clara</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="traffic">
         <p data-i18n="wire.traffic" class="kicker">Traffic control</p>
-        <h2 data-i18n="wire.flow.title">We squeezed rush hour into a minute</h2>
+        <h2 id="rush-hour" data-i18n="wire.flow.title">We squeezed rush hour into a minute</h2>
         <p data-i18n="wire.flow.intro" class="intro-text">Pack the cars too close together and nobody can change lanes. Space them too far apart and nobody needs to. We had a short stretch of avenue and one minute between red lights. How could we give drivers room to overtake, let pedestrians cut corners and even let someone run a red light without a crash or a traffic jam?</p>
         <div class="signal-cycle">
           <figure>
@@ -960,9 +970,8 @@
         </div>
         <div class="columns flow-notes">
           <div id="rider-rules">
-            <h3 data-i18n="wire.flow.riderRules">The rules riders actually follow</h3>
+            <h3 data-i18n="wire.flow.riderRule">A rule riders actually follow</h3>
             <p data-i18n="wire.flow.riderSignals">Our riders will squeeze past a queue along the curb, slip between cars and even cross the double yellow line. For some strange reason, they always use their turn signals. Who would’ve thought?</p>
-            <p data-i18n="wire.flow.riderBlinks">Count the blinks. One before pulling out to pass, two before slipping back into a lane. If the gap closes during those two blinks, the rider cancels the signal and carries on between the cars.</p>
           </div>
           <div id="jumping-the-light">
             <h3 data-i18n="wire.flow.impatient">Who jumps the light?</h3>
@@ -986,9 +995,61 @@
 
       <section id="vehicles">
         <p data-i18n="wire.vehicles" class="kicker">Vehicles</p>
-        <h2 data-i18n="wire.reflection.title">How car reflections work</h2>
-        <div class="spread reflection">
+        <h2 id="hatchback" data-i18n="wire.car.title">Two dots and a hatchback</h2>
+        <div class="spread" id="car-painter">
           <div class="copy">
+            <p data-i18n="wire.car.slide">Slide a car sideways into the next lane and it looks as if it’s skidding. How do we get the nose to turn first and the tail to follow?</p>
+            <p data-i18n="wire.car.path">We draw a long, shallow S from one lane to the next. The trick is deciding which part of the car follows it. At first it’s the middle of the rear bumper. As the car turns, we slide that point forward until it reaches the front bumper.</p>
+            <p data-i18n="wire.car.distance">How far along the S have we come? We measure the distance the car has driven. If the driver slows down halfway through a lane change, the sideways motion slows down too.</p>
+            <p data-i18n="wire.car.paint">Once we know where both bumpers are, we can put a mirror anywhere we like. We just say how far along the car it goes, how far out to the side and how high above the road. We draw the whole car that way.</p>
+            <p data-i18n="wire.car.try">Press Play at any stage. Pause as the car crosses the broken line, then use the top slider to take it apart. The bottom slider lets you follow the turn frame by frame.</p>
+          </div>
+          <div class="sequence" data-steps role="group" data-i18n-label="wire.car.stages" aria-label="Painting a car in six stages">
+            <figure>
+              <div class="car-demo night">
+                <div class="car-frames" role="img" data-i18n-label="wire.car.figure" aria-label="A hatchback changes lanes. The orange dot marks the front bumper and the green dot marks the rear.">
+                  <video src="car-layers.mp4" poster="images/car-layers.webp" preload="none" muted playsinline aria-hidden="true"></video>
+                </div>
+                <div class="playback car-controls">
+                  <button type="button"><span data-i18n="wire.stars.play">Play</span><span data-i18n="wire.stars.pause" hidden>Pause</span></button>
+                  <input type="range" min="0" max="119" value="0" class="step-slider" data-i18n-label="wire.car.frame" aria-label="Frame of the lane change">
+                  <select data-i18n-label="wire.stars.speed" aria-label="Playback speed">
+                    <option value="0.25">¼×</option><option value="0.5" selected>½×</option><option value="1">1×</option>
+                  </select>
+                </div>
+                <p hidden role="alert" data-i18n="wire.viewer.error">The video could not be played.</p>
+              </div>
+              <figcaption class="layer-captions" aria-live="polite">
+                <span data-i18n-choice="wire.car.points" data-choice="The bumpers" data-i18n="wire.car.points.caption">We’ve marked the front bumper in orange and the rear one in green. The white ring shows which point on the car is following the S.</span>
+                <span data-i18n-choice="wire.car.body" data-choice="Body" data-i18n="wire.car.body.caption">One mirror is already in place. We paint it first so the curve of the body hides the stem.</span>
+                <span data-i18n-choice="wire.car.roof" data-choice="Roof and hood" data-i18n="wire.car.roof.caption">Two rounded patches of paint leave a dark gap for the windshield. Even before we put the glass in, the hood catches the streetlights.</span>
+                <span data-i18n-choice="wire.car.glass" data-choice="Windows" data-i18n="wire.car.glass.caption">We cut the reflection to fit the curve of the windshield. Watch a streetlamp slip across the glass as the car passes underneath.</span>
+                <span data-i18n-choice="wire.car.wheels" data-choice="Wheels and trim" data-i18n="wire.car.wheels.caption">We dip the brush in the same dark paint for the tires and the recess behind the license plate. Now we can add the other mirror.</span>
+                <span data-i18n-choice="wire.car.lights" data-choice="Lights" data-i18n="wire.car.lights.caption">The turn signal blinks twice before the car starts to turn. Can you spot the rear signal? The car hides the bulb, but the amber glow gives it away.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="collection-block" id="car-secrets">
+          <h3 data-i18n="wire.details">Little details</h3>
+          <div class="columns">
+            <div class="sequence" role="group" data-i18n-label="wire.car.beams" aria-label="Headlights on the back of the car ahead">
+              <figure data-choice="Alone" data-i18n-choice="wire.car.alone">
+                <img src="images/car-alone.webp" width="800" height="600" loading="lazy" alt="The license plate sits in shadow between two red taillights." data-i18n-alt="wire.car.alone.alt">
+                <figcaption data-i18n="wire.car.alone.caption">Watch the shadow around the license plate when a second car pulls up behind the hatchback.</figcaption>
+              </figure>
+              <figure data-initial data-choice="Car behind" data-i18n-choice="wire.car.behind">
+                <img src="images/car-followed.webp" width="800" height="600" loading="lazy" alt="Two beams from the car behind light up the road and the back of the hatchback." data-i18n-alt="wire.car.behind.alt">
+                <figcaption data-i18n="wire.car.behind.caption">The driver behind flashes the headlights. We paint the beams on the road and two spots of light on the hatchback. As the gap widens, the spots spread out and fade.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="spread" id="car-reflections">
+          <div class="copy">
+            <h3 data-i18n="wire.reflection.title">How car reflections work</h3>
             <p data-i18n="wire.reflection.moving">As a car moves, its rear window reflects the café sign and then a row of windows.</p>
             <p><span data-i18n="wire.reflection.draw">Drawing the city again for every car would take time. Instead, High Wire draws a long picture of the reflections ahead of time. This is called</span> <em data-i18n="wire.reflection.baking">baking</em><span data-i18n="wire.reflection.strips">. The picture has three strips, one for each lane in this direction.</span></p>
             <p data-i18n="wire.reflection.bend">The streetlamps bunch together at the top of each strip, just as they do in the distance. The rows of windows bend for a different reason. The rear glass curves at the edges, so each part reflects the street at a slightly different angle. High Wire bakes that bend into the picture.</p>
@@ -1073,34 +1134,6 @@
           </div>
         </div>
 
-        <div class="columns vehicle-drawing">
-          <div id="drawing-vehicles">
-            <h3 data-i18n="wire.drawing.title">Drawing a vehicle</h3>
-            <p data-i18n="wire.drawing.paths">A path command starts an outline, adds a line or curve, or closes the outline. A drawing operation paints a shape or places an image. Several commands trace the windshield. One operation draws the reflection inside it. Each oval in a rider’s helmet takes one drawing operation and no path commands.</p>
-            <table>
-              <caption data-i18n="wire.drawing.measurement">The counts are per vehicle per frame, from front and rear views of all 14 models at full detail in the Night theme. They include drawing cached reflections but exclude the work of preparing them.</caption>
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="wire.drawing.vehicle">Vehicle</th>
-                  <th scope="col" data-i18n="wire.drawing.operations">Drawing operations</th>
-                  <th scope="col" data-i18n="wire.drawing.commands">Path commands</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row" data-i18n="wire.models.cars">Cars</th><td>29–44</td><td>175–201</td></tr>
-                <tr><th scope="row" data-i18n="wire.models.buses">Buses</th><td>31–37</td><td>233–460</td></tr>
-                <tr><th scope="row" data-i18n="wire.drawing.riders">Motorcycles with riders</th><td>48–57</td><td>24–64</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="distant-vehicles">
-            <h3 data-i18n="wire.drawing.distance">Detail at a distance</h3>
-            <p data-i18n="wire.drawing.sedan">High Wire uses a car’s width on screen to decide how much detail to draw. At 64 pixels wide, the sedan takes 31 drawing operations and 191 path commands. Of those commands, 66 define the clipping paths that keep reflections within the glass and painted panels.</p>
-            <p data-i18n="wire.drawing.fade">As the car shrinks from 54 to 26 pixels wide, its mirrors and shadow fade out. Reflections in the windows fade out between 28 and 10 pixels.</p>
-            <p data-i18n="wire.drawing.small">At 10 pixels or less, High Wire fills the windows and wheels together in one solid color. At 8 pixels wide, a car takes 13–16 drawing operations, depending on the model.</p>
-          </div>
-        </div>
-
         <div class="spread" id="rider-gap">
           <div class="copy">
             <h3 data-i18n="wire.gap.title">How riders judge a gap</h3>
@@ -1147,7 +1180,7 @@
 
       <section id="moon">
         <p data-i18n="wire.sky" class="kicker">Night sky</p>
-        <h2 data-i18n="wire.moon.title">How we paint the Moon</h2>
+        <h2 id="painting-the-moon" data-i18n="wire.moon.title">How we paint the Moon</h2>
         <div class="spread">
           <div class="copy">
             <p data-i18n="wire.moon.map">We placed 21 ellipses by hand to mark out the dark seas on the face of the Moon. The trick was to get rid of the ellipses and keep the seas.</p>
@@ -1207,7 +1240,7 @@
 
       <section id="clouds">
         <p data-i18n="wire.clouds.nav" class="kicker">Clouds</p>
-        <h2 data-i18n="wire.clouds.title">How we paint the clouds</h2>
+        <h2 id="painting-clouds" data-i18n="wire.clouds.title">How we paint the clouds</h2>
         <div class="spread">
           <div class="copy">
             <p data-i18n="wire.clouds.shape">Every cloud over the avenue starts with the same little wisp. Three Bézier curves take us over the top. A fourth brings us back underneath. We fill it with a wash of color, lighter at the top.</p>
@@ -1299,7 +1332,7 @@
 
       <section id="stars">
         <p data-i18n="wire.stars.nav" class="kicker">Stars</p>
-        <h2 data-i18n="wire.stars.title">Twinkle twinkle little star</h2>
+        <h2 id="twinkle" data-i18n="wire.stars.title">Twinkle twinkle little star</h2>
         <div class="spread">
           <div class="copy">
             <p data-i18n="wire.stars.count">We put 240 stars in the sky over the avenue. Even if you took away the rooftops, the clouds and the Moon, you’d still be about 71 stars short on average. Where did they go?</p>
@@ -1352,7 +1385,7 @@
 
       <section id="neon">
         <p data-i18n="wire.neon.nav" class="kicker">Neon signs</p>
-        <h2 data-i18n="wire.neon.title">What makes a line look like neon?</h2>
+        <h2 id="neon-glow" data-i18n="wire.neon.title">What makes a line look like neon?</h2>
         <div class="spread">
           <div class="copy">
             <p data-i18n="wire.neon.steam">Look at the curl of steam above the coffee cup. We draw it with a single Bézier curve. The capital C takes three. Even the accent over the é is a short piece of tubing.</p>
@@ -1421,7 +1454,7 @@
         </div>
 
         <div id="neon-secrets" class="collection-block">
-          <h3 data-i18n="wire.neon.secrets">Little secrets</h3>
+          <h3 data-i18n="wire.details">Little details</h3>
           <p data-i18n="wire.neon.compare">We’ve undone one little trick in the first picture of each pair. Switch to the second to see what we changed.</p>
           <div class="columns">
             <div class="sequence" data-gallery role="group" data-i18n-label="wire.neon.windows" aria-label="The windows behind the Café sign">
@@ -1468,7 +1501,7 @@
 
       <section id="buildings">
         <p data-i18n="wire.build.nav" class="kicker">Buildings</p>
-        <h2 data-i18n="wire.build.title">Painting the corner building</h2>
+        <h2 id="corner-building" data-i18n="wire.build.title">Painting the corner building</h2>
         <div class="spread">
           <div class="copy">
             <p data-i18n="wire.build.bend">The avenue bends on the way to the tunnel. How do we keep the walls straight? We put the two corners of each building on the curve and draw a straight line between them. Each building on the bend gets its own vanishing point.</p>
@@ -1525,7 +1558,7 @@
           </div>
         </div>
         <div id="building-secrets" class="collection-block">
-          <h3 data-i18n="wire.build.secrets">Little secrets</h3>
+          <h3 data-i18n="wire.details">Little details</h3>
           <div class="columns">
             <div class="sequence" data-gallery role="group" data-i18n-label="wire.build.shadow" aria-label="How a dormer hides the edge of a shadow">
               <figure data-i18n-choice="wire.build.ridge" data-choice="Bare ridge">
@@ -1563,7 +1596,7 @@
 
       <section id="museum">
         <p data-i18n="wire.museum" class="kicker">Museum</p>
-        <h2 data-i18n="wire.museum.title">Early versions of High Wire</h2>
+        <h2 id="early-versions" data-i18n="wire.museum.title">Early versions of High Wire</h2>
         <p data-i18n="wire.museum.intro" class="intro-text">The first three close-ups show the original version of High Wire. We rebuilt it and several later versions to show alongside screenshots saved during development.</p>
         <div class="archive" data-gallery>
           <figure>
@@ -1631,7 +1664,7 @@
 
       <section id="artwork">
         <p data-i18n="wire.artwork" class="kicker">Artwork</p>
-        <h2 data-i18n="wire.art.title">AI-generated illustrations</h2>
+        <h2 id="illustrations" data-i18n="wire.art.title">AI-generated illustrations</h2>
         <figure class="art-prompt">
           <figcaption data-i18n="wire.art.prompt">Prompt for the first three illustrations</figcaption>
           <blockquote data-i18n="wire.art.quote">“a busy city street at golden hour, with a graceful woman walking on a wire high above the traffic. Her silhouette is centered against a glowing sunset, creating a striking and dreamlike scene that suggests balance, courage, and ambition.”</blockquote>
