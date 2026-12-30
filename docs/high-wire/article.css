@@ -623,8 +623,7 @@ dd {
 #buildings .copy figure { margin: 1.2em 0; }
 #buildings [data-steps] { width: min(100%, 70svh); }
 #buildings [data-steps] figure img { aspect-ratio: 1; }
-/* Leave room for playback controls below the eyes on narrow screens. */
-#building-secrets video { min-height: 8rem; object-fit: contain; object-position: top; }
+#building-secrets .columns:last-child { margin-bottom: 0; }
 @media (min-width: 821px) {
   #moon [data-steps] { grid-area: 1 / 2 / span 2; }
   #buildings .spread { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
