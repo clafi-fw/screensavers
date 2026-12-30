@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
   <link rel="stylesheet" href="article.css?v=bf06412457">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=1540a5ed64" defer></script>
+  <script src="translations.js?v=89d31a2c18" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
   <script src="article.js?v=a757c1738b" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -1072,6 +1072,7 @@
           <div class="copy">
             <p data-i18n="wire.moon.map">We placed 21 ellipses by hand to mark out the dark seas on the face of the Moon. The trick was to get rid of the ellipses and keep the seas.</p>
             <p data-i18n="wire.moon.pixels">High Wire works out the color of each pixel in one pass. We’ve split the calculation into eight pictures. See that little oval on the right? Try to find it again in the last picture.</p>
+            <p><a data-i18n="wire.moon.reference" href="https://science.nasa.gov/wp-content/uploads/2024/01/moon-features.pdf">The NASA Moon map we used (PDF)</a></p>
           </div>
           <div data-i18n-label="wire.moon.title" class="sequence" data-gallery data-steps role="group" aria-label="How we paint the Moon">
             <figure data-i18n-choice="wire.moon.ellipses" data-choice="21 ellipses">
@@ -1104,7 +1105,7 @@
             </figure>
             <figure data-i18n-choice="wire.moon.halo" data-choice="The finished Moon">
               <a href="images/moon-halo.webp"><img data-i18n-alt="wire.moon.halo.alt" src="images/moon-halo-thumb.webp" width="960" height="720" loading="lazy" alt="The Moon tilts to the right, with a pale blue halo behind it."></a>
-              <figcaption data-i18n="wire.moon.halo.caption">We turn the Moon 22°, bringing the Sea of Crises to three o’clock. We save the sky and both halos at half resolution and the Moon at full resolution to keep its edge sharp.</figcaption>
+              <figcaption data-i18n="wire.moon.halo.caption">We rotate each pixel’s coordinates 22° counterclockwise before calculating its color. That gives the Moon its clockwise tilt from the first pixel. The Sea of Crises is at three o’clock. We save the sky and both halos at half resolution and the Moon at full resolution to keep its edge sharp.</figcaption>
             </figure>
           </div>
           <div class="copy">
@@ -1218,7 +1219,7 @@
 
       <section id="stars">
         <p data-i18n="wire.stars.nav" class="kicker">Stars</p>
-        <h2 data-i18n="wire.stars.title">How we make the stars twinkle</h2>
+        <h2 data-i18n="wire.stars.title">Twinkle twinkle little star</h2>
         <div class="spread">
           <div class="copy">
             <p data-i18n="wire.stars.count">We put 240 stars in the sky over the avenue. Even if you took away the rooftops, the clouds and the Moon, you’d still be about 71 stars short on average. Where did they go?</p>
@@ -1227,7 +1228,7 @@
             <p data-i18n="wire.stars.rhythm">In 40 seconds, 82 stars twinkle once, 77 twice and 81 three times. We start each star at a different point on the wave so even two neighbors with the same rhythm can take turns shining.</p>
             <p data-i18n="wire.stars.try">We’ve enlarged three stars just above the Moon. Each curve shows the length of one ray. Move the slider to 20 seconds. Only the middle star is still shining.</p>
           </div>
-          <div class="star-demo night" role="group" data-i18n-label="wire.stars.title" aria-label="How we make the stars twinkle" hidden>
+          <div class="star-demo night" role="group" data-i18n-label="wire.stars.title" aria-label="Twinkle twinkle little star" hidden>
             <canvas width="2784" height="600" role="img" data-i18n-label="wire.stars.sky" aria-label="Stars twinkle above the Moon in a clear sky."></canvas>
             <template>
               <div class="star-row">
