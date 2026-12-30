@@ -9,11 +9,12 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=99f5de83f0">
+  <link rel="stylesheet" href="article.css?v=d0b33e2a59">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=28c186761e" defer></script>
+  <script src="translations.js?v=db2a5da8e8" defer></script>
   <script src="traffic.js?v=36ae1c6338" defer></script>
-  <script src="article.js?v=c3ebec3d47" defer></script>
+  <script src="article.js?v=5cfbb6204a" defer></script>
+  <script src="pedestrians.js?v=ab68019bed" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
@@ -769,8 +770,72 @@
         </div>
         <figure>
           <video data-i18n-label="wire.crowd.alt" src="crossing.mp4" poster="images/passers.webp" width="1560" height="620" preload="none" controls muted playsinline aria-label="Two groups of pedestrians weave past one another at the crossing."></video>
-          <figcaption data-i18n="wire.crowd.caption">The two groups meet at the yellow line. A planted foot stays in place while the other swings forward.</figcaption>
+          <figcaption><span data-i18n="wire.crowd.caption">The two groups meet at the yellow line. A planted foot stays in place while the other swings forward.</span>&#8288;<a class="note-ref" role="doc-noteref" href="#walking-note" data-i18n-label="wire.glide.ref" aria-label="Footnote about walking in early versions">*</a></figcaption>
         </figure>
+
+        <div class="spread" id="pedestrians">
+          <div class="copy">
+            <h3><span data-i18n="wire.walk.title">One foot on the ground</span>&#8288;<a class="note-ref" role="doc-noteref" href="#walking-note" data-i18n-label="wire.glide.ref" aria-label="Footnote about walking in early versions">*</a></h3>
+            <p data-i18n="wire.walk.shoe">The hardest part of making someone walk is getting one shoe to stand still. Swing two legs under a moving body and the shoes slide along the pavement.</p>
+            <p data-i18n="wire.walk.plant">We remember where each foot lands. As the hips move forward, we keep drawing the leg back to that spot. If a tight turn stretches the leg too far, we lift the foot early.</p>
+            <p data-i18n="wire.walk.distance">We work out where the feet are 30 times a second and fill in the motion between those moments. The distance each person covers sets the rhythm. Stop at the curb and the legs stop too.</p>
+            <p data-i18n="wire.walk.try">You can press Play at any stage of the drawing. We’ve added gold marks to the pavement. Watch how long a shoe stays on its mark as the other foot swings past.</p>
+            <p data-i18n="wire.walk.flight">Now switch to Run. There’s a limit to how fast we can move the legs. The runner covers the extra distance in the air. Drag the lower slider to catch both feet off the ground.</p>
+          </div>
+          <div class="sequence" data-steps role="group" data-i18n-label="wire.walk.stages" aria-label="Painting a pedestrian in six stages">
+            <figure>
+              <div class="walk-demo night" data-outfit="hoodie">
+                <canvas width="1120" height="840" role="img" data-i18n-label="wire.walk.figure" aria-label="A pedestrian in a hoodie walks or runs over gold marks on the pavement."></canvas>
+              </div>
+              <figcaption class="walk-layers" aria-live="polite">
+                <span data-i18n-choice="wire.walk.legs" data-choice="Legs and shoes" data-i18n="wire.walk.legs.caption">We draw a line from hip to heel and a short stroke for the shoe. As the foot lifts, we split the leg into two lines and push the knee forward.</span>
+                <span data-i18n-choice="wire.walk.far" data-choice="The far arm" data-i18n="wire.walk.far.caption">Two strokes meet at the elbow. A small circle gives us a hand. In a moment the body will hide part of this arm.</span>
+                <span data-i18n-choice="wire.hoodie" data-choice="Hoodie" data-i18n="wire.walk.coat.caption">A rounded rectangle makes the body. We draw the hood with one thick stroke and let the shoulders catch the light.</span>
+                <span data-i18n-choice="wire.walk.pack" data-choice="Backpack" data-i18n="wire.walk.pack.caption">Two more rounded rectangles give us the backpack and its pocket. We lean the walker a little farther forward to carry it.</span>
+                <span data-i18n-choice="wire.walk.near" data-choice="The near arm" data-i18n="wire.walk.near.caption">This sleeve passes in front of the hoodie. The farther the arm swings in either direction, the higher we lift the hand.</span>
+                <span data-i18n-choice="wire.walk.head" data-choice="Head and hair" data-i18n="wire.walk.head.caption">We paint the long hair first, then the face, then a short stroke across the forehead for the fringe. The head bobs with the shoulders.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="collection-block" id="pedestrian-secrets">
+          <h3 data-i18n="wire.build.secrets">Little secrets</h3>
+          <div class="columns">
+            <figure>
+              <div class="walk-demo night" data-outfit="overcoat">
+                <canvas width="1120" height="630" role="img" data-i18n-label="wire.walk.bag.alt" aria-label="Two walkers in overcoats keep pace. The one on the right carries a shopping bag."></canvas>
+              </div>
+              <figcaption data-i18n="wire.walk.bag">How heavy is the shopping bag? We never gave it a weight. We just cut the swing of the arm carrying it by 70%. Watch the free arm swing behind the coat.</figcaption>
+            </figure>
+            <figure>
+              <div class="walk-demo night" data-outfit="puffer">
+                <canvas width="1120" height="630" role="img" data-i18n-label="wire.walk.far.alt" aria-label="The same walker up close and in the distance, enlarged to the same size."></canvas>
+              </div>
+              <figcaption data-i18n="wire.walk.detail">We’ve enlarged the distant walker on the right. The jacket has lost its seams, the arms have lost their elbows and the feet have lost their shoes. Pause with one foot in the air and compare the knees.</figcaption>
+            </figure>
+          </div>
+          <p data-i18n="wire.walk.eleven">Why do we need eleven people to model six outfits? Imagine a line of people wearing the same six outfits in the same order. Pick every third person to cross the street, as we do in High Wire. You’ll get outfit three, then six, then three again. We spread the six outfits over eleven people so all six get a turn.</p>
+        </div>
+
+        <div class="footnote" id="walking-note" role="doc-footnote" tabindex="-1">
+          <span aria-hidden="true">*</span>
+          <p><span data-i18n="wire.glide.early">In early versions people used to glide on the ground</span> <a class="play" href="gliding.mp4" data-i18n="wire.glide.video" data-i18n-video="wire.glide.title" data-video-title="Pedestrians in an early version of High Wire, at half speed">(a video)</a><span data-i18n="wire.glide.note">. To fix that my pet AI came with the great idea to keep one foot on the ground all by himself, and he's very proud of that. And I'm proud of him too, that's why i leave this text untouched.</span></p>
+        </div>
+
+        <template id="walk-controls">
+          <div class="playback walk-controls">
+            <button type="button"><span data-i18n="wire.stars.play">Play</span><span data-i18n="wire.stars.pause" hidden>Pause</span></button>
+            <select data-i18n-label="wire.walk.gait" aria-label="Gait">
+              <option value="walk" data-i18n="wire.walk.walk">Walk</option>
+              <option value="run" data-i18n="wire.walk.run">Run</option>
+            </select>
+            <input type="range" min="0" max="1000" class="step-slider" data-i18n-label="wire.walk.stride" aria-label="Position in a two-step cycle">
+            <select data-i18n-label="wire.stars.speed" aria-label="Playback speed">
+              <option value="0.25">¼×</option><option value="0.5" selected>½×</option><option value="1">1×</option>
+            </select>
+          </div>
+        </template>
 
         <div class="spread" id="skirt">
           <div class="copy">
@@ -1269,7 +1334,7 @@
               <strong data-i18n="wire.stars.period">Period</strong>
               <div aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40 <span data-i18n="wire.stars.unit">s</span></span></div>
             </div>
-            <div class="star-controls">
+            <div class="playback star-controls">
               <button type="button"><span data-i18n="wire.stars.play">Play</span><span data-i18n="wire.stars.pause" hidden>Pause</span></button>
               <select data-i18n-label="wire.stars.speed" aria-label="Playback speed">
                 <option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option>

@@ -29,7 +29,7 @@
     }
     function move(delta) {
       slider.value = (slider.valueAsNumber - 1 + delta + panels.length) % panels.length + 1;
-      show();
+      slider.dispatchEvent(new Event("input"));
     }
     slider.addEventListener("input", show);
     document.addEventListener("gallerylanguagechange", show);
@@ -383,8 +383,9 @@
         const item = document.createElement("li");
         const topic = document.createElement("a");
         topic.href = "#" + target.id;
-        topic.dataset.i18n = heading.dataset.i18n;
-        topic.textContent = heading.textContent;
+        const title = heading.querySelector("[data-i18n]") ?? heading;
+        topic.dataset.i18n = title.dataset.i18n;
+        topic.textContent = title.textContent;
         item.append(topic);
         children.append(item);
         entries.push({ group, link: topic, target });
