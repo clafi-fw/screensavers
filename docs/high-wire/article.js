@@ -68,7 +68,7 @@
       controls.append(button);
     }
     sequence.prepend(controls);
-    select(panels[0]);
+    select(panels.find(panel => panel.hasAttribute("data-initial")) ?? panels[0]);
   }
 
   // Match High Wire's single-precision angle before taking the sine in double precision.

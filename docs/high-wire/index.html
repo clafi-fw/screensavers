@@ -9,11 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=ccc7fbf916">
+  <link rel="stylesheet" href="article.css?v=5f7134830f">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=10b54a7ab5" defer></script>
+  <script src="translations.js?v=14f4f080c5" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
-  <script src="article.js?v=9a6255b4e0" defer></script>
+  <script src="article.js?v=294053d404" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
@@ -59,6 +59,7 @@
       <div><a data-i18n="wire.moon.nav" href="#moon">Moon</a></div>
       <div><a data-i18n="wire.clouds.nav" href="#clouds">Clouds</a></div>
       <div><a data-i18n="wire.stars.nav" href="#stars">Stars</a></div>
+      <div><a data-i18n="wire.neon.nav" href="#neon">Neon signs</a></div>
       <div><a data-i18n="wire.museum" href="#museum">Museum</a></div>
       <div><a data-i18n="wire.artwork" href="#artwork">Artwork</a></div>
     </div>
@@ -1280,6 +1281,122 @@
         <div class="columns">
           <p data-i18n="wire.stars.rolls">We keep five random numbers for each star. Two give us its position. The other three set its rhythm, its longest ray and its brightness. We square the last number. Halfway up the scale becomes a quarter, so we get plenty of faint stars and a few bright ones.</p>
           <p data-i18n="wire.stars.moon">Lower in the sky, the stars fade into the city lights. At the height of the Moon’s center they keep just 15% of their brightness. At the rim we check how far each star’s rays can reach. If one could touch the Moon, we leave that star out for the whole cycle.</p>
+        </div>
+      </section>
+
+      <section id="neon">
+        <p data-i18n="wire.neon.nav" class="kicker">Neon signs</p>
+        <h2 data-i18n="wire.neon.title">What makes a line look like neon?</h2>
+        <div class="spread">
+          <div class="copy">
+            <p data-i18n="wire.neon.steam">Look at the curl of steam above the coffee cup. We draw it with a single Bézier curve. The capital C takes three. Even the accent over the é is a short piece of tubing.</p>
+            <p data-i18n="wire.neon.draw">We drew the lettering by hand. We reuse the 11 designs for 39 signs around the city. On a roof, we follow the slope of the eaves and make the far end of the sign smaller. Here you can see Café straight on.</p>
+            <p data-i18n="wire.neon.try">Start with the backing and add one layer at a time. Then switch between Glass and Core. How much difference can one thin line make?</p>
+          </div>
+          <div class="sequence neon-demo" role="group" data-i18n-label="wire.neon.stages" aria-label="A steaming cup and the word Café, layer by layer">
+            <figure data-i18n-choice="wire.neon.base" data-choice="Backing">
+              <svg viewBox="-6 -56 112 48" aria-hidden="true">
+                <defs>
+                  <path id="cafe-cup" d="M3 34H22C21 18 5 18 3 34Z M22 32C31 38 30 25 20 26 M2 20Q13 18 25 20 M12 37C18 42 8 42 15 48"/>
+                  <path id="cafe-letters" d="M52 40C56 48 46 50 40 44C32 37 27 22 36 20C41 18 47 21 50 25
+                    M66 32C62 37 55 32 53 26C50 16 59 18 64 27L67 34L64 22Q63 16 70 24
+                    M70 17L75 37C79 53 88 49 82 41Q79 37 75 35 M69 31H81
+                    M83 27C92 28 98 37 91 35C84 34 79 22 86 20Q91 17 99 25 M89 40L95 46"/>
+                  <filter id="cafe-blur" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+                    <feGaussianBlur stdDeviation="1.016"/>
+                  </filter>
+                  <g id="cafe-base">
+                    <path d="M6 8V39 M49 8V39 M94 8V39 M1 19H99 M1 39H99" stroke="#45475e" stroke-width=".85"/>
+                    <g stroke="#965951" stroke-width="3.2">
+                      <use href="#cafe-cup"/>
+                      <use href="#cafe-letters"/>
+                    </g>
+                  </g>
+                  <g id="cafe-tubes">
+                    <use href="#cafe-cup" stroke="#ffb574"/>
+                    <use href="#cafe-letters" stroke="#ff8b75"/>
+                  </g>
+                  <g id="cafe-halo">
+                    <use href="#cafe-base"/>
+                    <use href="#cafe-tubes" stroke-width="2.109" opacity=".58" filter="url(#cafe-blur)"/>
+                  </g>
+                  <g id="cafe-glass">
+                    <use href="#cafe-halo"/>
+                    <use href="#cafe-tubes" stroke-width="1.9"/>
+                  </g>
+                </defs>
+                <use href="#cafe-base" transform="scale(1 -1)"/>
+              </svg>
+              <figcaption data-i18n="wire.neon.base.caption">First we put up three posts and two rails. The dark backing follows every bend of the tubes.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.neon.halo" data-choice="Halo">
+              <svg viewBox="-6 -56 112 48" aria-hidden="true">
+                <use href="#cafe-halo" transform="scale(1 -1)"/>
+              </svg>
+              <figcaption data-i18n="wire.neon.halo.caption">The glow spreads to both sides of the line. Halfway to the edge, only a quarter of its original opacity remains.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.neon.glass" data-choice="Glass">
+              <svg viewBox="-6 -56 112 48" aria-hidden="true">
+                <use href="#cafe-glass" transform="scale(1 -1)"/>
+              </svg>
+              <figcaption data-i18n="wire.neon.glass.caption">We trace the same curves in orange and coral. Now the tubes have a color of their own.</figcaption>
+            </figure>
+            <figure data-i18n-choice="wire.neon.core" data-choice="Core" data-initial>
+              <svg viewBox="-6 -56 112 48" aria-hidden="true">
+                <g transform="scale(1 -1)" stroke-width=".72">
+                  <use href="#cafe-glass"/>
+                  <use href="#cafe-cup" stroke="#ffe4c2"/>
+                  <use href="#cafe-letters" stroke="#ffdac2"/>
+                </g>
+              </svg>
+              <figcaption data-i18n="wire.neon.core.caption">We mix three parts warm white with one part tube color and run a fine line down the middle.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div id="neon-secrets" class="collection-block">
+          <h3 data-i18n="wire.neon.secrets">Little secrets</h3>
+          <p data-i18n="wire.neon.compare">We’ve undone one little trick in the first picture of each pair. Switch to the second to see what we changed.</p>
+          <div class="columns">
+            <div class="sequence" data-gallery role="group" data-i18n-label="wire.neon.windows" aria-label="The windows behind the Café sign">
+              <figure data-i18n-choice="wire.neon.bright" data-choice="Lights on">
+                <a href="images/neon-bright.webp"><img data-i18n-alt="wire.neon.bright.alt" src="images/neon-bright.webp" width="1920" height="1080" loading="lazy" alt="Three bright windows shine through the cup and the lettering."></a>
+                <figcaption data-i18n="wire.neon.bright.caption">Who filled the cup? The light comes from a window in the next building.</figcaption>
+              </figure>
+              <figure data-i18n-choice="wire.neon.cafe" data-choice="Lights dimmed">
+                <a href="images/neon-cafe.webp"><img data-i18n-alt="wire.neon.cafe.alt" src="images/neon-cafe.webp" width="1920" height="1080" loading="lazy" alt="The cup and lettering stand out against three dim windows."></a>
+                <figcaption data-i18n="wire.neon.cafe.caption">We dim just the windows that overlap the sign and leave the others alone. The coffee cup is empty again.</figcaption>
+              </figure>
+            </div>
+            <div class="sequence" data-gallery role="group" data-i18n-label="wire.neon.reflection" aria-label="The reflection of ICE CREAM across the avenue">
+              <figure data-i18n-choice="wire.neon.mirror" data-choice="In the mirror">
+                <a href="images/neon-mirror.webp"><img data-i18n-alt="wire.neon.mirror.alt" src="images/neon-mirror.webp" width="1920" height="1080" loading="lazy" alt="Reflections of mint green letters and pink scoops appear above a row of arched windows."></a>
+                <figcaption data-i18n="wire.neon.mirror.caption">We flip the sign to draw its reflection across the avenue. ICE lands in the windows. Most of CREAM lands on the wall.</figcaption>
+              </figure>
+              <figure data-i18n-choice="wire.neon.shifted" data-choice="After the shift">
+                <a href="images/neon-shifted.webp"><img data-i18n-alt="wire.neon.shifted.alt" src="images/neon-shifted.webp" width="1920" height="1080" loading="lazy" alt="The mint green lettering now shows through the arches below ICE."></a>
+                <figcaption data-i18n="wire.neon.shifted.caption">We move just the reflection of CREAM half a window bay sideways and half a story down. Look for the backward C in the dark arch on the right.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="neon-details" data-gallery>
+            <figure>
+              <a href="images/neon-cone.webp"><img data-i18n-alt="wire.neon.cone.alt" src="images/neon-cone.webp" width="1920" height="1080" loading="lazy" alt="Two pink scoops sit on a tilted orange cone beside the words ICE CREAM."></a>
+              <figcaption data-i18n="wire.neon.cone.caption">We tilt the cone 60° toward the avenue. Look closely at the scoops. Each one has 14 straight sides.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/neon-tower.webp"><img data-i18n-alt="wire.neon.tower.alt" src="images/neon-tower.webp" width="1920" height="1080" loading="lazy" alt="A curved green arrow and a pink 24 flank the distant tower."></a>
+              <figcaption data-i18n="wire.neon.tower.caption">The arrow takes aim at the tower entrance. We use the same drawing above the shops and flip it on the right side of the avenue. The 24 always reads the right way round.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/neon-pets.webp"><img data-i18n-alt="wire.neon.pets.alt" src="images/neon-pets.webp" width="1920" height="1080" loading="lazy" alt="A green paw print and the word Pets in purple on a rooftop."></a>
+              <figcaption data-i18n="wire.neon.pets.caption">Look at the four toes. We tilt the outer two a little farther than the middle pair.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/neon-paw.webp"><img data-i18n-alt="wire.neon.paw.alt" src="images/neon-paw.webp" width="1920" height="1080" loading="lazy" alt="A round sign with a green paw pad and four golden toes hangs beside a shop window."></a>
+              <figcaption data-i18n="wire.neon.paw.caption">We use the very same paw on the little shop sign, with thinner tubes and a separate color for the toes.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
