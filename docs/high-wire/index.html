@@ -9,29 +9,23 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=bf06412457">
+  <link rel="stylesheet" href="article.css?v=ccc7fbf916">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=89d31a2c18" defer></script>
+  <script src="translations.js?v=5399c4b89d" defer></script>
   <script src="traffic.js?v=c107928adb" defer></script>
-  <script src="article.js?v=a757c1738b" defer></script>
+  <script src="article.js?v=9a6255b4e0" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
   <header class="night">
     <div class="wrap masthead">
+      <button class="contents-toggle" type="button" aria-haspopup="dialog" aria-controls="contents-drawer" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M1 4h18M1 10h18M1 16h12"/>
+        </svg>
+        <span data-i18n="wire.contents">Contents</span>
+      </button>
       <a class="wordmark" href="../">ClaFi<span data-i18n="wordmark"> Screensavers</span></a>
-      <nav data-i18n-label="wire.navigation" aria-label="In this article">
-        <a data-i18n="wire.gallery" href="#gallery">Gallery</a>
-        <a data-i18n="wire.how" href="#avenue">How it works</a>
-        <a data-i18n="wire.people" href="#people">People</a>
-        <a data-i18n="wire.traffic" href="#traffic">Traffic control</a>
-        <a data-i18n="wire.vehicles" href="#vehicles">Vehicles</a>
-        <a data-i18n="wire.moon.nav" href="#moon">Moon</a>
-        <a data-i18n="wire.clouds.nav" href="#clouds">Clouds</a>
-        <a data-i18n="wire.stars.nav" href="#stars">Stars</a>
-        <a data-i18n="wire.museum" href="#museum">Museum</a>
-        <a data-i18n="wire.artwork" href="#artwork">Artwork</a>
-      </nav>
       <div class="article-tools">
         <a class="get" href="../#high-wire"><span data-i18n="wire.download">Download</span> <span aria-hidden="true">↓</span></a>
         <label class="language-picker" hidden>
@@ -50,6 +44,25 @@
       </div>
     </div>
   </header>
+  <nav id="contents" class="night" data-i18n-label="wire.navigation" aria-label="In this article">
+    <div class="contents-heading">
+      <span data-i18n="wire.contents">Contents</span>
+      <button type="button" data-i18n-label="wire.viewer.close" aria-label="Close" autofocus>×</button>
+    </div>
+    <div class="chapters">
+      <div><a href="#top">High Wire</a></div>
+      <div><a data-i18n="wire.gallery" href="#gallery">Gallery</a></div>
+      <div><a data-i18n="wire.how" href="#avenue">How it works</a></div>
+      <div><a data-i18n="wire.people" href="#people">People</a></div>
+      <div><a data-i18n="wire.traffic" href="#traffic">Traffic control</a></div>
+      <div><a data-i18n="wire.vehicles" href="#vehicles">Vehicles</a></div>
+      <div><a data-i18n="wire.moon.nav" href="#moon">Moon</a></div>
+      <div><a data-i18n="wire.clouds.nav" href="#clouds">Clouds</a></div>
+      <div><a data-i18n="wire.stars.nav" href="#stars">Stars</a></div>
+      <div><a data-i18n="wire.museum" href="#museum">Museum</a></div>
+      <div><a data-i18n="wire.artwork" href="#artwork">Artwork</a></div>
+    </div>
+  </nav>
   <main>
     <div class="night">
       <div class="cover">
@@ -424,7 +437,7 @@
           </div>
         </div>
 
-        <div class="spread crossing">
+        <div class="spread crossing" id="asphalt">
           <div class="copy">
             <h3 data-i18n="wire.light.title">Light on the asphalt</h3>
             <p data-i18n="wire.light.shortcut">The people below the stripes are heading diagonally toward the left curb. At night, they used to disappear against the dark asphalt.</p>
@@ -596,7 +609,7 @@
           </div>
         </div>
 
-        <div class="collection-block">
+        <div class="collection-block" id="avenue-map">
           <h3 data-i18n="wire.map.title">The avenue map</h3>
           <p data-i18n="wire.map.intro">The camera looks toward the tunnel from the left. Grace’s wire spans the avenue between the nearest rooftops. The camera and wire positions are approximate. One pair of streetlamps stands between the side street and the crossing. Five more pairs line the road between the crossing and the tunnel.</p>
           <div class="avenue-views">
@@ -757,7 +770,7 @@
           <figcaption data-i18n="wire.crowd.caption">The two groups meet at the yellow line. A planted foot stays in place while the other swings forward.</figcaption>
         </figure>
 
-        <div class="spread">
+        <div class="spread" id="skirt">
           <div class="copy">
             <h3 data-i18n="wire.skirt.title">How Grace’s skirt moves</h3>
             <p data-i18n="wire.skirt.turn">Look at the hem as Grace turns to face the other way. For a moment it still points the way she came.</p>
@@ -769,7 +782,7 @@
           </figure>
         </div>
 
-        <div class="collection-block">
+        <div class="collection-block" id="faces">
           <h3 data-i18n="wire.faces.title">Faces on the avenue</h3>
           <p data-i18n="wire.faces.groups">Two groups of 120 regulars take turns on each side of the crossing. That’s 480 people in all, apart from the shoppers who walk between stores. Each regular keeps a preferred pace and route, even when their place in line changes.</p>
           <p data-i18n="wire.faces.outfits">Six outfits combine with seven hairstyles and hats. The clothes affect the walk, too. The walker in the overcoat swings their arms less than the one in the pullover.</p>
@@ -804,7 +817,7 @@
           </figure>
         </div>
 
-        <div class="spread reverse">
+        <div class="spread reverse" id="road-crew">
           <div class="copy">
             <h3 data-i18n="wire.crew.title">The road crew</h3>
             <p data-i18n="wire.crew.drill">Three more people work in the side street. The drill tip stays in the crack while the operator leans into the handles. Dust rises with each burst.</p>
@@ -879,23 +892,23 @@
           </ol>
         </div>
         <div class="columns flow-notes">
-          <div>
+          <div id="rider-rules">
             <h3 data-i18n="wire.flow.riderRules">The rules riders actually follow</h3>
             <p data-i18n="wire.flow.riderSignals">Our riders will squeeze past a queue along the curb, slip between cars and even cross the double yellow line. For some strange reason, they always use their turn signals. Who would’ve thought?</p>
             <p data-i18n="wire.flow.riderBlinks">Count the blinks. One before pulling out to pass, two before slipping back into a lane. If the gap closes during those two blinks, the rider cancels the signal and carries on between the cars.</p>
           </div>
-          <div>
+          <div id="jumping-the-light">
             <h3 data-i18n="wire.flow.impatient">Who jumps the light?</h3>
             <p data-i18n="wire.flow.runner">We send one last runner out a quarter of a second before the walk signal turns red. The lights stay red for cars until everyone reaches the curb. But we pick one impatient lead driver in each direction. Once the walk signal turns red, that driver can go as soon as their own lane clears.</p>
             <p data-i18n="wire.flow.bikes">A motorcycle can slip between walkers. We check who’ll cross its path between the front wheel reaching the stripes and the rear wheel leaving them. We add a little time in case someone has to sidestep.</p>
           </div>
-          <div>
+          <div id="traffic-gaps">
             <h3 data-i18n="wire.flow.gaps">Where the gaps come from</h3>
             <p data-i18n="wire.flow.traits">We give each driver a preferred speed and a reaction time. Some even flash their headlights if the car ahead sits too long on green. For the impatient ones to get past, we also need gaps.</p>
             <p data-i18n="wire.flow.timer">To set the delay between arrivals, we cube a random number between zero and one. Half becomes an eighth. Short waits are common, long ones rare. Cars arrive in bunches, with gaps between them. Each lane’s clock pauses while its entrance is blocked.</p>
             <p data-i18n="wire.flow.queue">On the map, follow the middle lane out of the tunnel. A driver’s reaction time starts when the car ahead moves. By the time the last car in the queue begins to roll, the first has already left the screen.</p>
           </div>
-          <div>
+          <div id="lane-changes">
             <h3 data-i18n="wire.flow.blinks">Why the extra blink?</h3>
             <p data-i18n="wire.flow.priority">We check that there’s enough road left to signal and change lanes. A driver approaching the crossing also has to finish before amber. Of those who can make it, we give priority to the one who’ll cross the lane divider closest to the stripes. That’s where you can see the maneuver best.</p>
             <p data-i18n="wire.flow.check">Every lane change uses the middle lane, so we allow one at a time in each direction. If the driver behind needs to ease off to make room, we let the indicator blink once more. Then we check again. A motorcycle may have slipped into the gap. If it has, we cancel the move.</p>
@@ -957,7 +970,7 @@
           </div>
         </div>
 
-        <div class="collection-block">
+        <div class="collection-block" id="models">
           <h3 data-i18n="wire.models.title">Fourteen models in six lanes</h3>
           <p data-i18n="wire.models.intro">Five car shapes, four kinds of bus and five kinds of motorcycle share the avenue. Each pair below shows the same model coming and going. The pickup has an open bed where the wagon’s roof extends to the back. The courier carries a box behind the seat.</p>
           <div data-i18n-label="wire.models.label" class="sequence" role="group" aria-label="Vehicle types">
@@ -994,7 +1007,7 @@
         </div>
 
         <div class="columns vehicle-drawing">
-          <div>
+          <div id="drawing-vehicles">
             <h3 data-i18n="wire.drawing.title">Drawing a vehicle</h3>
             <p data-i18n="wire.drawing.paths">A path command starts an outline, adds a line or curve, or closes the outline. A drawing operation paints a shape or places an image. Several commands trace the windshield. One operation draws the reflection inside it. Each oval in a rider’s helmet takes one drawing operation and no path commands.</p>
             <table>
@@ -1013,7 +1026,7 @@
               </tbody>
             </table>
           </div>
-          <div>
+          <div id="distant-vehicles">
             <h3 data-i18n="wire.drawing.distance">Detail at a distance</h3>
             <p data-i18n="wire.drawing.sedan">High Wire uses a car’s width on screen to decide how much detail to draw. At 64 pixels wide, the sedan takes 31 drawing operations and 191 path commands. Of those commands, 66 define the clipping paths that keep reflections within the glass and painted panels.</p>
             <p data-i18n="wire.drawing.fade">As the car shrinks from 54 to 26 pixels wide, its mirrors and shadow fade out. Reflections in the windows fade out between 28 and 10 pixels.</p>
@@ -1034,7 +1047,7 @@
           </figure>
         </div>
 
-        <div class="spread reverse">
+        <div class="spread reverse" id="early-starts">
           <div class="copy">
             <h3 data-i18n="wire.early.title">Early starts</h3>
             <p data-i18n="wire.early.lanes">Riders on the same divider queue behind one another. Those on different dividers can pass each other.</p>
@@ -1108,7 +1121,7 @@
               <figcaption data-i18n="wire.moon.halo.caption">We rotate each pixel’s coordinates 22° counterclockwise before calculating its color. That gives the Moon its clockwise tilt from the first pixel. The Sea of Crises is at three o’clock. We save the sky and both halos at half resolution and the Moon at full resolution to keep its edge sharp.</figcaption>
             </figure>
           </div>
-          <div class="copy">
+          <div class="copy" id="moon-in-glass">
             <h3 data-i18n="wire.moon.reflection">The Moon in the glass</h3>
             <p data-i18n="wire.moon.baking">We draw a second sky in advance for the car windows. The same code paints a tiny Moon in it, craters and all. Cars in the two innermost lanes catch its reflection just as they reach the crossing.</p>
             <div data-i18n-label="wire.moon.reflection" class="sequence" data-gallery role="group" aria-label="The Moon in the glass">
@@ -1183,7 +1196,7 @@
           <p data-i18n="wire.clouds.height">We wanted the clouds to drift just above the rooftops. But if we kept measuring the roof under each cloud, it would have to climb over every tall building. So we use the height of the roof where the cloud starts for the whole trip.</p>
           <p data-i18n="wire.clouds.drift">We save each finished bank on a separate layer. The layers drift to the right at different speeds, so one cloud can overtake another. Each fades out on the right and reappears on the left.</p>
         </div>
-        <div class="spread">
+        <div class="spread" id="clouds-in-glass">
           <div class="copy">
             <h3 data-i18n="wire.clouds.glass">Clouds in the car windows</h3>
             <p data-i18n="wire.clouds.model">The tiny Moon in the car windows gets the same craters as the one above the avenue. For the clouds we drew one puffy shape and a little streak underneath. We stretched, tilted and flipped copies of this pair to put ten clouds in the second sky.</p>
@@ -1371,7 +1384,7 @@
     <a data-i18n="wire.footer.top" href="#top">Back to top ↑</a>
   </footer>
 
-  <dialog data-i18n-label="wire.viewer.title" aria-label="High Wire viewer">
+  <dialog id="viewer" data-i18n-label="wire.viewer.title" aria-label="High Wire viewer">
     <div class="viewer-bar">
       <span class="position"></span>
       <input class="step-slider" type="range" min="1" hidden>
@@ -1384,5 +1397,6 @@
       <button data-i18n-label="wire.viewer.next" type="button" class="next" aria-label="Next image">→</button>
     </div>
   </dialog>
+  <dialog id="contents-drawer" data-i18n-label="wire.contents" aria-label="Contents"></dialog>
 </body>
 </html>

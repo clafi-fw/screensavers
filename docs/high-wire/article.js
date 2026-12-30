@@ -340,7 +340,144 @@
   if (typeof highWireTraffic !== "undefined")
     setupTraffic();
 
-  const viewer = document.querySelector("dialog");
+  function setupContents() {
+    const nav = document.getElementById("contents");
+    const list = nav.querySelector(".chapters");
+    const drawer = document.getElementById("contents-drawer");
+    const toggle = document.querySelector(".contents-toggle");
+    const main = document.querySelector("main");
+    const wide = matchMedia("(min-width: 110rem)");
+    const entries = [];
+
+    function expand(group, open) {
+      const button = group.querySelector("button");
+      if (button) {
+        button.setAttribute("aria-expanded", open);
+        group.querySelector("ul").hidden = !open;
+      }
+    }
+
+    for (const group of list.children) {
+      const link = group.querySelector("a");
+      const section = document.getElementById(link.hash.slice(1));
+      entries.push({ group, link, target: section });
+      if (section === document.body)
+        continue;
+      const headings = section.querySelectorAll("h3");
+      if (!headings.length)
+        continue;
+
+      const button = document.createElement("button");
+      const children = document.createElement("ul");
+      link.id = "chapter-" + section.id;
+      children.id = "topics-" + section.id;
+      button.type = "button";
+      button.setAttribute("aria-labelledby", link.id);
+      button.setAttribute("aria-controls", children.id);
+      button.addEventListener("click", () => expand(group, children.hidden));
+      group.append(button, children);
+      expand(group, false);
+
+      for (const heading of headings) {
+        const target = heading.closest("[id]");
+        const item = document.createElement("li");
+        const topic = document.createElement("a");
+        topic.href = "#" + target.id;
+        topic.dataset.i18n = heading.dataset.i18n;
+        topic.textContent = heading.textContent;
+        item.append(topic);
+        children.append(item);
+        entries.push({ group, link: topic, target });
+      }
+    }
+
+    let active;
+    let width = innerWidth;
+    let atAnchor = false;
+    function revealCurrent() {
+      if (!wide.matches && !drawer.open)
+        return;
+      const link = active.link.closest("[hidden]") ? active.group.firstElementChild : active.link;
+      const bounds = list.getBoundingClientRect();
+      const row = link.getBoundingClientRect();
+      if (row.top < bounds.top || row.bottom > bounds.bottom)
+        list.scrollTop += row.top - bounds.top - (bounds.height - row.height) / 2;
+    }
+
+    function track() {
+      // Reflow can move a linked heading by several screens when the sidebar docks.
+      if (width !== innerWidth && atAnchor && active.link.hash === location.hash)
+        active.target.scrollIntoView();
+      width = innerWidth;
+      const line = Math.max(100, Math.min(innerHeight * .2, 160));
+      let next = entries[0];
+      let top = -Infinity;
+      for (const entry of entries) {
+        const y = entry.target.getBoundingClientRect().top;
+        // Two articles can sit side by side. Honor the link the reader followed.
+        if (y <= line && (y > top || (y === top && location.hash === entry.link.hash))) {
+          next = entry;
+          top = y;
+        }
+      }
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
+        next = entries.at(-1);
+      atAnchor = next.link.hash === location.hash && top >= -1;
+      if (next === active)
+        return;
+      active?.link.removeAttribute("aria-current");
+      if (active?.group !== next.group) {
+        active?.group.classList.remove("active");
+        if (active)
+          expand(active.group, false);
+        next.group.classList.add("active");
+      }
+      expand(next.group, true);
+      next.link.setAttribute("aria-current", "location");
+      active = next;
+      revealCurrent();
+    }
+
+    function layout() {
+      drawer.close();
+      toggle.hidden = wide.matches;
+      if (wide.matches)
+        main.before(nav);
+      else
+        drawer.append(nav);
+      track();
+    }
+
+    toggle.addEventListener("click", () => {
+      drawer.showModal();
+      revealCurrent();
+    });
+    nav.querySelector(".contents-heading button").addEventListener("click", () => drawer.close());
+    drawer.addEventListener("click", event => {
+      if (event.target === drawer)
+        drawer.close();
+    });
+    nav.addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (link && followsLink(event)) {
+        expand(link.closest(".chapters > div"), true);
+        drawer.close();
+      }
+    });
+    wide.addEventListener("change", layout);
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("hashchange", track);
+    window.addEventListener("resize", () => {
+      track();
+      revealCurrent();
+    });
+    new ResizeObserver(track).observe(main);
+    layout();
+  }
+
+  setupContents();
+
+  const viewer = document.getElementById("viewer");
   if (!viewer.showModal)
     return;
 
