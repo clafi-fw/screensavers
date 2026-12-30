@@ -346,7 +346,7 @@
     const drawer = document.getElementById("contents-drawer");
     const toggle = document.querySelector(".contents-toggle");
     const main = document.querySelector("main");
-    const wide = matchMedia("(min-width: 110rem)");
+    const wide = matchMedia("(min-width: 82.5rem)");
     const entries = [];
 
     function expand(group, open) {
