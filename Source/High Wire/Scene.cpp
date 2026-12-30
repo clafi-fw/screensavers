@@ -6,6 +6,8 @@ namespace ClaFiScreensavers
 {
     SaverScene sceneDefinition()
     {
-        return makeScene<ClaFi::PathArt::HighWireScene>();
+        return makeScene<ClaFi::PathArt::HighWireScene>(ClaFi::Text{
+            ClaFi::LinkText{ L"https://screensavers.clafi.dev/high-wire/", L"Inside High Wire" }
+        });
     }
 }
