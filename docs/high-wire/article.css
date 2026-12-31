@@ -393,6 +393,7 @@ h3 + .spread, .cloud-sky { margin-top: 1.7em; }
 }
 .order-note figcaption { margin: 0; color: inherit; font: inherit; }
 .order-note h4 { margin-top: 0; }
+.order-note + p { max-width: none; margin: 1.5em 0 0; }
 #z-order figcaption p { margin: 0; }
 #z-order figcaption p + p { margin-top: .75em; }
 .signal-cycle {
