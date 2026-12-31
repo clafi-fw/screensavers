@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=ecefc9e941">
+  <link rel="stylesheet" href="article.css?v=86cc941021">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=4cd9a591db" defer></script>
+  <script src="translations.js?v=3e17e2a738" defer></script>
   <script src="traffic.js?v=0dc87d0205" defer></script>
   <script src="article.js?v=d1fcc446b8" defer></script>
   <script src="pedestrians.js?v=ab68019bed" defer></script>
@@ -1187,65 +1187,36 @@
             <div class="copy">
               <p data-i18n="wire.neon.steam">Look at the curl of steam above the coffee cup. We draw it with a single Bézier curve. The capital C takes three. Even the accent over the é is a short piece of tubing.</p>
               <p data-i18n="wire.neon.draw">We drew the lettering by hand. We reuse the 11 designs for 39 signs around the city. On a roof, we follow the slope of the eaves and make the far end of the sign smaller. Here you can see Café straight on.</p>
-              <p data-i18n="wire.neon.try">Start with the backing and add one layer at a time. Then switch between Glass and Core. How much difference can one thin line make?</p>
+              <p data-i18n="wire.neon.try">Start with the frame. Watch the top rail behind the steam as the tubes light up. Then look for two pools of light on the roof.</p>
             </div>
-            <div class="sequence neon-demo" role="group" data-i18n-label="wire.neon.stages" aria-label="A steaming cup and the word Café, layer by layer">
-              <figure data-i18n-choice="wire.neon.base" data-choice="Backing">
-                <svg viewBox="-6 -56 112 48" aria-hidden="true">
-                  <defs>
-                    <path id="cafe-cup" d="M3 34H22C21 18 5 18 3 34Z M22 32C31 38 30 25 20 26 M2 20Q13 18 25 20 M12 37C18 42 8 42 15 48"/>
-                    <path id="cafe-letters" d="M52 40C56 48 46 50 40 44C32 37 27 22 36 20C41 18 47 21 50 25
-                      M66 32C62 37 55 32 53 26C50 16 59 18 64 27L67 34L64 22Q63 16 70 24
-                      M70 17L75 37C79 53 88 49 82 41Q79 37 75 35 M69 31H81
-                      M83 27C92 28 98 37 91 35C84 34 79 22 86 20Q91 17 99 25 M89 40L95 46"/>
-                    <filter id="cafe-blur" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
-                      <feGaussianBlur stdDeviation="1.016"/>
-                    </filter>
-                    <g id="cafe-base">
-                      <path d="M6 8V39 M49 8V39 M94 8V39 M1 19H99 M1 39H99" stroke="#45475e" stroke-width=".85"/>
-                      <g stroke="#965951" stroke-width="3.2">
-                        <use href="#cafe-cup"/>
-                        <use href="#cafe-letters"/>
-                      </g>
-                    </g>
-                    <g id="cafe-tubes">
-                      <use href="#cafe-cup" stroke="#ffb574"/>
-                      <use href="#cafe-letters" stroke="#ff8b75"/>
-                    </g>
-                    <g id="cafe-halo">
-                      <use href="#cafe-base"/>
-                      <use href="#cafe-tubes" stroke-width="2.109" opacity=".58" filter="url(#cafe-blur)"/>
-                    </g>
-                    <g id="cafe-glass">
-                      <use href="#cafe-halo"/>
-                      <use href="#cafe-tubes" stroke-width="1.9"/>
-                    </g>
-                  </defs>
-                  <use href="#cafe-base" transform="scale(1 -1)"/>
-                </svg>
-                <figcaption data-i18n="wire.neon.base.caption">First we put up three posts and two rails. The dark backing follows every bend of the tubes.</figcaption>
+            <div class="sequence neon-demo" data-gallery role="group" data-i18n-label="wire.neon.stages" aria-label="A steaming cup and the word Café, layer by layer">
+              <figure data-i18n-choice="wire.neon.frame" data-choice="Frame">
+                <a href="images/neon-frame.webp"><img data-i18n-alt="wire.neon.frame.alt" src="images/neon-frame.webp" width="1920" height="1080" loading="lazy" alt="An unlit cup and the word Café on a metal frame above a dark roof."></a>
+                <figcaption data-i18n="wire.neon.frame.caption">Three posts and two rails hold the sign. The metal backing follows every bend of the tubes.</figcaption>
               </figure>
-              <figure data-i18n-choice="wire.neon.halo" data-choice="Halo">
-                <svg viewBox="-6 -56 112 48" aria-hidden="true">
-                  <use href="#cafe-halo" transform="scale(1 -1)"/>
-                </svg>
-                <figcaption data-i18n="wire.neon.halo.caption">The glow spreads to both sides of the line. Halfway to the edge, only a quarter of its original opacity remains.</figcaption>
+              <figure data-i18n-choice="wire.neon.tint" data-choice="Tint">
+                <a href="images/neon-tint.webp"><img data-i18n-alt="wire.neon.tint.alt" src="images/neon-tint.webp" width="1920" height="1080" loading="lazy" alt="The left post takes on an orange tint and the right one turns coral."></a>
+                <figcaption data-i18n="wire.neon.tint.caption">The cup gives the metal a hint of orange. Follow the top rail to the right and you’ll see it turn coral behind the letters.</figcaption>
+              </figure>
+              <figure data-i18n-choice="wire.neon.wide" data-choice="Wide glow">
+                <a href="images/neon-wide.webp"><img data-i18n-alt="wire.neon.wide.alt" src="images/neon-wide.webp" width="1920" height="1080" loading="lazy" alt="A soft haze surrounds the cup and the lettering."></a>
+                <figcaption data-i18n="wire.neon.wide.caption">We draw a faint glow along each curve. It reaches five tube widths to either side of the centerline.</figcaption>
+              </figure>
+              <figure data-i18n-choice="wire.neon.near" data-choice="Inner glow">
+                <a href="images/neon-near.webp"><img data-i18n-alt="wire.neon.near.alt" src="images/neon-near.webp" width="1920" height="1080" loading="lazy" alt="A brighter band of light follows the curves inside the wide glow."></a>
+                <figcaption data-i18n="wire.neon.near.caption">We add a brighter glow with less than half the reach. Where the two glows overlap, their light adds together.</figcaption>
               </figure>
               <figure data-i18n-choice="wire.neon.glass" data-choice="Glass">
-                <svg viewBox="-6 -56 112 48" aria-hidden="true">
-                  <use href="#cafe-glass" transform="scale(1 -1)"/>
-                </svg>
+                <a href="images/neon-glass.webp"><img data-i18n-alt="wire.neon.glass.alt" src="images/neon-glass.webp" width="1920" height="1080" loading="lazy" alt="Orange glass outlines the cup. Coral glass spells Café."></a>
                 <figcaption data-i18n="wire.neon.glass.caption">We trace the same curves in orange and coral. Now the tubes have a color of their own.</figcaption>
               </figure>
-              <figure data-i18n-choice="wire.neon.core" data-choice="Core" data-initial>
-                <svg viewBox="-6 -56 112 48" aria-hidden="true">
-                  <g transform="scale(1 -1)" stroke-width=".72">
-                    <use href="#cafe-glass"/>
-                    <use href="#cafe-cup" stroke="#ffe4c2"/>
-                    <use href="#cafe-letters" stroke="#ffdac2"/>
-                  </g>
-                </svg>
+              <figure data-i18n-choice="wire.neon.core" data-choice="Core">
+                <a href="images/neon-core.webp"><img data-i18n-alt="wire.neon.core.alt" src="images/neon-core.webp" width="1920" height="1080" loading="lazy" alt="A thin, almost white line runs down the center of each tube."></a>
                 <figcaption data-i18n="wire.neon.core.caption">We mix three parts warm white with one part tube color and run a fine line down the middle.</figcaption>
+              </figure>
+              <figure data-i18n-choice="wire.neon.pools" data-choice="Roof" data-initial>
+                <a href="images/neon-pools.webp"><img data-i18n-alt="wire.neon.pools.alt" src="images/neon-pools.webp" width="1920" height="1080" loading="lazy" alt="Orange and coral light meet on the slope of the roof beneath the sign."></a>
+                <figcaption data-i18n="wire.neon.pools.caption">The cup casts a small pool of orange light on the roof. A wider pool of coral light spreads under the letters. The two overlap below the C.</figcaption>
               </figure>
             </div>
           </div>
@@ -1425,7 +1396,8 @@
             </div>
             <div class="copy" id="moon-in-glass">
               <h3 data-i18n="wire.moon.reflection">The Moon in the glass</h3>
-              <p data-i18n="wire.moon.baking">We draw a second sky in advance for the car windows. The same code paints a tiny Moon in it, craters and all. Cars in the two innermost lanes catch its reflection just as they reach the crossing.</p>
+              <p data-i18n="wire.moon.baking">We draw a second sky in advance for the car windows. The same code paints a tiny Moon in it, craters and all.</p>
+              <p data-i18n="wire.moon.optics">If we followed the laws of optics exactly, you wouldn’t see the Moon’s reflection from this angle. We shifted it by hand and made it larger so you can see it as cars in the two innermost lanes reach the crossing.</p>
               <div data-i18n-label="wire.moon.reflection" class="sequence" data-gallery role="group" aria-label="The Moon in the glass">
                 <figure data-i18n-choice="wire.moon.cars" data-choice="At the crossing">
                   <a href="images/moon-cars.webp"><img data-i18n-alt="wire.moon.cars.alt" src="images/moon-cars.webp" width="1920" height="1080" loading="lazy" alt="Two cars pass on the stripes. The Moon appears in the left car’s windshield and the right car’s rear window."></a>
@@ -1496,38 +1468,6 @@
           <div class="columns">
             <p data-i18n="wire.clouds.height">We wanted the clouds to drift just above the rooftops. But if we kept measuring the roof under each cloud, it would have to climb over every tall building. So we use the height of the roof where the cloud starts for the whole trip.</p>
             <p data-i18n="wire.clouds.drift">We save each finished bank on a separate layer. The layers drift to the right at different speeds, so one cloud can overtake another. Each fades out on the right and reappears on the left.</p>
-          </div>
-          <div class="spread" id="clouds-in-glass">
-            <div class="copy">
-              <h3 data-i18n="wire.clouds.glass">Clouds in the car windows</h3>
-              <p data-i18n="wire.clouds.model">The tiny Moon in the car windows gets the same craters as the one above the avenue. For the clouds we drew one puffy shape and a little streak underneath. We stretched, tilted and flipped copies of this pair to put ten clouds in the second sky.</p>
-              <svg class="glass-cloud" viewBox="-1.4 -.46 2.8 .92" role="img" data-i18n-label="wire.clouds.model.alt" aria-label="A round-topped cloud with a separate streak below it, before the glass bends the reflection.">
-                <defs>
-                  <linearGradient id="glass-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-.96" y2=".5">
-                    <stop stop-color="#ffe5ad65"/><stop offset=".38" stop-color="#ecad855c"/><stop offset="1" stop-color="#83526c49"/>
-                  </linearGradient>
-                </defs>
-                <g transform="scale(1 .36)">
-                  <path fill="url(#glass-ink)" d="M-1 .26 Q-.88 .22 -.73 -.10 Q-.59 -.40 -.47 -.26 C-.30 -1.18 .03 -1.14 .17 -.52 Q.36 -.77 .53 -.18 Q.67 -.21 .76 .04 Q.82 .19 1 .18 C.53 .61 .04 .31 -.43 .48 Q-.77 .53 -1 .26Z"/>
-                  <path fill="#ffc18e39" d="M-.60 .79 Q-.19 .40 .67 .68 Q.18 .68 -.06 .84 Q-.40 1 -.60 .79Z"/>
-                </g>
-              </svg>
-              <p data-i18n="wire.clouds.bend">Follow the little streak. The glass bends it into an arc. The cloud stays put in the picture we saved, but as the car moves, a different part of that picture slides into view.</p>
-            </div>
-            <div class="sequence" data-gallery role="group" data-i18n-label="wire.clouds.glass" aria-label="Clouds in the car windows">
-              <figure data-i18n-choice="wire.clouds.pair" data-choice="Two cars">
-                <a href="images/cloud-pair.webp"><img data-i18n-alt="wire.clouds.pair.alt" src="images/cloud-pair.webp" width="1920" height="1080" loading="lazy" alt="Two gray cars pass each other beside the double yellow line. Both windows reflect a cloud."></a>
-                <figcaption data-i18n="wire.clouds.pair.caption">The cloud appears in the windshield on the left and the rear window on the right at the same time.</figcaption>
-              </figure>
-              <figure data-i18n-choice="wire.clouds.front" data-choice="Windshield">
-                <a href="images/cloud-front.webp"><img data-i18n-alt="wire.clouds.front.alt" src="images/cloud-front.webp" width="1920" height="1080" loading="lazy" alt="A pale cloud fills the windshield. A thin curved streak follows its lower edge."></a>
-                <figcaption data-i18n="wire.clouds.front.caption">A moment later, the whole streak is in view. See how sharply it bends down toward the right edge of the windshield.</figcaption>
-              </figure>
-              <figure data-i18n-choice="wire.clouds.tail" data-choice="Rear window">
-                <a href="images/cloud-tail.webp"><img data-i18n-alt="wire.clouds.tail.alt" src="images/cloud-tail.webp" width="1920" height="1080" loading="lazy" alt="At night, a blue cloud and a faint arc reflect in the rear window below the red brake light."></a>
-                <figcaption data-i18n="wire.clouds.tail.caption">At night the top of the cloud catches the red glow of the brake light. The little streak is still there.</figcaption>
-              </figure>
-            </div>
           </div>
         </div>
 

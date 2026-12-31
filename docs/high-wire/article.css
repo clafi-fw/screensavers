@@ -759,11 +759,9 @@ h3 + .spread, .cloud-sky { margin-top: 1.7em; }
 .cloud-bar label, .cloud-bar input, .cloud-bar select { cursor: pointer; }
 .cloud-bar input { accent-color: var(--link); margin: 0; width: 1em; height: 1em; }
 .cloud-bar output { display: inline-block; min-width: 3.5em; color: var(--link); font-variant-numeric: tabular-nums; }
-.cloud-demo svg, .glass-cloud { display: block; width: 100%; }
-.cloud-demo svg { background: var(--sky); }
+.cloud-demo svg { display: block; width: 100%; background: var(--sky); }
 .cloud-demo .outlined { stroke: #fff4dd; stroke-width: 1.25; }
 #cloud-first { margin-bottom: 1.15em; }
-.glass-cloud { background: linear-gradient(#82adba, #387199); margin-bottom: 1em; }
 .star-demo {
   color-scheme: dark;
   font-size: .9rem;
@@ -874,14 +872,6 @@ h3 .note-ref { font-size: .73em; vertical-align: .36em; }
   .star-controls { gap: .6em; flex-wrap: wrap; }
   .star-controls input { flex-basis: 100%; order: -1; }
   .star-controls output { margin-left: auto; }
-}
-.neon-demo svg {
-  display: block;
-  width: 100%;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  background: linear-gradient(#111b32, #2d3959);
 }
 .neon-details { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1100px) {
