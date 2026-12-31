@@ -368,7 +368,8 @@ dd {
 .signal-times a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
 .traffic-map { --inbound: #83e4d8; --outbound: #ffb199; margin-top: 1rem; }
 .traffic-map svg { display: block; width: 100%; height: clamp(72px, 7.5vw, 98px); }
-.road-labels { display: grid; grid-template-columns: 30% 66.5% 3.5%; text-align: center; margin-bottom: .35em; }
+.road-labels { display: grid; grid-template-columns: 40.86% auto 27.73%; text-align: center; margin-bottom: .35em; }
+.road-labels span:last-child { grid-column: 3; }
 .traffic-map .inbound { stroke: var(--inbound); }
 .traffic-map .outbound { stroke: var(--outbound); }
 .traffic-counts { display: flex; justify-content: space-between; gap: .7em; margin-top: .55em; }
@@ -533,11 +534,11 @@ dd {
   color: #ffb59e;
 }
 .zone.entry { background: #14373b; color: #90efd4; }
-.zone:nth-of-type(even) { flex-direction: row-reverse; }
 .zone::after { content: "←"; font-size: 1.4em; }
 .zone:nth-of-type(n+3) { grid-row: 3; }
 .zone:nth-of-type(n+3)::after { content: "→"; }
-.route-map .zone.exit:last-of-type {
+.zone:nth-of-type(even) {
+  flex-direction: row-reverse;
   grid-column: 3;
   margin-left: 73.43%;
   width: var(--zone);

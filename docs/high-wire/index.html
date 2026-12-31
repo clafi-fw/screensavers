@@ -9,10 +9,10 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=9a71b54d88">
+  <link rel="stylesheet" href="article.css?v=972f1ea6fa">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=5baeb93f1c" defer></script>
-  <script src="traffic.js?v=d8f1cac119" defer></script>
+  <script src="translations.js?v=eb29df7291" defer></script>
+  <script src="traffic.js?v=efa6f8ab2b" defer></script>
   <script src="article.js?v=ea7cbeac2b" defer></script>
   <script src="pedestrians.js?v=ab68019bed" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
@@ -244,7 +244,7 @@
                 <path d="M6 35v4h5v-4m26 0v4h5v-4M3 20h4m34 0h4" stroke="currentColor"/>
                 <path d="M6 25.5l8 1 1 4-8-1zm36 0-8 1-1 4 8-1z" fill="var(--lit)"/>
               </svg>
-              84–113
+              72–99
             </dd>
           </div>
           <div>
@@ -618,7 +618,7 @@
           <div class="avenue-views">
             <figure class="route">
               <h4 data-i18n="wire.map.top">Top view</h4>
-              <div data-i18n-label="wire.map.alt" class="route-map" role="img" aria-label="The camera looks toward the tunnel from the left. Grace’s wire spans the avenue between the nearest rooftops. The camera and wire positions are approximate. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes enter at the far end and leave at the near end. The lower three lanes run the other way. The horizontal field of view is about 67°.">
+              <div data-i18n-label="wire.map.alt" class="route-map" role="img" aria-label="The camera looks toward the tunnel from the left. Grace’s wire spans the avenue between the nearest rooftops. The camera and wire positions are approximate. The side street joins the avenue about 4.5% of the way along, the crossing is at 15% and the tunnel starts at 63%. Pedestrians enter and leave at six shop doors along the upper sidewalk, eight along the lower sidewalk and one spot hidden behind the corner building on the side street. Vehicles in the upper three lanes appear in the tunnel and leave at the near end. The lower three lanes run the other way. The horizontal field of view is about 67°.">
                 <div class="map-camera">
                   <svg viewBox="0 0 32 26" aria-hidden="true">
                     <g id="avenue-camera" fill="currentColor">
@@ -680,7 +680,6 @@
                   <g fill="#eaf4ff">
                     <use href="#direction" x="352" y="29"/>
                     <use href="#direction" transform="translate(395 71) rotate(180)"/>
-                    <use href="#direction" x="792" y="29"/>
                   </g>
                 </svg>
                 <div class="sidewalk">
@@ -696,7 +695,7 @@
                 <div data-i18n="wire.crosswalk" class="crossing-label">Crossing</div>
                 <div data-i18n="wire.map.walkers" class="walker-key">Pedestrian entry and exit</div>
               </div>
-              <figcaption data-i18n="wire.map.caption">The diamonds along the avenue mark shop doors. On the side street by the road crew, walkers enter and leave the scene behind the corner building. The queue at the crossing can stretch back into the tunnel. In the other direction, High Wire removes each vehicle when its taillights fade from view.</figcaption>
+              <figcaption data-i18n="wire.map.caption">The diamonds along the avenue mark shop doors. On the side street by the road crew, walkers enter and leave the scene behind the corner building. The queue at the crossing can stretch back into the tunnel. High Wire adds incoming vehicles where their headlights first appear. It removes outgoing vehicles at the same point, as their taillights fade.</figcaption>
             </figure>
             <figure class="elevation">
               <h4 data-i18n="wire.map.side">Side view</h4>
@@ -733,8 +732,8 @@
                     <path fill="#ff907a" d="M82 2h8v4h-8z"/>
                     <path d="M632.5 140V117H1000V140" fill="#0b1224"/>
                     <path d="M632.5 140V117H1000" stroke="#838ea3" stroke-width="3" fill="none"/>
-                    <path d="M660 136h53m103 0h46m29 0h52" stroke="#394964" stroke-width="7"/>
-                    <path d="M660 135h6m150 0h6m69 0h6" stroke="#ffe2ad" stroke-width="3"/>
+                    <path d="M660 136h53" stroke="#394964" stroke-width="7"/>
+                    <path d="M660 135h6" stroke="#ffe2ad" stroke-width="3"/>
                   </svg>
                   <span class="profile-side" data-i18n="wire.sideStreet">Side street</span>
                   <span class="profile-tunnel" data-i18n="wire.map.tunnel">Tunnel</span>
@@ -918,11 +917,11 @@
                 <span data-i18n="wire.crosswalk">Crossing</span>
                 <span data-i18n="wire.map.tunnel">Tunnel</span>
               </div>
-              <svg data-i18n-label="wire.flow.map" role="img" aria-label="Vehicle positions on the six lanes. The upper three lanes lead out of the tunnel and the lower three lead into it." viewBox="0 0 1000 108" preserveAspectRatio="none">
-                <rect width="1000" height="108" fill="#19243b"/>
-                <rect x="632.5" width="367.5" height="108" fill="#0b1224"/>
-                <path d="M0 18h1000M0 36h1000M0 72h1000M0 90h1000" stroke="#667894" stroke-dasharray="14 12"/>
-                <path d="M0 52.5h1000M0 55.5h1000" stroke="#e9b776"/>
+              <svg data-i18n-label="wire.flow.map" role="img" aria-label="Vehicle positions on the six lanes. The upper three lanes lead out of the tunnel and the lower three lead into it." viewBox="0 0 734.3 108" preserveAspectRatio="none">
+                <rect width="734.3" height="108" fill="#19243b"/>
+                <rect x="632.5" width="101.8" height="108" fill="#0b1224"/>
+                <path d="M0 18h734.3M0 36h734.3M0 72h734.3M0 90h734.3" stroke="#667894" stroke-dasharray="14 12"/>
+                <path d="M0 52.5h734.3M0 55.5h734.3" stroke="#e9b776"/>
                 <path d="M150 0v108" stroke="#d4e0fa" stroke-width="18" stroke-dasharray="6 4" opacity=".58"/>
                 <path d="M632.5 0v108" stroke="#838ea3" stroke-width="3"/>
                 <g stroke-linecap="round" stroke-width="8">
