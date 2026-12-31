@@ -338,13 +338,16 @@ dd {
   align-items: start;
 }
 .traffic-guide h3 { font-size: 1.5em; margin-bottom: .65em; }
-.traffic-guide ul { margin: 0; padding-left: 1.15em; line-height: 1.45; }
+.traffic-guide ul { margin: 0; padding-left: 1.15em; line-height: 1.45; text-wrap: pretty; }
 .traffic-guide li + li { margin-top: .55em; }
 .traffic-guide li::marker { color: var(--link); }
+.traffic-guide a { color: var(--link); font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; }
+.traffic-guide a:hover, .traffic-guide a:focus-visible { text-decoration: underline; }
 #traffic-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .signal-cycle figure { container-type: inline-size; }
 /* Leave room for the player controls below the traffic map. */
 .signal-cycle video:not(:fullscreen) {
+  scroll-margin-top: var(--bar-height);
   height: calc(62.5cqw + 76px);
   object-fit: contain;
   object-position: top;

@@ -360,6 +360,50 @@
 
   setupStars();
 
+  function setupTrafficGuide() {
+    const guide = document.querySelector(".traffic-guide");
+    const movie = document.querySelector("#traffic video");
+
+    function playAt(event, seconds) {
+      if (!followsLink(event))
+        return;
+      event.preventDefault();
+      movie.currentTime = seconds;
+      movie.scrollIntoView({ block: "nearest" });
+      movie.play().catch(error => {
+        if (error.name !== "AbortError")
+          movie.focus();
+      });
+    }
+
+    function linkTimes() {
+      const language = screensaverTranslations[document.documentElement.lang];
+      const label = language["wire.flow.play"] ?? "Play from {time}";
+      for (const item of guide.querySelectorAll("li")) {
+        const text = item.textContent;
+        const parts = [];
+        let start = 0;
+        for (const match of text.matchAll(/\{(\d+):(\d{2})\}/g)) {
+          const seconds = Number(match[1]) * 60 + Number(match[2]);
+          const link = document.createElement("a");
+          link.href = movie.getAttribute("src") + "#t=" + seconds;
+          link.textContent = match[0];
+          link.setAttribute("aria-label", label.replace("{time}", match[0].slice(1, -1)));
+          link.addEventListener("click", event => playAt(event, seconds));
+          parts.push(text.slice(start, match.index), link);
+          start = match.index + match[0].length;
+        }
+        if (start)
+          item.replaceChildren(...parts, text.slice(start));
+      }
+    }
+
+    document.addEventListener("gallerylanguagechange", linkTimes);
+    linkTimes();
+  }
+
+  setupTrafficGuide();
+
   function setupTrafficCounts() {
     const section = document.getElementById("traffic");
     const movie = section.querySelector("video");

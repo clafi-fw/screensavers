@@ -9,11 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=195fe4b363">
+  <link rel="stylesheet" href="article.css?v=2c9f5fd70f">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=d413b428da" defer></script>
+  <script src="translations.js?v=3cb58c0bab" defer></script>
   <script src="traffic.js?v=0dc87d0205" defer></script>
-  <script src="article.js?v=f49c2b553e" defer></script>
+  <script src="article.js?v=c0528bdc88" defer></script>
   <script src="pedestrians.js?v=ab68019bed" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
@@ -908,7 +908,7 @@
       <section id="traffic">
         <p data-i18n="wire.traffic" class="kicker">Traffic control</p>
         <h2 id="rush-hour" data-i18n="wire.flow.title">We squeezed rush hour into a minute</h2>
-        <p data-i18n="wire.flow.intro" class="intro-text">Pack the cars too close together and nobody can change lanes. Space them too far apart and nobody needs to. We had a short stretch of avenue and one minute between red lights.</p>
+        <p data-i18n="wire.flow.intro" class="intro-text">Pack the cars too close together, and nobody can change lanes. Space them too far apart, and nobody needs to. We had one short stretch of avenue and one minute between red lights.</p>
         <div class="signal-cycle" id="traffic-events">
           <figure>
             <video data-i18n-label="wire.flow.video" src="traffic.mp4" aria-describedby="traffic-description" poster="images/traffic.webp" width="1728" height="1080" preload="none" controls muted playsinline aria-label="One full signal cycle at the crossing, with traffic moving in both directions."></video>
@@ -921,15 +921,16 @@
             </figcaption>
           </figure>
           <div class="traffic-guide">
-            <h3 data-i18n="wire.flow.watch">In just a minute you can watch:</h3>
+            <h3 data-i18n="wire.flow.watch">In just one minute, you can watch:</h3>
             <ul>
-              <li data-i18n="wire.flow.steady">Dense traffic flows steadily in both directions. Gaps open and close between cars and buses.</li>
-              <li data-i18n="wire.flow.maneuvers">Drivers flash their headlights, signal and change lanes to overtake.</li>
-              <li data-i18n="wire.flow.filtering">Motorcyclists squeeze between stopped cars and pass moving traffic along the curb.</li>
-              <li data-i18n="wire.flow.riders">Riders slipping on red between pedestrians and pedestrians slipping between cars.</li>
-              <li data-i18n="wire.flow.walkers">Some pedestrians cross on red or cut corners. Others hurry when the green figure speeds up.</li>
-              <li data-i18n="wire.flow.earlyStart">A driver pulls away on red while the last pedestrian is still running across.</li>
-              <li data-i18n="wire.flow.amber">On amber, the oncoming car in the middle lane goes through. The car behind it stops.</li>
+              <li data-i18n="wire.flow.steady">Dense traffic flows steadily in both directions {0:30} as gaps open and close between cars and buses.</li>
+              <li data-i18n="wire.flow.maneuvers">Drivers flash their headlights {0:37}, signal, and change lanes {0:49}.</li>
+              <li data-i18n="wire.flow.filtering">Motorcyclists weave between stopped cars {0:15} and pass moving traffic {0:51} along the curb.</li>
+              <li data-i18n="wire.flow.riders">Riders slip through pedestrians on a red light {0:04} and pedestrians dart between cars.</li>
+              <li data-i18n="wire.flow.walkers">Some pedestrians cross on red {0:00} or cut corners {0:03}, while others hurry {0:10} as the green walk figure speeds up.</li>
+              <li data-i18n="wire.flow.earlyStart">A driver pulls away on red {0:19} while the last pedestrian is still running across.</li>
+              <li data-i18n="wire.flow.amber">On amber {0:56}, an oncoming car in the middle lane pushes through while the car behind it stops.</li>
+              <li data-i18n="wire.flow.otherTraffic">And plenty of other everyday traffic behavior.</li>
             </ul>
           </div>
         </div>
