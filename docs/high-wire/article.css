@@ -721,14 +721,16 @@ h3 + .spread, .cloud-sky { margin-top: 1.7em; }
   .level-units { transform: translateY(-.8em); }
   .sidewalk span { width: 4px; box-shadow: none; }
 }
+#painting-the-moon { margin-top: 0; }
 #moon [data-steps] figure img { aspect-ratio: 4 / 3; }
 #buildings .copy figure { margin: 1.2em 0; }
 #buildings [data-steps] { width: min(100%, 70svh); }
 #buildings [data-steps] figure img { aspect-ratio: 1; }
 #building-secrets .columns:last-child { margin-bottom: 0; }
 @media (min-width: 821px) {
-  #moon [data-steps] { grid-area: 1 / 2 / span 2; }
-  #corner-building + .spread, #pedestrians, #car-painter { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  #corner-building + .spread, #pedestrians, #car-painter, #painting-the-moon {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
 }
 .glass { grid-template-columns: 3fr 8fr; }
 .cloud-demo {

@@ -9,9 +9,9 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=86cc941021">
+  <link rel="stylesheet" href="article.css?v=e712a754cf">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=99d5d678c4" defer></script>
+  <script src="translations.js?v=a66aae3775" defer></script>
   <script src="traffic.js?v=0dc87d0205" defer></script>
   <script src="article.js?v=d1fcc446b8" defer></script>
   <script src="pedestrians.js?v=ab68019bed" defer></script>
@@ -1353,9 +1353,9 @@
       <section id="sky">
         <h2 data-i18n="wire.sky.title">The sky</h2>
         <div class="topic" id="moon">
-          <h3 id="painting-the-moon" data-i18n="wire.moon.title">How we paint the Moon</h3>
-          <div class="spread">
+          <div class="spread" id="painting-the-moon">
             <div class="copy">
+              <h3 data-i18n="wire.moon.title">How we paint the Moon</h3>
               <p data-i18n="wire.moon.map">We placed 21 ellipses by hand to mark out the dark seas on the face of the Moon. The trick was to get rid of the ellipses and keep the seas.</p>
               <p data-i18n="wire.moon.pixels">High Wire works out the color of each pixel in one pass. We’ve split the calculation into eight pictures. See that little oval on the right? Try to find it again in the last picture.</p>
               <p><a data-i18n="wire.moon.reference" href="https://science.nasa.gov/wp-content/uploads/2024/01/moon-features.pdf">The NASA Moon map we used (PDF)</a></p>
@@ -1394,21 +1394,14 @@
                 <figcaption data-i18n="wire.moon.halo.caption">We rotate each pixel’s coordinates 22° counterclockwise before calculating its color. That gives the Moon its clockwise tilt from the first pixel. The Sea of Crises is at three o’clock. We save the sky and both halos at half resolution and the Moon at full resolution to keep its edge sharp.</figcaption>
               </figure>
             </div>
-            <div class="copy" id="moon-in-glass">
-              <h3 data-i18n="wire.moon.reflection">The Moon in the glass</h3>
-              <p data-i18n="wire.moon.baking">We draw a second sky in advance for the car windows. The same code paints a tiny Moon in it, craters and all.</p>
-              <p data-i18n="wire.moon.optics">If we followed the laws of optics exactly, you wouldn’t see the Moon’s reflection from this angle. We shifted it by hand and made it larger so you can see it as cars in the two innermost lanes reach the crossing.</p>
-              <div data-i18n-label="wire.moon.reflection" class="sequence" data-gallery role="group" aria-label="The Moon in the glass">
-                <figure data-i18n-choice="wire.moon.cars" data-choice="At the crossing">
-                  <a href="images/moon-cars.webp"><img data-i18n-alt="wire.moon.cars.alt" src="images/moon-cars.webp" width="1920" height="1080" loading="lazy" alt="Two cars pass on the stripes. The Moon appears in the left car’s windshield and the right car’s rear window."></a>
-                  <figcaption data-i18n="wire.moon.cars.caption">For an instant we get two Moons, one in the windshield on the left and one in the rear window on the right.</figcaption>
-                </figure>
-                <figure data-i18n-choice="wire.moon.glass" data-choice="Rear window">
-                  <a href="images/moon-glass.webp"><img data-i18n-alt="wire.moon.glass.alt" src="images/moon-glass.webp" width="1600" height="900" loading="lazy" alt="An oval Moon beside the red brake light, with dark patches still visible on its surface."></a>
-                  <figcaption data-i18n="wire.moon.glass.caption">The curve of the glass stretches the Moon into an oval. Even here you can still make out the seas.</figcaption>
-                </figure>
-              </div>
-            </div>
+          </div>
+
+          <div class="collection-block" id="moon-in-glass">
+            <h3 data-i18n="wire.moon.reflection">The Moon in the glass</h3>
+            <p data-i18n="wire.moon.optics">If we followed the laws of optics exactly, you wouldn’t see the Moon’s reflection from this angle. So we shifted and enlarged it by hand.</p>
+            <figure data-gallery>
+              <a href="images/moon-crossing.webp"><img data-i18n-alt="wire.moon.cars.alt" src="images/moon-crossing.webp" width="2880" height="864" loading="lazy" alt="Four cars at a crosswalk. The Moon is reflected in two windshields on the left and two rear windows on the right."></a>
+            </figure>
           </div>
         </div>
 
