@@ -337,59 +337,28 @@ dd {
   gap: 1.5rem clamp(28px, 4vw, 64px);
   align-items: start;
 }
-.signal-times { list-style: none; margin: 0; padding: 0; font-size: .96em; line-height: 1.45; }
-.signal-times li {
-  display: grid;
-  grid-template-columns: 5.2em 1fr;
-  align-items: baseline;
-  padding-block: .62em;
-  border-top: 1px solid var(--rule);
+.traffic-guide h3 { font-size: 1.5em; margin-bottom: .65em; }
+.traffic-guide ul { margin: 0; padding-left: 1.15em; line-height: 1.45; }
+.traffic-guide li + li { margin-top: .55em; }
+.traffic-guide li::marker { color: var(--link); }
+#traffic-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.signal-cycle figure { container-type: inline-size; }
+/* Leave room for the player controls below the traffic map. */
+.signal-cycle video:not(:fullscreen) {
+  height: calc(62.5cqw + 76px);
+  object-fit: contain;
+  object-position: top;
+  background: #10192a;
 }
-.signal-times li:last-child { border-bottom: 1px solid var(--rule); }
-.signal-times a {
-  display: flex;
-  align-items: center;
-  gap: .45em;
-  min-height: 44px;
-  margin-block: -.6em;
-  color: var(--link);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-}
-.signal-times a::before {
-  content: "";
-  border-block: .32em solid transparent;
-  border-left: .5em solid;
-}
-.signal-times a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.signal-times a:hover { text-decoration: underline; }
-.signal-times li:has([aria-current]) { border-top-color: var(--link); color: var(--ink); }
-.signal-times a[aria-current] { text-decoration: underline; text-underline-offset: .25em; }
-.traffic-map { --inbound: #83e4d8; --outbound: #ffb199; margin-top: 1rem; }
-.traffic-map svg { display: block; width: 100%; height: clamp(72px, 7.5vw, 98px); }
-.road-labels { display: grid; grid-template-columns: 40.86% auto 27.73%; text-align: center; margin-bottom: .35em; }
-.road-labels span:last-child { grid-column: 3; }
-.traffic-map .inbound { stroke: var(--inbound); }
-.traffic-map .outbound { stroke: var(--outbound); }
-.traffic-counts { display: flex; justify-content: space-between; gap: .7em; margin-top: .55em; }
-.traffic-counts > span { display: flex; align-items: center; gap: .5em; }
-.traffic-counts > span + span { text-align: right; }
-.traffic-counts strong { font-variant-numeric: tabular-nums; min-width: 2ch; }
-.traffic-counts b { background: #19243b; font-size: 1.1rem; line-height: 1.2; padding: 0 .3em; }
-.traffic-counts .inbound { color: var(--inbound); }
-.traffic-counts .outbound { color: var(--outbound); }
 .flow-notes { margin: 2.4em 0 0; }
 .flow-notes p + p { margin-top: 1em; }
 @media (max-width: 1000px) {
   .signal-cycle { grid-template-columns: minmax(0, 1fr); }
-  .signal-times { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 1.5em; }
-  .signal-times li:last-child { border-bottom: 0; }
+  .traffic-guide ul { columns: 2; column-gap: 2.6em; }
+  .traffic-guide li { break-inside: avoid; }
 }
 @media (max-width: 700px) {
-  .signal-times { display: block; }
-  .traffic-map { font-size: .8rem; }
-  .traffic-counts > span { gap: .3em; }
+  .traffic-guide ul { columns: 1; }
 }
 .avenue-views {
   display: grid;

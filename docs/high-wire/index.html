@@ -9,11 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=972f1ea6fa">
+  <link rel="stylesheet" href="article.css?v=195fe4b363">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=eb29df7291" defer></script>
-  <script src="traffic.js?v=efa6f8ab2b" defer></script>
-  <script src="article.js?v=ea7cbeac2b" defer></script>
+  <script src="translations.js?v=30fb8a15ce" defer></script>
+  <script src="traffic.js?v=0dc87d0205" defer></script>
+  <script src="article.js?v=f49c2b553e" defer></script>
   <script src="pedestrians.js?v=ab68019bed" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
@@ -244,7 +244,7 @@
                 <path d="M6 35v4h5v-4m26 0v4h5v-4M3 20h4m34 0h4" stroke="currentColor"/>
                 <path d="M6 25.5l8 1 1 4-8-1zm36 0-8 1-1 4 8-1z" fill="var(--lit)"/>
               </svg>
-              72–99
+              66–93
             </dd>
           </div>
           <div>
@@ -909,62 +909,30 @@
         <p data-i18n="wire.traffic" class="kicker">Traffic control</p>
         <h2 id="rush-hour" data-i18n="wire.flow.title">We squeezed rush hour into a minute</h2>
         <p data-i18n="wire.flow.intro" class="intro-text">Pack the cars too close together and nobody can change lanes. Space them too far apart and nobody needs to. We had a short stretch of avenue and one minute between red lights. How could we give drivers room to overtake, let pedestrians cut corners and even let someone run a red light without a crash or a traffic jam?</p>
-        <div class="signal-cycle">
+        <div class="signal-cycle" id="traffic-events">
           <figure>
-            <video data-i18n-label="wire.flow.video" src="traffic.mp4" poster="images/traffic.webp" width="1728" height="1080" preload="none" controls muted playsinline aria-label="One full signal cycle at the crossing, with traffic moving in both directions."></video>
-            <figcaption class="traffic-map" hidden>
-              <div class="road-labels">
-                <span data-i18n="wire.crosswalk">Crossing</span>
-                <span data-i18n="wire.map.tunnel">Tunnel</span>
-              </div>
-              <svg data-i18n-label="wire.flow.map" role="img" aria-label="Vehicle positions on the six lanes. The upper three lanes lead out of the tunnel and the lower three lead into it." viewBox="0 0 734.3 108" preserveAspectRatio="none">
-                <rect width="734.3" height="108" fill="#19243b"/>
-                <rect x="632.5" width="101.8" height="108" fill="#0b1224"/>
-                <path d="M0 18h734.3M0 36h734.3M0 72h734.3M0 90h734.3" stroke="#667894" stroke-dasharray="14 12"/>
-                <path d="M0 52.5h734.3M0 55.5h734.3" stroke="#e9b776"/>
-                <path d="M150 0v108" stroke="#d4e0fa" stroke-width="18" stroke-dasharray="6 4" opacity=".58"/>
-                <path d="M632.5 0v108" stroke="#838ea3" stroke-width="3"/>
-                <g stroke-linecap="round" stroke-width="8">
-                  <path class="inbound"/>
-                  <path class="outbound"/>
-                </g>
-              </svg>
-              <div class="traffic-counts">
-                <span><b class="inbound" aria-hidden="true">←</b> <span data-i18n="wire.flow.from">From the tunnel</span> <strong></strong></span>
-                <span><strong></strong> <span data-i18n="wire.flow.toward">Toward the tunnel</span> <b class="outbound" aria-hidden="true">→</b></span>
-              </div>
+            <video data-i18n-label="wire.flow.video" src="traffic.mp4" aria-describedby="traffic-description" poster="images/traffic.webp" width="1728" height="1080" preload="none" controls muted playsinline aria-label="One full signal cycle at the crossing, with traffic moving in both directions."></video>
+            <figcaption id="traffic-description">
+              <span data-i18n="wire.flow.map">Vehicle positions on the six lanes. The upper three lanes lead out of the tunnel and the lower three lead into it.</span>
+              <span class="traffic-counts" hidden>
+                <span data-i18n="wire.flow.from">From the tunnel</span> <strong></strong>.
+                <span data-i18n="wire.flow.toward">Toward the tunnel</span> <strong></strong>.
+              </span>
             </figcaption>
           </figure>
-          <ol class="signal-times">
-            <li>
-              <a href="traffic.mp4#t=0" aria-describedby="signal-0"><span data-i18n="wire.flow.play">Play from</span> 0:00</a>
-              <span id="signal-0" data-i18n="wire.flow.red">The walk signals are red. Two people are already crossing.</span>
-            </li>
-            <li>
-              <a href="traffic.mp4#t=3" aria-describedby="signal-1"><span data-i18n="wire.flow.play">Play from</span> 0:03</a>
-              <span id="signal-1" data-i18n="wire.flow.walk">A group steps off the left curb below the crossing and walks diagonally toward the stripes.</span>
-            </li>
-            <li>
-              <a href="traffic.mp4#t=10" aria-describedby="signal-2"><span data-i18n="wire.flow.play">Play from</span> 0:10</a>
-              <span id="signal-2" data-i18n="wire.flow.hurry">The green figure quickens its step. Some walkers notice sooner than others.</span>
-            </li>
-            <li>
-              <a href="traffic.mp4#t=19" aria-describedby="signal-3"><span data-i18n="wire.flow.play">Play from</span> 0:19</a>
-              <span id="signal-3" data-i18n="wire.flow.clear">On the right, the car in the middle lane sets off on red while the runner is still crossing.</span>
-            </li>
-            <li>
-              <a href="traffic.mp4#t=22.2" aria-describedby="signal-4"><span data-i18n="wire.flow.play">Play from</span> 0:22.2</a>
-              <span id="signal-4" data-i18n="wire.flow.green">Green at last. On the map, the back of the queue in the tunnel still hasn’t moved.</span>
-            </li>
-            <li>
-              <a href="traffic.mp4#t=31" aria-describedby="signal-5"><span data-i18n="wire.flow.play">Play from</span> 0:31</a>
-              <span id="signal-5" data-i18n="wire.flow.change">The car coming toward us in the middle lane signals, then slips in ahead of the blue bus.</span>
-            </li>
-            <li>
-              <a href="traffic.mp4#t=56" aria-describedby="signal-6"><span data-i18n="wire.flow.play">Play from</span> 0:56</a>
-              <span id="signal-6" data-i18n="wire.flow.amber">Both buses go through on amber. In each lane, the first driver with room to brake stops.</span>
-            </li>
-          </ol>
+          <div class="traffic-guide">
+            <h3 data-i18n="wire.flow.watch">What to watch for</h3>
+            <ul>
+              <li data-i18n="wire.flow.steady">Dense traffic flows steadily in both directions. Gaps open and close between cars and buses.</li>
+              <li data-i18n="wire.flow.maneuvers">Drivers flash their headlights, signal and change lanes to overtake.</li>
+              <li data-i18n="wire.flow.filtering">Motorcyclists squeeze between stopped cars and pass moving traffic along the curb.</li>
+              <li data-i18n="wire.flow.riders">The lights are already red when two riders slip between pedestrians on the crosswalk. They cross in opposite directions less than a second apart.</li>
+              <li data-i18n="wire.flow.queues">Brake lights come on as queues form. On green, the first cars pull away while the last ones still wait in the tunnel.</li>
+              <li data-i18n="wire.flow.walkers">Some pedestrians cross on red or cut corners. Others hurry when the green figure speeds up.</li>
+              <li data-i18n="wire.flow.earlyStart">A driver pulls away on red while the last pedestrian is still running across.</li>
+              <li data-i18n="wire.flow.amber">On amber, the oncoming car in the middle lane goes through. The car behind it stops.</li>
+            </ul>
+          </div>
         </div>
         <div class="columns flow-notes">
           <div id="rider-rules">
@@ -984,7 +952,7 @@
           </div>
           <div id="lane-changes">
             <h3 data-i18n="wire.flow.blinks">Why the extra blink?</h3>
-            <p data-i18n="wire.flow.priority">We check that there’s enough road left to signal and change lanes. A driver approaching the crossing also has to finish before amber. Of those who can make it, we give priority to the one who’ll cross the lane divider closest to the stripes. That’s where you can see the maneuver best.</p>
+            <p data-i18n="wire.flow.priority">A car can leave the frame halfway through a lane change. On the approach to the crossing, drivers have to finish the maneuver before the stripes and before the light turns amber. We give priority to the driver who’ll cross the lane divider closest to the stripes. That’s where you can see the maneuver best.</p>
             <p data-i18n="wire.flow.check">Every lane change uses the middle lane, so we allow one at a time in each direction. If the driver behind needs to ease off to make room, we let the indicator blink once more. Then we check again. A motorcycle may have slipped into the gap. If it has, we cancel the move.</p>
             <p data-i18n="wire.flow.catch">During the move, both lanes reserve space for the car. Once it’s across, the driver it left behind briefly speeds up to close the gap, but only as fast as the available braking distance allows.</p>
           </div>
