@@ -432,7 +432,8 @@ h3 + .spread, .cloud-sky { margin-top: 1.7em; }
 .columns { margin: 1.3em 0 1.8em; grid-template-columns: repeat(2, 1fr); align-items: start; }
 .columns p { margin-bottom: 0; }
 .collection-block p { max-width: 78ch; margin-bottom: 1.5em; }
-.order-heading, .order-note { margin-top: 2em; }
+#z-order hr { margin: 1.5em 0; border: 0; border-top: 1px solid var(--rule); }
+.order-note { margin-top: 2em; }
 /* Match the heights of the 515 × 367 detail and the 16:9 view. */
 .order-comparison { grid-template-columns: minmax(0, .79fr) minmax(0, 1fr); }
 .order-location { position: relative; display: block; }
