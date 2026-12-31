@@ -928,6 +928,7 @@ time { display: block; color: var(--ink); font-weight: 600; margin: 1em 0 .4em; 
 .choices ~ div h4 { display: none; }
 .sequence { display: grid; grid-template-columns: minmax(0, 1fr); }
 .sequence figure img { aspect-ratio: 16 / 9; }
+.neon-demo figure img { aspect-ratio: 7 / 3; }
 .cloud-sky figure img { aspect-ratio: 3200 / 760; }
 .sequence figure + figure { margin-top: 1em; }
 /* All panels share one row so the tallest sets its height even when hidden. */
