@@ -537,6 +537,12 @@ dd {
 .zone::after { content: "←"; font-size: 1.4em; }
 .zone:nth-of-type(n+3) { grid-row: 3; }
 .zone:nth-of-type(n+3)::after { content: "→"; }
+.route-map .zone.exit:last-of-type {
+  grid-column: 3;
+  margin-left: 73.43%;
+  width: var(--zone);
+  z-index: 1;
+}
 /* The side elevation shares the plan’s street distances. Each row is half a storey. */
 .avenue-profile {
   grid-template-columns: var(--camera) var(--zone) minmax(0, .6325fr) minmax(0, .3675fr) var(--zone);
