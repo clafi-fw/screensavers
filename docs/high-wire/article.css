@@ -278,6 +278,7 @@ dd {
   letter-spacing: -.05em;
   margin: 0 0 .1em;
 }
+.counts sup { font-size: .55em; line-height: 0; }
 .counts svg {
   flex: none;
   width: .79em;
