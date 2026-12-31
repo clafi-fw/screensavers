@@ -362,7 +362,7 @@
 
   function setupTrafficGuide() {
     const guide = document.querySelector(".traffic-guide");
-    const movie = document.querySelector("#traffic video");
+    const movie = document.querySelector("#traffic-events video");
 
     function playAt(event, seconds) {
       if (!followsLink(event))
@@ -405,7 +405,7 @@
   setupTrafficGuide();
 
   function setupTrafficCounts() {
-    const section = document.getElementById("traffic");
+    const section = document.getElementById("traffic-events");
     const movie = section.querySelector("video");
     const counts = section.querySelector(".traffic-counts");
     const [incoming, outgoing] = counts.querySelectorAll("strong");
@@ -434,6 +434,7 @@
   function setupContents() {
     const nav = document.getElementById("contents");
     const list = nav.querySelector(".chapters");
+    const index = document.querySelector(".chapter-index");
     const drawer = document.getElementById("contents-drawer");
     const toggle = document.querySelector(".contents-toggle");
     const main = document.querySelector("main");
@@ -452,11 +453,11 @@
       const link = group.querySelector("a");
       const section = document.getElementById(link.hash.slice(1));
       entries.push({ group, link, target: section });
-      if (section === document.body)
+      if (!section.closest("article"))
         continue;
-      const headings = section.querySelectorAll("h2[id], h3");
-      if (!headings.length)
-        continue;
+      const shortcut = document.createElement("li");
+      shortcut.append(link.cloneNode(true));
+      index.append(shortcut);
 
       const button = document.createElement("button");
       const children = document.createElement("ul");
@@ -469,7 +470,7 @@
       group.append(button, children);
       expand(group, false);
 
-      for (const heading of headings) {
+      for (const heading of section.querySelectorAll("h3")) {
         const target = heading.closest("[id]");
         const item = document.createElement("li");
         const topic = document.createElement("a");
@@ -497,7 +498,7 @@
     }
 
     function track() {
-      // The first topic can be active while the URL still points to its chapter.
+      // Keep a followed link in view when the page reflows across breakpoints.
       if (width !== innerWidth && anchor?.link.hash === location.hash)
         anchor.target.scrollIntoView();
       width = innerWidth;
@@ -515,7 +516,9 @@
           top = y;
         }
       }
-      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
+      if (anchor)
+        next = anchor;
+      else if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1)
         next = entries.at(-1);
       if (next === active)
         return;
