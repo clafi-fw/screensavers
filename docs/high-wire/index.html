@@ -9,11 +9,11 @@
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=989872387a">
+  <link rel="stylesheet" href="article.css?v=7c0a8eef62">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
-  <script src="translations.js?v=bf94140ac3" defer></script>
+  <script src="translations.js?v=04031a5e41" defer></script>
   <script src="traffic.js?v=0dc87d0205" defer></script>
-  <script src="article.js?v=f4d50f6a3f" defer></script>
+  <script src="article.js?v=d1fcc446b8" defer></script>
   <script src="pedestrians.js?v=ab68019bed" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
@@ -651,16 +651,20 @@
             <p data-i18n="wire.focus.workers">The computer’s main processor runs one or two background tasks called workers. Each worker redraws the visible part of a layer in high definition, with a margin around the edges. When the camera moves steadily, the worker draws a little farther ahead.</p>
             <p data-i18n="wire.focus.update">Each sharper piece replaces its part of the preview as soon as it’s ready. When the graphics card handles the job, it redraws one layer per frame.</p>
           </div>
-          <div data-i18n-label="wire.focus.label" class="sequence" data-gallery role="group" aria-label="Scenery detail at the crossing">
-            <figure data-i18n-choice="wire.focus.first" data-choice="First frame">
-              <a href="images/city-preview.webp"><img data-i18n-alt="wire.focus.first.alt" src="images/city-preview.webp" width="1600" height="900" loading="lazy" alt="Pedestrians and traffic lights have sharp outlines while the crossing stripes and buildings are blurred."></a>
-              <figcaption data-i18n="wire.focus.first.caption">The people are already in focus. The stripes beneath them are part of the low-resolution preview.</figcaption>
-            </figure>
-            <figure data-i18n-choice="wire.focus.full" data-choice="Full detail">
-              <a href="images/city-detail.webp"><img data-i18n-alt="wire.focus.full.alt" src="images/city-detail.webp" width="1600" height="900" loading="lazy" alt="The same pedestrians on sharply defined stripes, with window frames and shop signs visible on both sides."></a>
-              <figcaption data-i18n="wire.focus.full.caption">The same instant with the scenery redrawn. The edges of the stripes, the shop signs and the window frames are now sharp.</figcaption>
-            </figure>
-          </div>
+          <figure data-gallery>
+            <div class="comparison">
+              <a data-before="images/city-preview.webp" href="images/city-detail.webp" data-i18n-label="wire.focus.label" aria-label="Scenery detail at the crossing">
+                <img data-i18n-alt="wire.focus.first.alt" src="images/city-preview.webp" width="1600" height="900" loading="lazy" alt="Pedestrians and traffic lights have sharp outlines while the crossing stripes and buildings are blurred.">
+                <img data-i18n-alt="wire.focus.full.alt" src="images/city-detail.webp" width="1600" height="900" loading="lazy" alt="The same pedestrians on sharply defined stripes, with window frames and shop signs visible on both sides.">
+              </a>
+              <span data-i18n="wire.focus.first">First frame</span>
+              <span data-i18n="wire.focus.full">Full detail</span>
+            </div>
+            <figcaption>
+              <span data-i18n="wire.focus.first.caption">The people are already in focus. The stripes beneath them are part of the low-resolution preview.</span>
+              <span data-i18n="wire.focus.full.caption">The same instant with the scenery redrawn. The edges of the stripes, the shop signs and the window frames are now sharp.</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="collection-block" id="z-order" data-gallery>
@@ -969,14 +973,16 @@
             <p data-i18n="wire.car.alone.caption">Watch the shadow around the license plate when a second car pulls up behind the hatchback.</p>
             <p data-i18n="wire.car.behind.caption">The driver behind flashes the headlights. We paint the beams on the road and two spots of light on the hatchback. As the gap widens, the spots spread out and fade.</p>
           </div>
-          <div class="sequence" role="group" data-i18n-label="wire.car.beams" aria-label="Headlights on the back of the car ahead">
-            <figure data-choice="Alone" data-i18n-choice="wire.car.alone">
-              <img src="images/car-alone.webp" width="800" height="600" loading="lazy" alt="The license plate sits in shadow between two red taillights." data-i18n-alt="wire.car.alone.alt">
-            </figure>
-            <figure data-initial data-choice="Car behind" data-i18n-choice="wire.car.behind">
-              <img src="images/car-followed.webp" width="800" height="600" loading="lazy" alt="Two beams from the car behind light up the road and the back of the hatchback." data-i18n-alt="wire.car.behind.alt">
-            </figure>
-          </div>
+          <figure data-gallery>
+            <div class="comparison">
+              <a data-before="images/car-alone.webp" href="images/car-followed.webp" data-i18n-label="wire.car.beams" aria-label="Headlights on the back of the car ahead">
+                <img src="images/car-alone.webp" width="800" height="600" loading="lazy" alt="The license plate sits in shadow between two red taillights." data-i18n-alt="wire.car.alone.alt">
+                <img src="images/car-followed.webp" width="800" height="600" loading="lazy" alt="Two beams from the car behind light up the road and the back of the hatchback." data-i18n-alt="wire.car.behind.alt">
+              </a>
+              <span data-i18n="wire.car.alone">Alone</span>
+              <span data-i18n="wire.car.behind">Car behind</span>
+            </div>
+          </figure>
         </div>
 
         <div class="collection-block" id="models">
@@ -1094,27 +1100,35 @@
 
         <div id="building-secrets" class="collection-block">
           <h3 data-i18n="wire.build.details">Rooftops and window displays</h3>
-          <div class="columns">
-            <div class="sequence" data-gallery role="group" data-i18n-label="wire.build.shadow" aria-label="How a dormer hides the edge of a shadow">
-              <figure data-i18n-choice="wire.build.ridge" data-choice="Bare ridge">
-                <a href="images/building-ridge.webp"><img data-i18n-alt="wire.build.ridge.alt" src="images/building-ridge.webp" width="1920" height="1080" loading="lazy" alt="A bright line along the roof stops abruptly just short of a black cat."></a>
-                <figcaption data-i18n="wire.build.ridge.caption">Follow the bright ridge toward the cat. See where the light suddenly stops and the cat’s shadow begins?</figcaption>
-              </figure>
-              <figure data-i18n-choice="wire.build.cat" data-choice="With dormers">
-                <a href="images/building-cat.webp"><img data-i18n-alt="wire.build.cat.alt" src="images/building-cat.webp" width="1920" height="1080" loading="lazy" alt="A dormer with a bird on top covers the break in the bright line."></a>
-                <figcaption data-i18n="wire.build.cat.caption">We hide the join behind the first dormer. And now that we’ve put the window back, someone’s watching us.</figcaption>
-              </figure>
-            </div>
-            <div class="sequence" data-gallery role="group" data-i18n-label="wire.build.wafer" aria-label="How the waffle gets its texture">
-              <figure data-i18n-choice="wire.build.waffle" data-choice="Flat">
-                <a href="images/shop-waffle.webp"><img data-i18n-alt="wire.build.waffle.alt" src="images/shop-waffle.webp" width="1600" height="900" loading="lazy" alt="Dark curved lines cross on the wafer below a pink scoop."></a>
-                <figcaption data-i18n="wire.build.waffle.caption">Nine curves in one direction and nine in the other give us the diamonds. The wafer still looks flat.</figcaption>
-              </figure>
-              <figure data-i18n-choice="wire.build.relief" data-choice="Embossed">
-                <a href="images/shop-relief.webp"><img data-i18n-alt="wire.build.relief.alt" src="images/shop-relief.webp" width="1600" height="900" loading="lazy" alt="A pale line runs along the lower edge of each brown groove."></a>
-                <figcaption data-i18n="wire.build.relief.caption">We draw the same lattice in ivory just below the brown one. Now the grooves look deep enough to catch the light.</figcaption>
-              </figure>
-            </div>
+          <div class="columns" data-gallery>
+            <figure>
+              <div class="comparison">
+                <a data-before="images/building-ridge.webp" href="images/building-cat.webp" data-i18n-label="wire.build.shadow" aria-label="How a dormer hides the edge of a shadow">
+                  <img data-i18n-alt="wire.build.ridge.alt" src="images/building-ridge.webp" width="1920" height="1080" loading="lazy" alt="A bright line along the roof stops abruptly just short of a black cat.">
+                  <img data-i18n-alt="wire.build.cat.alt" src="images/building-cat.webp" width="1920" height="1080" loading="lazy" alt="A dormer with a bird on top covers the break in the bright line.">
+                </a>
+                <span data-i18n="wire.build.ridge">Bare ridge</span>
+                <span data-i18n="wire.build.cat">With dormers</span>
+              </div>
+              <figcaption>
+                <span data-i18n="wire.build.ridge.caption">Follow the bright ridge toward the cat. See where the light suddenly stops and the cat’s shadow begins?</span>
+                <span data-i18n="wire.build.cat.caption">We hide the join behind the first dormer. And now that we’ve put the window back, someone’s watching us.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div class="comparison">
+                <a data-before="images/shop-waffle.webp" href="images/shop-relief.webp" data-i18n-label="wire.build.wafer" aria-label="How the waffle gets its texture">
+                  <img data-i18n-alt="wire.build.waffle.alt" src="images/shop-waffle.webp" width="1600" height="900" loading="lazy" alt="Dark curved lines cross on the wafer below a pink scoop.">
+                  <img data-i18n-alt="wire.build.relief.alt" src="images/shop-relief.webp" width="1600" height="900" loading="lazy" alt="A pale line runs along the lower edge of each brown groove.">
+                </a>
+                <span data-i18n="wire.build.waffle">Flat</span>
+                <span data-i18n="wire.build.relief">Embossed</span>
+              </div>
+              <figcaption>
+                <span data-i18n="wire.build.waffle.caption">Nine curves in one direction and nine in the other give us the diamonds. The wafer still looks flat.</span>
+                <span data-i18n="wire.build.relief.caption">We draw the same lattice in ivory just below the brown one. Now the grooves look deep enough to catch the light.</span>
+              </figcaption>
+            </figure>
           </div>
           <div class="columns">
             <figure>
@@ -1128,22 +1142,22 @@
           </div>
         </div>
 
-        <div class="spread storefronts" id="storefronts">
+        <div class="spread" id="storefronts">
           <div class="copy">
             <h3 data-i18n="wire.storefronts.title">Why we lowered the storefront windows</h3>
-            <p data-i18n="wire.storefronts.walk">Watch the person with the backpack walk past the ice cream shop. In the top view, you can count every step, but it’s hard to see the arms swing.</p>
-            <p data-i18n="wire.storefronts.light">From this angle, the dark strip of wall under the windows lined up with the walker’s hands. We wanted to keep the dark silhouettes against the pink light, so we brought the glass down to the sidewalk.</p>
+            <p data-i18n="wire.storefronts.walk">Drag the divider across the ice cream shop. Look at the arms of the people passing the windows.</p>
+            <p data-i18n="wire.storefronts.light">From this angle, the dark strip of wall under the windows lined up with the walkers’ hands. We wanted to keep the dark silhouettes against the pink light, so we brought the glass down to the sidewalk.</p>
             <p data-i18n="wire.storefronts.corner">Around the corner, the very same shop still had high sills. We lowered the windows all along the avenue and gave each display its own counter, a little way back from the glass.</p>
           </div>
-          <figure>
-            <a class="play" data-i18n-video="wire.storefronts.title" href="storefronts.mp4" data-video-title="Why we lowered the storefront windows">
-              <img data-i18n-alt="wire.storefronts.alt" src="images/storefronts.webp" width="1120" height="1148" loading="lazy" alt="Two views of the same walk. Above, the walker’s hands blend into the wall. Below, they swing in front of the lit window.">
-              <svg viewBox="0 0 48 48" role="img" data-i18n-label="wire.riders.play" aria-label="Watch in slow motion">
-                <circle cx="24" cy="24" r="23" fill="var(--night)" stroke="currentColor"/>
-                <path d="M19 14 34 24 19 34Z" fill="currentColor"/>
-              </svg>
-            </a>
-            <figcaption data-i18n="wire.storefronts.caption">The same steps at half speed, before the change (top) and after (bottom).</figcaption>
+          <figure data-gallery>
+            <div class="comparison">
+              <a data-before="images/storefronts-before.webp" href="images/storefronts-after.webp" data-split="56" data-i18n-label="wire.storefronts.title" aria-label="Why we lowered the storefront windows">
+                <img data-i18n-alt="wire.storefronts.before.alt" src="images/storefronts-before.webp" width="3840" height="2160" loading="lazy" alt="The dark wall below the ice cream shop windows hides the outlines of the walkers’ arms.">
+                <img data-i18n-alt="wire.storefronts.after.alt" src="images/storefronts-after.webp" width="3840" height="2160" loading="lazy" alt="The glass reaches the sidewalk. The walkers’ arms stand out against the pink light.">
+              </a>
+              <span data-i18n="wire.viewer.before">Before</span>
+              <span data-i18n="wire.viewer.after">After</span>
+            </div>
           </figure>
         </div>
 
@@ -1237,28 +1251,36 @@
 
           <div id="neon-secrets" class="collection-block">
             <h3 data-i18n="wire.neon.details">Neon signs up close</h3>
-            <p data-i18n="wire.neon.compare">We’ve undone one little trick in the first picture of each pair. Switch to the second to see what we changed.</p>
-            <div class="columns">
-              <div class="sequence" data-gallery role="group" data-i18n-label="wire.neon.windows" aria-label="The windows behind the Café sign">
-                <figure data-i18n-choice="wire.neon.bright" data-choice="Lights on">
-                  <a href="images/neon-bright.webp"><img data-i18n-alt="wire.neon.bright.alt" src="images/neon-bright.webp" width="1920" height="1080" loading="lazy" alt="Three bright windows shine through the cup and the lettering."></a>
-                  <figcaption data-i18n="wire.neon.bright.caption">Who filled the cup? The light comes from a window in the next building.</figcaption>
-                </figure>
-                <figure data-i18n-choice="wire.neon.cafe" data-choice="Lights dimmed">
-                  <a href="images/neon-cafe.webp"><img data-i18n-alt="wire.neon.cafe.alt" src="images/neon-cafe.webp" width="1920" height="1080" loading="lazy" alt="The cup and lettering stand out against three dim windows."></a>
-                  <figcaption data-i18n="wire.neon.cafe.caption">We dim just the windows that overlap the sign and leave the others alone. The coffee cup is empty again.</figcaption>
-                </figure>
-              </div>
-              <div class="sequence" data-gallery role="group" data-i18n-label="wire.neon.reflection" aria-label="The reflection of ICE CREAM across the avenue">
-                <figure data-i18n-choice="wire.neon.mirror" data-choice="In the mirror">
-                  <a href="images/neon-mirror.webp"><img data-i18n-alt="wire.neon.mirror.alt" src="images/neon-mirror.webp" width="1920" height="1080" loading="lazy" alt="Reflections of mint green letters and pink scoops appear above a row of arched windows."></a>
-                  <figcaption data-i18n="wire.neon.mirror.caption">We flip the sign to draw its reflection across the avenue. ICE lands in the windows. Most of CREAM lands on the wall.</figcaption>
-                </figure>
-                <figure data-i18n-choice="wire.neon.shifted" data-choice="After the shift">
-                  <a href="images/neon-shifted.webp"><img data-i18n-alt="wire.neon.shifted.alt" src="images/neon-shifted.webp" width="1920" height="1080" loading="lazy" alt="The mint green lettering now shows through the arches below ICE."></a>
-                  <figcaption data-i18n="wire.neon.shifted.caption">We move just the reflection of CREAM half a window bay sideways and half a story down. Look for the backward C in the dark arch on the right.</figcaption>
-                </figure>
-              </div>
+            <p data-i18n="wire.neon.compare">Drag each divider to see what we changed behind the signs and in the reflections.</p>
+            <div class="columns" data-gallery>
+              <figure>
+                <div class="comparison">
+                  <a data-before="images/neon-bright.webp" href="images/neon-cafe.webp" data-i18n-label="wire.neon.windows" aria-label="The windows behind the Café sign">
+                    <img data-i18n-alt="wire.neon.bright.alt" src="images/neon-bright.webp" width="1920" height="1080" loading="lazy" alt="Three bright windows shine through the cup and the lettering.">
+                    <img data-i18n-alt="wire.neon.cafe.alt" src="images/neon-cafe.webp" width="1920" height="1080" loading="lazy" alt="The cup and lettering stand out against three dim windows.">
+                  </a>
+                  <span data-i18n="wire.neon.bright">Lights on</span>
+                  <span data-i18n="wire.neon.cafe">Lights dimmed</span>
+                </div>
+                <figcaption>
+                  <span data-i18n="wire.neon.bright.caption">Who filled the cup? The light comes from a window in the next building.</span>
+                  <span data-i18n="wire.neon.cafe.caption">We dim just the windows that overlap the sign and leave the others alone. The coffee cup is empty again.</span>
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="comparison">
+                  <a data-before="images/neon-mirror.webp" href="images/neon-shifted.webp" data-i18n-label="wire.neon.reflection" aria-label="The reflection of ICE CREAM across the avenue">
+                    <img data-i18n-alt="wire.neon.mirror.alt" src="images/neon-mirror.webp" width="1920" height="1080" loading="lazy" alt="Reflections of mint green letters and pink scoops appear above a row of arched windows.">
+                    <img data-i18n-alt="wire.neon.shifted.alt" src="images/neon-shifted.webp" width="1920" height="1080" loading="lazy" alt="The mint green lettering now shows through the arches below ICE.">
+                  </a>
+                  <span data-i18n="wire.neon.mirror">In the mirror</span>
+                  <span data-i18n="wire.neon.shifted">After the shift</span>
+                </div>
+                <figcaption>
+                  <span data-i18n="wire.neon.mirror.caption">We flip the sign to draw its reflection across the avenue. ICE lands in the windows. Most of CREAM lands on the wall.</span>
+                  <span data-i18n="wire.neon.shifted.caption">We move just the reflection of CREAM half a window bay sideways and half a story down. Look for the backward C in the dark arch on the right.</span>
+                </figcaption>
+              </figure>
             </div>
             <div class="neon-details" data-gallery>
               <figure>
@@ -1288,16 +1310,20 @@
             <p data-i18n="wire.light.solution">To reveal them, we added four reflections along their path. Pink light from the ice cream shop fills the gap between the reflections of the green walk signal and the red traffic light.</p>
             <p data-i18n="wire.light.result">The walkers stay just as dark. Their silhouettes stand out against the brighter road.</p>
           </div>
-          <div data-i18n-label="wire.light.title" class="sequence" data-gallery role="group" aria-label="Light on the asphalt">
-            <figure data-i18n-choice="wire.light.on" data-choice="With extra light">
-              <a href="images/crossing.webp"><img data-i18n-alt="wire.light.on.alt" src="images/crossing.webp" alt="Pedestrians cross diagonally below the stripes. Pink light outlines the walkers between the green and red reflections." width="3200" height="1800" loading="lazy"></a>
-              <figcaption data-i18n="wire.light.on.caption">From left to right, the reflections come from the pet shop’s neon sign, the green walk signal, the red traffic light and the overhead lamp.</figcaption>
-            </figure>
-            <figure data-i18n-choice="wire.light.off" data-choice="Without extra light">
-              <a href="images/unlit.webp"><img data-i18n-alt="wire.light.off.alt" src="images/unlit.webp" alt="The same walkers blend into the dark road while the striped crossing stays bright." width="3200" height="1800" loading="lazy"></a>
-              <figcaption data-i18n="wire.light.off.caption">The same instant without the pink light from the ice cream shop or the four reflections. The sign, signals and overhead lamp are still lit.</figcaption>
-            </figure>
-          </div>
+          <figure data-gallery>
+            <div class="comparison">
+              <a data-before="images/unlit.webp" href="images/crossing.webp" data-i18n-label="wire.light.title" aria-label="Light on the asphalt">
+                <img data-i18n-alt="wire.light.off.alt" src="images/unlit.webp" alt="The same walkers blend into the dark road while the striped crossing stays bright." width="3200" height="1800" loading="lazy">
+                <img data-i18n-alt="wire.light.on.alt" src="images/crossing.webp" alt="Pedestrians cross diagonally below the stripes. Pink light outlines the walkers between the green and red reflections." width="3200" height="1800" loading="lazy">
+              </a>
+              <span data-i18n="wire.light.off">Without extra light</span>
+              <span data-i18n="wire.light.on">With extra light</span>
+            </div>
+            <figcaption>
+              <span data-i18n="wire.light.off.caption">The same instant without the pink light from the ice cream shop or the four reflections. The sign, signals and overhead lamp are still lit.</span>
+              <span data-i18n="wire.light.on.caption">From left to right, the reflections come from the pet shop’s neon sign, the green walk signal, the red traffic light and the overhead lamp.</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="spread" id="car-reflections">
@@ -1599,13 +1625,20 @@
               <a href="images/museum-turn.webp"><img data-i18n-alt="wire.museum.turn.alt" src="images/museum-turn-thumb.webp" width="640" height="360" loading="lazy" alt="Grace balances on one foot as she turns against an orange sky, with the sun to her left."></a>
               <figcaption><time datetime="2026-12-03">3 December 2026</time><span data-i18n="wire.museum.turn.caption">The new zoom control brings Grace’s turn into view. Two points of light mark her eyes.</span></figcaption>
             </figure>
-            <figure>
-              <a href="images/museum-flat.webp"><img data-i18n-alt="wire.museum.flat.alt" src="images/museum-flat-thumb.webp" width="640" height="360" loading="lazy" alt="A long, flat bus and a car approach side by side near a record shop."></a>
-              <figcaption><time datetime="2026-12-22">22 December 2026</time><span data-i18n="wire.museum.flat.caption">All cars and buses are drawn as flat shapes. Their windshields and headlights lie in the same plane as their roofs.</span></figcaption>
-            </figure>
-            <figure>
-              <a href="images/museum-perspective.webp"><img data-i18n-alt="wire.museum.perspective.alt" src="images/museum-perspective-thumb.webp" width="640" height="360" loading="lazy" alt="The same bus with an upright windshield, a roof hatch and a row of side windows."></a>
-              <figcaption><time datetime="2026-12-22">22 December 2026</time><span data-i18n="wire.museum.perspective.caption">The same cars and buses at the same instant, now drawn in perspective. You can see the sides of the cars and the row of windows along the bus.</span></figcaption>
+            <figure class="archive-comparison">
+              <div class="comparison">
+                <a data-before="images/museum-flat.webp" href="images/museum-perspective.webp" data-split="34" data-i18n-label="wire.vehicles" aria-label="Vehicles">
+                  <img data-i18n-alt="wire.museum.flat.alt" src="images/museum-flat-thumb.webp" width="640" height="360" loading="lazy" alt="A long, flat bus and a car approach side by side near a record shop.">
+                  <img data-i18n-alt="wire.museum.perspective.alt" src="images/museum-perspective-thumb.webp" width="640" height="360" loading="lazy" alt="The same bus with an upright windshield, a roof hatch and a row of side windows.">
+                </a>
+                <span data-i18n="wire.viewer.before">Before</span>
+                <span data-i18n="wire.viewer.after">After</span>
+              </div>
+              <figcaption>
+                <time datetime="2026-12-22">22 December 2026</time>
+                <span data-i18n="wire.museum.flat.caption">All cars and buses are drawn as flat shapes. Their windshields and headlights lie in the same plane as their roofs.</span>
+                <span data-i18n="wire.museum.perspective.caption">The same cars and buses at the same instant, now drawn in perspective. You can see the sides of the cars and the row of windows along the bus.</span>
+              </figcaption>
             </figure>
             <figure>
               <a href="images/museum-rounded-cars.webp"><img data-i18n-alt="wire.museum.rounded.alt" src="images/museum-rounded-cars.webp" width="1560" height="620" loading="lazy" alt="Cars with rounded bodies, curved window frames and highlights along the edges of the roofs."></a>
@@ -1667,9 +1700,9 @@
     </div>
     <div class="stage"></div>
     <div class="viewer-bar">
-      <button data-i18n-label="wire.viewer.previous" type="button" class="previous" aria-label="Previous image">←</button>
+      <button data-i18n-label="wire.viewer.previous" type="button" class="previous" aria-label="Previous item">←</button>
       <p class="caption" aria-live="polite" aria-atomic="true"></p>
-      <button data-i18n-label="wire.viewer.next" type="button" class="next" aria-label="Next image">→</button>
+      <button data-i18n-label="wire.viewer.next" type="button" class="next" aria-label="Next item">→</button>
     </div>
   </dialog>
   <dialog id="contents-drawer" data-i18n-label="wire.contents" aria-label="Contents"></dialog>

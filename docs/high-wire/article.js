@@ -589,45 +589,62 @@
   let index;
   let pending;
 
-  function stepImage(delta) {
-    const from = pending?.index ?? index;
-    showImage((from + delta + items.length) % items.length);
+  function mediaItem(link) {
+    const thumbnails = [...link.querySelectorAll("img")];
+    const video = link.type.startsWith("video/") || link.hasAttribute("data-video-title");
+    const kind = video ? "video" : link.hasAttribute("data-before") ? "comparison" : "picture";
+    const inline = kind === "comparison" && link.closest(".comparison");
+    if (inline)
+      addSplitter(inline);
+    return { link, kind, thumbnails, inline };
   }
 
-  function loadPicture(link, priority) {
-    if (pictures.has(link))
-      return pictures.get(link);
+  function stepItem(delta) {
+    const from = pending?.index ?? index;
+    showItem((from + delta + items.length) % items.length);
+  }
 
-    const thumbnail = link.querySelector("img");
-    const image = new Image();
-    image.alt = thumbnail.alt;
-    image.style.aspectRatio = `auto ${thumbnail.getAttribute("width")} / ${thumbnail.getAttribute("height")}`;
-    image.fetchPriority = priority;
-    image.src = link.href;
-    const ready = image.decode().catch(() => {
-      if (thumbnail.src !== link.href)
-        image.src = thumbnail.src;
+  function loadPictures(item, priority) {
+    if (pictures.has(item))
+      return pictures.get(item);
+
+    const { link, kind, thumbnails } = item;
+    const sources = kind === "comparison" ? [link.dataset.before, link.href] : [link.href];
+    const images = sources.map((src, i) => {
+      const thumbnail = thumbnails[i];
+      const image = new Image();
+      image.alt = thumbnail.alt;
+      image.style.aspectRatio = `auto ${thumbnail.getAttribute("width")} / ${thumbnail.getAttribute("height")}`;
+      image.fetchPriority = priority;
+      image.src = src;
+      return image;
     });
-    const picture = { image, ready };
-    pictures.set(link, picture);
-    return picture;
+    const ready = Promise.all(images.map((image, i) => image.decode().catch(() => {
+      if (thumbnails[i].src !== image.src)
+        image.src = thumbnails[i].src;
+    })));
+    const entry = { images, ready };
+    pictures.set(item, entry);
+    return entry;
   }
 
   function preloadNeighbors() {
     const before = items[(index + items.length - 1) % items.length];
     const after = items[(index + 1) % items.length];
-    for (const link of pictures.keys()) {
-      if (link !== items[index] && link !== before && link !== after)
-        pictures.delete(link);
+    for (const item of pictures.keys()) {
+      if (item !== items[index] && item !== before && item !== after)
+        pictures.delete(item);
     }
-    loadPicture(after, "low");
-    loadPicture(before, "low");
+    for (const item of [before, after]) {
+      if (item.kind !== "video")
+        loadPictures(item, "low");
+    }
   }
 
-  function pictureCaption(link) {
+  function itemCaption({ link, inline }) {
     const text = document.createElement("span");
     const figure = link.closest("figure");
-    const heading = figure?.dataset.choice || (figure && link.textContent.trim());
+    const heading = inline ? link.getAttribute("aria-label") : figure?.dataset.choice || (figure && link.textContent.trim());
     const label = figure?.querySelector(".description") || figure?.querySelector("figcaption") || link;
     text.textContent = (label.innerText || label.textContent).trim().replace(/\s*\n+\s*/g, " · ");
     if (heading) {
@@ -638,133 +655,192 @@
     return text;
   }
 
-  async function showImage(i) {
-    const link = items[i];
-    const { image, ready } = loadPicture(link, "high");
-
-    // Keep the current picture and caption together until the next frame is ready.
-    if (viewer.open) {
-      const request = { index: i };
-      pending = request;
-      await ready;
-      if (!viewer.open || pending !== request)
-        return;
+  function addSplitter(frame, source) {
+    const [left, right] = frame.querySelectorAll("span");
+    const splitter = document.createElement("input");
+    splitter.type = "range";
+    splitter.value = source?.value ?? frame.querySelector("a")?.dataset.split ?? 50;
+    function split() {
+      const value = splitter.valueAsNumber;
+      frame.style.setProperty("--split", value + "%");
+      splitter.setAttribute("aria-valuetext", `${left.textContent} ${value}% · ${right.textContent} ${100 - value}%`);
     }
-    pending = null;
-    if (viewer.open && i === index)
-      stage.replaceChildren(image);
-    else
-      displayImage(i, image);
-    preloadNeighbors();
+    function localize() {
+      const labels = screensaverTranslations[document.documentElement.lang];
+      splitter.setAttribute("aria-label", labels["wire.viewer.splitter"] ?? "Before and after comparison");
+      const link = frame.querySelector("a");
+      if (link)
+        link.title = labels["wire.viewer.enlarge"] ?? "Enlarge comparison";
+      split();
+    }
+    splitter.addEventListener("input", () => {
+      split();
+      if (source) {
+        source.value = splitter.value;
+        source.dispatchEvent(new Event("input"));
+      }
+    });
+    if (frame.isConnected)
+      document.addEventListener("gallerylanguagechange", localize);
+    localize();
+    frame.append(splitter);
   }
 
-  function displayImage(i, image) {
+  function comparison(images, { inline, thumbnails }) {
+    const frame = document.createElement("div");
+    frame.className = "comparison";
+    const thumbnail = thumbnails[0];
+    stage.style.setProperty("--ratio", thumbnail.getAttribute("width") / thumbnail.getAttribute("height"));
+    frame.append(...images);
+    if (inline) {
+      for (const label of inline.querySelectorAll("span"))
+        frame.append(label.cloneNode(true));
+    } else {
+      const labels = screensaverTranslations[document.documentElement.lang];
+      const left = document.createElement("span");
+      const right = document.createElement("span");
+      left.textContent = labels["wire.viewer.before"] ?? "Before";
+      right.textContent = labels["wire.viewer.after"] ?? "After";
+      frame.append(left, right);
+    }
+    addSplitter(frame, inline?.querySelector("input"));
+    return frame;
+  }
+
+  function videoPlayer({ link, thumbnails }) {
+    const movie = document.createElement("video");
+    movie.controls = movie.muted = movie.playsInline = true;
+    if (thumbnails.length)
+      movie.poster = thumbnails[0].src;
+    movie.setAttribute("aria-label", link.dataset.videoTitle || link.textContent.trim() || thumbnails[0]?.alt
+      || screensaverTranslations[document.documentElement.lang]["wire.viewer.video"] || "Video");
+    movie.addEventListener("error", () => {
+      const error = document.createElement("p");
+      error.setAttribute("role", "alert");
+      error.textContent = screensaverTranslations[document.documentElement.lang]["wire.viewer.error"]
+        ?? "The video could not be played.";
+      movie.replaceWith(error);
+    });
+    movie.src = link.href;
+    return movie;
+  }
+
+  async function showItem(i) {
+    const item = items[i];
+    let media;
+    if (item.kind === "video") {
+      media = videoPlayer(item);
+    } else {
+      const { images, ready } = loadPictures(item, "high");
+      // Keep the current item and caption together until both sides of a comparison are ready.
+      if (viewer.open) {
+        const request = { index: i };
+        pending = request;
+        await ready;
+        if (!viewer.open || pending !== request)
+          return;
+      }
+      media = item.kind === "comparison" ? comparison(images, item) : images[0];
+    }
+    pending = null;
+    displayItem(i, media);
+    preloadNeighbors();
+    if (item.kind === "video")
+      media.play().catch(() => {}); // The player controls remain available if autoplay is blocked.
+  }
+
+  function displayItem(i, media) {
     index = i;
-    stage.replaceChildren(image);
-    position.textContent = (index + 1) + " / " + items.length;
+    stage.querySelector("video")?.pause();
+    stage.replaceChildren(media);
     const current = caption.children[index];
+    const { link, thumbnails } = items[index];
+    position.textContent = current ? (index + 1) + " / " + items.length : link.dataset.videoTitle;
     if (!viewerSlider.hidden) {
       viewerSlider.value = index + 1;
-      const name = current.querySelector("strong")?.textContent || items[index].textContent.trim() || image.alt;
+      const name = current.querySelector("strong")?.textContent || link.textContent.trim()
+        || link.dataset.videoTitle || thumbnails[0]?.alt || media.getAttribute("aria-label");
       viewerSlider.setAttribute("aria-valuetext", position.textContent + " · " + name);
     }
     for (const text of caption.children)
       text.hidden = text !== current;
-    current.scrollTop = 0;
-  }
-
-  function openViewer() {
-    document.querySelectorAll("main video").forEach(video => video.pause());
-    viewer.showModal();
+    if (current)
+      current.scrollTop = 0;
   }
 
   function followsLink(event) {
     return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
   }
 
-  for (const group of document.querySelectorAll("[data-gallery]")) {
-    const links = [...group.querySelectorAll("a:not(.play)")];
+  function bindGallery(links, group) {
+    const gallery = links.map(mediaItem);
     links.forEach((link, i) => {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
         if (!followsLink(event))
           return;
         event.preventDefault();
-        items = links;
-        stage.classList.toggle("depth-layers", !!group.closest("#depth"));
-        viewerSlider.hidden = previous.hidden = next.hidden = links.length < 2;
-        viewerSlider.max = links.length;
-        viewerSlider.setAttribute("aria-label", group.querySelector(".step-slider")?.getAttribute("aria-label")
-          ?? screensaverTranslations[document.documentElement.lang]["wire.viewer.image"] ?? "Gallery image");
-        caption.replaceChildren(...links.map(pictureCaption));
-        showImage(i);
-        openViewer();
-        // Offscreen thumbnails in long galleries are still needed while dragging.
-        for (const item of links)
-          item.querySelector("img").loading = "eager";
+        document.querySelectorAll("main video").forEach(video => video.pause());
+        items = gallery;
+        stage.classList.toggle("depth-layers", !!group?.closest("#depth"));
+        viewerSlider.hidden = previous.hidden = next.hidden = items.length < 2;
+        viewerSlider.max = items.length;
+        viewerSlider.setAttribute("aria-label", group?.querySelector(".step-slider")?.getAttribute("aria-label")
+          ?? screensaverTranslations[document.documentElement.lang]["wire.viewer.item"] ?? "Gallery item");
+        caption.replaceChildren(...(group ? items.map(itemCaption) : []));
+        showItem(i);
+        viewer.showModal();
+        // Scrubbing uses thumbnails and posters, without starting any videos.
+        for (const item of items) {
+          for (const thumbnail of item.thumbnails)
+            thumbnail.loading = "eager";
+        }
       });
     });
   }
 
-  function playVideo(event) {
-    if (!followsLink(event))
-      return;
-    event.preventDefault();
-    const movie = document.createElement("video");
-    movie.controls = movie.muted = movie.playsInline = true;
-    const link = event.currentTarget;
-    movie.src = link.href;
-    movie.setAttribute("aria-label", link.dataset.videoTitle);
-    items = [];
-    stage.replaceChildren(movie);
-    viewerSlider.hidden = previous.hidden = next.hidden = true;
-    position.textContent = link.dataset.videoTitle;
-    caption.textContent = "";
-    openViewer();
-    movie.play().catch(() => {
-      if (movie.error && movie.isConnected)
-        caption.textContent = screensaverTranslations[document.documentElement.lang]["wire.viewer.error"]
-          ?? "The video could not be played.";
-    });
+  for (const group of document.querySelectorAll("[data-gallery]")) {
+    const links = [...group.querySelectorAll('a:has(img), a[type^="video/"], a[data-video-title]')]
+      .filter(link => link.closest("[data-gallery]") === group && !link.classList.contains("play"));
+    bindGallery(links, group);
   }
-
-  for (const link of document.querySelectorAll(".play")) {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", playVideo);
-  }
+  for (const link of document.querySelectorAll(".play"))
+    bindGallery([link]);
 
   stage.addEventListener("click", () => {
-    if (items.length > 1)
-      stepImage(1);
+    if (items.length > 1 && items[index].kind === "picture")
+      stepItem(1);
   });
-  previous.addEventListener("click", () => stepImage(-1));
-  next.addEventListener("click", () => stepImage(1));
-  // Scrub with loaded images and fetch full detail only for the chosen picture.
+  previous.addEventListener("click", () => stepItem(-1));
+  next.addEventListener("click", () => stepItem(1));
   viewerSlider.addEventListener("input", () => {
     pending = null;
     const i = viewerSlider.valueAsNumber - 1;
-    const link = items[i];
-    const cached = pictures.get(link)?.image;
-    const preview = link.querySelector("img");
-    if (cached?.complete && cached.naturalWidth)
-      displayImage(i, cached);
-    else if (preview.complete && preview.naturalWidth)
-      displayImage(i, preview.cloneNode());
+    const item = items[i];
+    const cached = pictures.get(item)?.images;
+    const loaded = image => image.complete && image.naturalWidth;
+    if (item.kind === "picture" && cached?.every(loaded))
+      displayItem(i, cached[0]);
+    else if (item.thumbnails.length && item.thumbnails.every(loaded)) {
+      const previews = item.thumbnails.map(thumbnail => thumbnail.cloneNode());
+      displayItem(i, item.kind === "comparison" ? comparison(previews, item) : previews[0]);
+    }
   });
-  viewerSlider.addEventListener("change", () => showImage(viewerSlider.valueAsNumber - 1));
+  viewerSlider.addEventListener("change", () => showItem(viewerSlider.valueAsNumber - 1));
   viewer.addEventListener("keydown", event => {
-    if (event.target === viewerSlider || items.length < 2)
+    if (event.target.matches("input, video") || items.length < 2)
       return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      stepImage(event.key === "ArrowLeft" ? -1 : 1);
+      stepItem(event.key === "ArrowLeft" ? -1 : 1);
     }
   });
   viewer.querySelector(".close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => {
     if (viewer.open)
       return;
-    const panel = items[index]?.closest("figure[data-choice]");
+    const link = items[index]?.link;
+    const panel = link?.closest("figure[data-choice]");
     if (panel?.hidden) {
       const controls = panel.parentElement.querySelector(".choices");
       const slider = controls.querySelector(".step-slider");
@@ -774,7 +850,7 @@
       } else {
         controls.children[index].click();
       }
-      items[index].focus({ preventScroll: true });
+      link.focus({ preventScroll: true });
     }
     pending = null;
     pictures.clear();
