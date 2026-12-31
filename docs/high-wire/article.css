@@ -239,6 +239,9 @@ h1 + .lead { text-wrap: balance; }
 .lineup a { font-size: .97rem; }
 .views img, .lineup img { margin-bottom: .6rem; }
 [data-gallery] img { background: #202c43; }
+#depth figure img, .stage.depth-layers img {
+  background: repeating-conic-gradient(#162237 0 25%, #22324b 0 50%) center / 24px 24px;
+}
 [data-gallery] a:hover img, #clara a:hover { outline: 2px solid var(--link); outline-offset: 3px; }
 article { color: var(--lead); line-height: 1.66; }
 article section { padding-block: var(--space); }
@@ -889,6 +892,13 @@ dialog:has(.stage img) .viewer-bar { flex-grow: 1; align-items: start; }
 .caption strong { display: block; font-size: 1.15rem; margin-bottom: .15em; }
 .stage { display: grid; grid-template-rows: minmax(0, 1fr); margin-top: auto; overflow: hidden; }
 .stage img, .stage video { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0; }
+.stage.depth-layers img {
+  place-self: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
 dialog:has(.next:not([hidden])) .stage img { cursor: pointer; }
 @media (max-width: 1000px) {
   .spread, .reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }

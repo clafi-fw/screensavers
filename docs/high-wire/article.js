@@ -688,6 +688,7 @@
           return;
         event.preventDefault();
         items = links;
+        stage.classList.toggle("depth-layers", !!group.closest("#depth"));
         viewerSlider.hidden = previous.hidden = next.hidden = links.length < 2;
         viewerSlider.max = links.length;
         viewerSlider.setAttribute("aria-label", group.querySelector(".step-slider")?.getAttribute("aria-label")
