@@ -743,6 +743,11 @@ h3 + .spread, .cloud-sky { margin-top: 1.7em; }
   --wisp-bottom: #1a244420;
   --sky: linear-gradient(#172346, #334972);
 }
+#clouds:has(.cloud-moonlit:not([hidden])) .cloud-demo {
+  --wisp-top: #9ab3c138;
+  --wisp-bottom: #0e1d2d20;
+  --sky: linear-gradient(#101d2d, #293a4a);
+}
 .cloud-bar, .cloud-bar > label { display: flex; align-items: center; gap: .55em; }
 .cloud-bar {
   justify-content: space-between;

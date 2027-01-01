@@ -3,18 +3,18 @@
   const outfits = {
     hoodie: {
       shoulder: 1.50, hip: -3.60, leg: 1.02, sleeve: .99, swing: 1.54, bounce: .31, build: .9203,
-      hair: "#908790", skin: "#c5a394", trousers: "#38475f", sleeves: "#764d61",
-      highlight: "#c17e8e", hem: "#83495f"
+      hair: "#91888d", skin: "#ae9187", trousers: "#3f4f68", sleeves: "#6e5366",
+      highlight: "#978193", hem: "#74485c"
     },
     overcoat: {
       shoulder: 1.48, hip: -4.10, leg: .94, sleeve: .96, swing: 1.10, bounce: .16, build: .9878,
-      hair: "#5f525b", skin: "#bb9286", trousers: "#3d3d50", sleeves: "#7c5159",
-      highlight: "#bb9092", hem: "#94585a"
+      hair: "#605358", skin: "#927d7e", trousers: "#444350", sleeves: "#7d5b60",
+      highlight: "#a5888d", hem: "#8b5452"
     },
     puffer: {
       shoulder: 1.62, hip: -3.55, leg: 1.10, sleeve: 1.18, swing: 1.28, bounce: .19, build: 1.0706,
-      hair: "#4f4e5e", skin: "#b28c87", trousers: "#38394e", sleeves: "#45516a",
-      highlight: "#8491aa", hem: "#505b76"
+      hair: "#4e4d5c", skin: "#927d7e", trousers: "#37394a", sleeves: "#4f566a",
+      highlight: "#798397", hem: "#434c64"
     }
   };
 
@@ -70,7 +70,26 @@
     const bottom = style.hip + bob + (coat ? 1.99 : .65);
     const lean = (pack ? .27 : .13) * Math.abs(stride);
 
-    ellipse(ctx, "#1519326e", 0, .28, 2.45, .52);
+    function shadow(x, y, spread, ratio, opacity) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(spread / ratio, spread);
+      const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      shade.addColorStop(0, "#090916");
+      shade.addColorStop(1, "#09091600");
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = shade;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+    }
+
+    shadow(0, .45, 1.25, .34, .68);
+    if (detailed) {
+      for (const { x, lift } of feet) {
+        const contact = Math.max(0, 1 - lift / .78);
+        if (contact > 0) shadow(x + .28, .42, .56, .45, .78 * contact * contact * (3 - 2 * contact));
+      }
+    }
     for (const { hip, x, lift } of feet) {
       const width = style.leg * style.build;
       if (detailed && lift > 0) {
@@ -81,7 +100,7 @@
       } else {
         line(ctx, style.trousers, width, hip, style.hip, x, -lift);
       }
-      if (detailed) line(ctx, "#302938", .71, x - .15, .15 - lift, x + .71, .15 - lift);
+      if (detailed) line(ctx, "#312e40", .71, x - .15, .15 - lift, x + .71, .15 - lift);
     }
     if (stage < 2) return;
 
@@ -94,8 +113,8 @@
       const y = top + 3.42 - lift;
       const width = style.sleeve * style.build;
       if (bag) {
-        for (const offset of [-.35, .35]) line(ctx, "#78564c", .21, x, y, x + offset, y + .65);
-        block(ctx, "#b8947b", x - .83, y + .56, 1.66, 1.91, .18);
+        for (const offset of [-.35, .35]) line(ctx, "#7b5649", .21, x, y, x + offset, y + .65);
+        block(ctx, "#a98c77", x - .83, y + .56, 1.66, 1.91, .18);
       }
       if (detailed) {
         const elbow = (start + x) / 2 - .35;
@@ -122,8 +141,8 @@
       ctx.quadraticCurveTo(0, bottom + .38, -flare, bottom);
       ctx.quadraticCurveTo(-shoulder, bottom - 1, -shoulder, top + 2.24);
       ctx.fill();
-      line(ctx, "#b8947b", .55, -.28 * shoulder, top + .3, -.69 * shoulder, top + 1.94);
-      line(ctx, "#b8947b", .73, -.8 * shoulder, top + .28, .8 * shoulder, top + .28);
+      line(ctx, "#a98c77", .55, -.28 * shoulder, top + .3, -.69 * shoulder, top + 1.94);
+      line(ctx, "#a98c77", .73, -.8 * shoulder, top + .28, .8 * shoulder, top + .28);
     } else if (pack) {
       line(ctx, style.sleeves, 1.64, -1.08, top + .4, .08, top + .4);
     } else if (detailed) {
@@ -133,8 +152,8 @@
     if (stage < 4) return;
     if (pack) {
       const center = -shoulder - .22;
-      block(ctx, "#7a584c", center - .68, top + .64, 1.36, 2.97, .57);
-      block(ctx, "#627694", center - .544, top + 2, 1.088, 1.39, .35);
+      block(ctx, "#7b5649", center - .68, top + .64, 1.36, 2.97, .57);
+      block(ctx, "#637590", center - .544, top + 2, 1.088, 1.39, .35);
     }
     if (stage < 5) return;
     arm(1);

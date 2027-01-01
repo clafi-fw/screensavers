@@ -67,6 +67,16 @@
       button.addEventListener("click", () => select(panel));
       controls.append(button);
     }
+    controls.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
+        return;
+      event.preventDefault();
+      const current = panels.findIndex(panel => !panel.hidden);
+      const delta = event.key === "ArrowLeft" ? -1 : 1;
+      const index = (current + delta + panels.length) % panels.length;
+      select(panels[index]);
+      controls.children[index].focus();
+    });
     sequence.prepend(controls);
     select(panels.find(panel => panel.hasAttribute("data-initial")) ?? panels[0]);
   }
@@ -237,7 +247,7 @@
 
     // The sky strip starts 90 scene units down, at two pixels per unit.
     const moon = { x: 711, y: 323.55, radius: 38 };
-    const top = 102.566;
+    const top = 106.583;
     const unit = 670 / 600;
     const cycle = 40;
     const stars = Array.from({ length: 240 }, (_, i) => {
@@ -316,7 +326,8 @@
           continue;
         const radius = 2 * unit * length;
         sky.setTransform(radius, 0, 0, radius, star.x, star.y);
-        sky.globalAlpha = opacity(star, length);
+        // The sky uses the scene's opacity. The enlarged samples show the full brightness curve.
+        sky.globalAlpha = .42 * opacity(star, length);
         sky.fill(sparkle);
       }
       for (const update of samples)
@@ -347,6 +358,9 @@
       play(false);
       time = slider.valueAsNumber;
       draw();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) play(false);
     });
     document.addEventListener("gallerylanguagechange", localize);
     new IntersectionObserver(([entry]) => {
