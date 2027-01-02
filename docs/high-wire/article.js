@@ -563,7 +563,7 @@
       drawer.showModal();
       revealCurrent();
     });
-    nav.querySelector(".contents-heading button").addEventListener("click", () => drawer.close());
+    nav.querySelector(".contents-close").addEventListener("click", () => drawer.close());
     drawer.addEventListener("click", event => {
       if (event.target === drawer)
         drawer.close();
