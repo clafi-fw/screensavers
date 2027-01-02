@@ -184,39 +184,31 @@
     ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, 10.6 * scale);
     ctx.lineCap = "round";
 
-    const light = ctx.createLinearGradient(0, -10.6, 0, -.9);
-    light.addColorStop(0, "#293a4a");
-    light.addColorStop(.58, "#708aa8");
-    light.addColorStop(1, "#bccfed");
-    const pavement = ctx.createLinearGradient(0, -.9, 0, 1.9);
-    pavement.addColorStop(0, "#708aa8");
-    pavement.addColorStop(1, "#242c37");
-
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    dark.addEventListener("change", draw);
     let phase = { hoodie: .14, overcoat: 1, puffer: .66 }[outfit];
     let cadence, contact;
     function draw() {
       const motion = pose(phase, contact);
-      ctx.fillStyle = light;
-      ctx.fillRect(-width / 2, -10.6, width, 12.5);
+      ctx.clearRect(-width / 2, -10.6, width, 12.5);
       if (stage && stage.valueAsNumber < 6) {
-        // Wash out the complete figure to leave a faint guide behind the current layer.
+        // Fade the complete figure as one layer so the overlapping parts stay equally faint.
         paint(ctx, outfit, motion, 6);
-        ctx.globalAlpha = .8;
-        ctx.fillStyle = light;
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.fillStyle = "rgb(0 0 0 / 20%)";
         ctx.fillRect(-width / 2, -10.6, width, 12.5);
-        ctx.globalAlpha = 1;
+        ctx.restore();
       }
-      ctx.fillStyle = pavement;
-      ctx.fillRect(-width / 2, -.9, width, 2.8);
       const repeat = 2 * span / contact;
       for (let x = -phase * span / contact - repeat; x < width / 2 + 2; x += repeat)
-        line(ctx, "#101d2d3d", .05, x, -.9, x - 1.4, 1.9);
+        line(ctx, dark.matches ? "#ffffff40" : "#00000040", .05, x, -.9, x - 1.4, 1.9);
 
       if (stage) {
         paint(ctx, outfit, motion, stage.valueAsNumber);
         for (const foot of motion.feet) {
           for (let x = foot.mark + .28 - repeat; x < width / 2 + 1; x += repeat)
-            line(ctx, "#ffd18a", .12, x - .57, .67, x + .57, .67);
+            line(ctx, dark.matches ? "#ffd18a" : "#99600c", .12, x - .57, .67, x + .57, .67);
         }
       } else {
         for (const side of [-1, 1]) {

@@ -4,21 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#10182b">
   <title data-i18n="wire.title">Inside High Wire · ClaFi Screensavers</title>
   <meta data-i18n-content="wire.summary" name="description" content="An illustrated look at the High Wire screensaver. Follow Grace across the wire, take the city apart layer by layer and see how a crowd crosses six lanes of traffic.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../style.css?v=0febce40c5">
-  <link rel="stylesheet" href="article.css?v=5f1184913b">
+  <link rel="stylesheet" href="article.css?v=36a8286541">
   <script src="../translations.js?v=7bb9c524e9" defer></script>
   <script src="translations.js?v=96f185dfa0" defer></script>
   <script src="traffic.js?v=0dc87d0205" defer></script>
-  <script src="article.js?v=e7bc5c53dd" defer></script>
-  <script src="pedestrians.js?v=94706912a8" defer></script>
+  <script src="article.js?v=8fea752474" defer></script>
+  <script src="pedestrians.js?v=39910d971f" defer></script>
   <script src="../language.js?v=c673288a4a" defer></script>
 </head>
 <body id="top">
-  <header class="night">
+  <header>
     <div class="wrap masthead">
       <button class="contents-toggle" type="button" aria-haspopup="dialog" aria-controls="contents-drawer" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -45,7 +44,7 @@
       </div>
     </div>
   </header>
-  <nav id="contents" class="night" data-i18n-label="wire.navigation" aria-label="In this article">
+  <nav id="contents" data-i18n-label="wire.navigation" aria-label="In this article">
     <div class="contents-heading">
       <span data-i18n="wire.contents">Contents</span>
       <button type="button" data-i18n-label="wire.viewer.close" aria-label="Close" autofocus>×</button>
@@ -64,7 +63,7 @@
     </div>
   </nav>
   <main>
-    <div class="night">
+    <div>
       <div class="cover">
         <picture>
           <source media="(max-width: 760px)" srcset="images/moon-small.webp" width="1280" height="720">
@@ -480,15 +479,15 @@
                       <use href="#lamp" x="592.5"/>
                     </g>
                   </defs>
-                  <path stroke="#8190a6" stroke-dasharray="15 15" stroke-width="1.5" d="M0 22h1000M0 36h1000M0 64h1000M0 78h1000"/>
-                  <path stroke="#ffc679" stroke-width="1.5" d="M0 48h1000M0 52h1000"/>
+                  <path stroke="var(--muted)" stroke-dasharray="15 15" stroke-width="1.5" d="M0 22h1000M0 36h1000M0 64h1000M0 78h1000"/>
+                  <path stroke="var(--link)" stroke-width="1.5" d="M0 48h1000M0 52h1000"/>
                   <use href="#row" y="8"/>
                   <use href="#row" y="92"/>
-                  <path stroke="#eaf4ff" stroke-width="22" stroke-dasharray="5 3" d="M150 8v85"/>
+                  <path stroke="var(--muted)" stroke-width="22" stroke-dasharray="5 3" d="M150 8v85"/>
                   <path stroke="#80efcf" stroke-width="5" d="M157.5 0v8M157.5 92v8"/>
-                  <path fill="#080f21" opacity=".8" d="M632.5 0H1000v100H632.5z"/>
+                  <path fill="var(--rule)" opacity=".8" d="M632.5 0H1000v100H632.5z"/>
                   <path stroke="#838ea3" stroke-width="5" d="M632.5 0v100"/>
-                  <g fill="#eaf4ff">
+                  <g fill="var(--ink)">
                     <use href="#direction" x="352" y="29"/>
                     <use href="#direction" transform="translate(395 71) rotate(180)"/>
                   </g>
@@ -531,9 +530,9 @@
                       <!-- Seven buildings on the side-street side, with ten units per storey. -->
                       <path id="profile-roofs" d="M0 120V20H22.5V120M72 120V30H144V120M144 120V10H226V120M226 120V30H333V120M333 120V50H423V120M423 120V20H551V120M551 120V10H619V120"/>
                     </defs>
-                    <use href="#profile-roofs" fill="#223251"/>
+                    <use href="#profile-roofs" fill="#333"/>
                     <use href="#profile-roofs" fill="url(#profile-windows)" stroke="#52617b" stroke-width="1" vector-effect="non-scaling-stroke"/>
-                    <path fill="#121d35" d="M0 120H22.5V140H0zM72 120H619V140H72z"/>
+                    <path fill="#191919" d="M0 120H22.5V140H0zM72 120H619V140H72z"/>
                     <path fill="#dfacbe" d="M3 124h16v13H3zM76 124h64v13H76zM427 124h120v13H427z"/>
                     <path fill="#93bcbf" d="M148 124h74v13h-74zM555 124h60v13h-60z"/>
                     <path fill="#e1af8f" d="M230 124h99v13h-99z"/>
@@ -541,7 +540,7 @@
                     <path stroke="#21344c" stroke-width="4" d="M92 124v13m31-13v13m45-13v13m37-13v13m53-13v13m43-13v13m61-13v13m32-13v13m71-13v13m44-13v13m62-13v13m28-13v13"/>
                     <path stroke="#647799" stroke-width="2.5" fill="none" d="M74 30L86 4l12 26M82 12l12 9H78l12-9"/>
                     <path fill="#ff907a" d="M82 2h8v4h-8z"/>
-                    <path d="M632.5 140V117H1000V140" fill="#0b1224"/>
+                    <path d="M632.5 140V117H1000V140" fill="var(--selected)"/>
                     <path d="M632.5 140V117H1000" stroke="#838ea3" stroke-width="3" fill="none"/>
                     <path d="M660 136h53" stroke="#394964" stroke-width="7"/>
                     <path d="M660 135h6" stroke="#ffe2ad" stroke-width="3"/>
@@ -751,7 +750,7 @@
           </div>
           <div class="sequence" data-steps role="group" data-i18n-label="wire.walk.stages" aria-label="Painting a pedestrian in six stages">
             <figure>
-              <div class="walk-demo night" data-outfit="hoodie">
+              <div class="walk-demo" data-outfit="hoodie">
                 <canvas width="1120" height="840" role="img" data-i18n-label="wire.walk.figure" aria-label="A pedestrian in a hoodie walks or runs over gold marks on the pavement."></canvas>
               </div>
               <figcaption class="layer-captions" aria-live="polite">
@@ -805,13 +804,13 @@
           <h3 data-i18n="wire.walk.details">Clothing and movement</h3>
           <div class="columns">
             <figure>
-              <div class="walk-demo night" data-outfit="overcoat">
+              <div class="walk-demo" data-outfit="overcoat">
                 <canvas width="1120" height="630" role="img" data-i18n-label="wire.walk.bag.alt" aria-label="Two walkers in overcoats keep pace. The one on the right carries a shopping bag."></canvas>
               </div>
               <figcaption data-i18n="wire.walk.bag">How heavy is the shopping bag? We never gave it a weight. We just cut the swing of the arm carrying it by 70%. Watch the free arm swing behind the coat.</figcaption>
             </figure>
             <figure>
-              <div class="walk-demo night" data-outfit="puffer">
+              <div class="walk-demo" data-outfit="puffer">
                 <canvas width="1120" height="630" role="img" data-i18n-label="wire.walk.far.alt" aria-label="The same walker up close and in the distance, enlarged to the same size."></canvas>
               </div>
               <figcaption data-i18n="wire.walk.detail">We’ve enlarged the distant walker on the right. The jacket has lost its seams, the arms have lost their elbows and the feet have lost their shoes. Pause with one foot in the air and compare the knees.</figcaption>
@@ -948,9 +947,16 @@
           </div>
           <div class="sequence" data-steps role="group" data-i18n-label="wire.car.stages" aria-label="Painting a car in six stages">
             <figure>
-              <div class="car-demo night">
+              <div class="car-demo">
                 <div class="car-frames" role="img" data-i18n-label="wire.car.figure" aria-label="A hatchback changes lanes along a gold S painted on the road. The orange dot marks the front bumper and the green dot marks the rear.">
-                  <video src="car-layers.mp4" poster="images/car-layers.webp" preload="none" muted playsinline aria-hidden="true"></video>
+                  <svg width="0" height="0" aria-hidden="true">
+                    <filter id="car-cutout" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+                      <feOffset dx="-.5"/>
+                      <feColorMatrix type="luminanceToAlpha" result="opacity"/>
+                      <feComposite in="SourceGraphic" in2="opacity" operator="in"/>
+                    </filter>
+                  </svg>
+                  <video src="car-layers.mp4?v=60c215662f" poster="images/car-layers.webp?v=4a1e3b7064" preload="none" muted playsinline aria-hidden="true"></video>
                 </div>
                 <div class="playback car-controls">
                   <button type="button"><span data-i18n="wire.stars.play">Play</span><span data-i18n="wire.stars.pause" hidden>Pause</span></button>
@@ -1483,7 +1489,7 @@
               <p data-i18n="wire.stars.rhythm">In 40 seconds, 82 stars twinkle once, 77 twice and 81 three times. We start each star at a different point on the wave so even two neighbors with the same rhythm can take turns shining.</p>
               <p data-i18n="wire.stars.try">We’ve enlarged three stars just above the Moon. Each curve shows the length of one ray. Move the slider to 20 seconds. Only the middle star is still shining.</p>
             </div>
-            <div class="star-demo night" role="group" data-i18n-label="wire.stars.title" aria-label="Twinkle twinkle little star" hidden>
+            <div class="star-demo" role="group" data-i18n-label="wire.stars.title" aria-label="Twinkle twinkle little star" hidden>
               <canvas width="2784" height="600" role="img" data-i18n-label="wire.stars.sky" aria-label="Stars twinkle above the Moon in a clear sky."></canvas>
               <template>
                 <div class="star-row">
@@ -1494,11 +1500,11 @@
                     <b></b> <span data-i18n="wire.stars.unit">s</span>
                   </div>
                   <svg class="star-plot" viewBox="0 0 500 96" preserveAspectRatio="none" aria-hidden="true" fill="none">
-                    <path stroke="#394a71" d="M0 74H500 M125 0V74 M250 0V74 M375 0V74"/>
-                    <path class="star-wave" fill="#699ee32e"/>
-                    <polyline class="star-cut" stroke="#9baecc" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-                    <polyline class="star-length" stroke="#a2c6fc" stroke-width="2" vector-effect="non-scaling-stroke"/>
-                    <g stroke="var(--gold)">
+                    <path stroke="var(--rule)" d="M0 74H500 M125 0V74 M250 0V74 M375 0V74"/>
+                    <path class="star-wave" fill="var(--ink)" fill-opacity=".12"/>
+                    <polyline class="star-cut" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                    <polyline class="star-length" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                    <g stroke="var(--link)">
                       <path d="M0 0V95" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
                       <path d="M0 0h0" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
                     </g>

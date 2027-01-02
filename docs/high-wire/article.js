@@ -105,11 +105,11 @@
     const error = demo.querySelector('[role="alert"]');
     const frames = Number(frame.max) + 1;
 
-    // Each frame holds all six stages in a 3 × 2 grid. Changing layers never seeks.
+    // Each frame holds a 2 × 3 grid of stages on the left and their opacity masks on the right.
     function showLayer() {
       const index = stage.valueAsNumber - 1;
-      movie.style.left = -100 * (index % 3) + "%";
-      movie.style.top = -100 * Math.floor(index / 3) + "%";
+      movie.style.left = -100 * (index % 2) + "%";
+      movie.style.top = -100 * Math.floor(index / 2) + "%";
     }
     stage.addEventListener("input", showLayer);
     showLayer();
