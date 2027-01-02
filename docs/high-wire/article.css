@@ -414,7 +414,6 @@ h3 + .spread, .cloud-sky { margin-top: 1.7em; }
 .columns p { margin-bottom: 0; }
 .collection-block p { max-width: 78ch; margin-bottom: 1.5em; }
 #z-order hr { margin: 1.5em 0; border: 0; border-top: 1px solid var(--rule); }
-.order-note { margin-top: 2em; }
 /* Match the heights of the 515 × 367 detail and the 16:9 view. */
 .order-comparison { grid-template-columns: minmax(0, .79fr) minmax(0, 1fr); }
 .order-location { position: relative; display: block; }
@@ -430,9 +429,7 @@ h3 + .spread, .cloud-sky { margin-top: 1.7em; }
   border-radius: 50%;
   box-shadow: 0 0 3px black;
 }
-.order-note figcaption { margin: 0; color: inherit; font: inherit; }
-.order-note h4 { margin-top: 0; }
-.order-note + p { max-width: none; margin: 1.5em 0 0; }
+.order-comparison + p { max-width: none; margin: 1.5em 0 0; }
 #z-order figcaption p { margin: 0; }
 #z-order figcaption p + p { margin-top: .75em; }
 .signal-cycle {
