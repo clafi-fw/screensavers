@@ -3,18 +3,18 @@
   const outfits = {
     hoodie: {
       shoulder: 1.50, hip: -3.60, leg: 1.02, sleeve: .99, swing: 1.54, bounce: .31, build: .9203,
-      hair: "#91888d", skin: "#ae9187", trousers: "#3f4f68", sleeves: "#6e5366",
-      highlight: "#978193", hem: "#74485c"
+      hair: "#8d8586", skin: "#a98d82", trousers: "#3d4e63", sleeves: "#6b5262",
+      highlight: "#927e8d", hem: "#714758"
     },
     overcoat: {
       shoulder: 1.48, hip: -4.10, leg: .94, sleeve: .96, swing: 1.10, bounce: .16, build: .9878,
-      hair: "#605358", skin: "#927d7e", trousers: "#444350", sleeves: "#7d5b60",
-      highlight: "#a5888d", hem: "#8b5452"
+      hair: "#5c5154", skin: "#8e7b79", trousers: "#42414c", sleeves: "#79595b",
+      highlight: "#9f8587", hem: "#87534e"
     },
     puffer: {
       shoulder: 1.62, hip: -3.55, leg: 1.10, sleeve: 1.18, swing: 1.28, bounce: .19, build: 1.0706,
-      hair: "#4e4d5c", skin: "#927d7e", trousers: "#37394a", sleeves: "#4f566a",
-      highlight: "#798397", hem: "#434c64"
+      hair: "#4c4c58", skin: "#8e7b79", trousers: "#353846", sleeves: "#4d5466",
+      highlight: "#768091", hem: "#414a5f"
     }
   };
 
@@ -100,7 +100,7 @@
       } else {
         line(ctx, style.trousers, width, hip, style.hip, x, -lift);
       }
-      if (detailed) line(ctx, "#312e40", .71, x - .15, .15 - lift, x + .71, .15 - lift);
+      if (detailed) line(ctx, "#302d3c", .71, x - .15, .15 - lift, x + .71, .15 - lift);
     }
     if (stage < 2) return;
 
@@ -113,8 +113,8 @@
       const y = top + 3.42 - lift;
       const width = style.sleeve * style.build;
       if (bag) {
-        for (const offset of [-.35, .35]) line(ctx, "#7b5649", .21, x, y, x + offset, y + .65);
-        block(ctx, "#a98c77", x - .83, y + .56, 1.66, 1.91, .18);
+        for (const offset of [-.35, .35]) line(ctx, "#775445", .21, x, y, x + offset, y + .65);
+        block(ctx, "#a48972", x - .83, y + .56, 1.66, 1.91, .18);
       }
       if (detailed) {
         const elbow = (start + x) / 2 - .35;
@@ -141,8 +141,8 @@
       ctx.quadraticCurveTo(0, bottom + .38, -flare, bottom);
       ctx.quadraticCurveTo(-shoulder, bottom - 1, -shoulder, top + 2.24);
       ctx.fill();
-      line(ctx, "#a98c77", .55, -.28 * shoulder, top + .3, -.69 * shoulder, top + 1.94);
-      line(ctx, "#a98c77", .73, -.8 * shoulder, top + .28, .8 * shoulder, top + .28);
+      line(ctx, "#a48972", .55, -.28 * shoulder, top + .3, -.69 * shoulder, top + 1.94);
+      line(ctx, "#a48972", .73, -.8 * shoulder, top + .28, .8 * shoulder, top + .28);
     } else if (pack) {
       line(ctx, style.sleeves, 1.64, -1.08, top + .4, .08, top + .4);
     } else if (detailed) {
@@ -152,8 +152,8 @@
     if (stage < 4) return;
     if (pack) {
       const center = -shoulder - .22;
-      block(ctx, "#7b5649", center - .68, top + .64, 1.36, 2.97, .57);
-      block(ctx, "#637590", center - .544, top + 2, 1.088, 1.39, .35);
+      block(ctx, "#775445", center - .68, top + .64, 1.36, 2.97, .57);
+      block(ctx, "#60728a", center - .544, top + 2, 1.088, 1.39, .35);
     }
     if (stage < 5) return;
     arm(1);
@@ -185,12 +185,12 @@
     ctx.lineCap = "round";
 
     const light = ctx.createLinearGradient(0, -10.6, 0, -.9);
-    light.addColorStop(0, "#344873");
-    light.addColorStop(.58, "#7b85a4");
-    light.addColorStop(1, "#e0a9aa");
+    light.addColorStop(0, "#293a4a");
+    light.addColorStop(.58, "#708aa8");
+    light.addColorStop(1, "#bccfed");
     const pavement = ctx.createLinearGradient(0, -.9, 0, 1.9);
-    pavement.addColorStop(0, "#967989");
-    pavement.addColorStop(1, "#343955");
+    pavement.addColorStop(0, "#708aa8");
+    pavement.addColorStop(1, "#242c37");
 
     let phase = { hoodie: .14, overcoat: 1, puffer: .66 }[outfit];
     let cadence, contact;
@@ -210,7 +210,7 @@
       ctx.fillRect(-width / 2, -.9, width, 2.8);
       const repeat = 2 * span / contact;
       for (let x = -phase * span / contact - repeat; x < width / 2 + 2; x += repeat)
-        line(ctx, "#252a483d", .05, x, -.9, x - 1.4, 1.9);
+        line(ctx, "#101d2d3d", .05, x, -.9, x - 1.4, 1.9);
 
       if (stage) {
         paint(ctx, outfit, motion, stage.valueAsNumber);
